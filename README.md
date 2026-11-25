@@ -3,7 +3,8 @@
 Personal site of Juan Carlos Estévez Rodríguez. **Static · plain Node build ·
 self-hosted Bootstrap · no framework · no dependencies · no database.**
 
-Generated once by `build.mjs` and served by GitHub Pages behind Cloudflare.
+Generated once by `build.mjs` and served from Heroku behind Cloudflare (see
+[Deploy](#deploy); it was GitHub Pages until November 2026).
 It was a Vapor application until it wasn't: nothing about it was ever dynamic
 (no database, no session, no input that reaches the origin), so the render moved
 from request time to build time and the server went away. The Swift original is
@@ -241,6 +242,19 @@ still lands back on the page; they just don't get the confirmation line. It is
 against a stylesheet a day out of date.
 
 ## Deploy
+
+**Since 2026-11-25 the domain is served by the Heroku app `jc-root-xyz`**, a
+container that runs `scripts/serve.mjs` over the `dist/` CI built and tested.
+It is deployed by hand: the Dockerfile, `heroku.yml`, deploy script and runbook
+live in `heroku/`, which is gitignored on purpose. `heroku/deploy.sh <run-id>`
+ships that CI run's `site` artifact (one-day retention). CI still publishes
+to Pages as described below, but Pages no longer answers for `jc-root.xyz`, so
+**a push to `main` does not reach the live site**, and nor does the monthly
+rebuild: redeploy after copy changes and in early January, or the footer year
+goes stale. Heroku's managed certificate cannot renew through the Cloudflare
+proxy (its HTTP challenge is not passed through), so before it expires either
+exempt `/.well-known/acme-challenge/*` from Always Use HTTPS or switch to a
+Cloudflare Origin Certificate (`heroku certs:add`).
 
 CI publishes to GitHub Pages on green `main`: the `tests` job builds `dist/` and
 uploads it, and the `deploy` job publishes exactly those bytes, not a second

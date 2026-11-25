@@ -9,6 +9,10 @@
  * index.html, and a bare `/es` or `/fr` redirects to `/es/` or `/fr/`.
  *
  * Usage:  node scripts/serve.mjs [dir] [port]      (defaults: dist 8080)
+ *
+ * PORT and HOST in the environment take precedence, which is how a platform
+ * such as Heroku hands a container its port and needs it bound to 0.0.0.0.
+ * Unset, it listens on loopback only, as it always has.
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -18,7 +22,8 @@ import { cachePolicyForPath } from "../lib/cache-policy.mjs";
 import { EDGE_HEADERS } from "../lib/headers.mjs";
 
 const dir = resolve(process.argv[2] ?? "dist");
-const port = Number(process.argv[3] ?? 8080);
+const port = Number(process.env.PORT ?? process.argv[3] ?? 8080);
+const host = process.env.HOST ?? "127.0.0.1";
 
 const TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -30,6 +35,8 @@ const TYPES = {
     ".txt": "text/plain; charset=utf-8",
     ".xml": "application/xml; charset=utf-8",
     ".webmanifest": "application/manifest+json",
+    ".pdf": "application/pdf",
+    ".woff2": "font/woff2",
 };
 
 const server = createServer((req, res) => {
@@ -67,7 +74,7 @@ const server = createServer((req, res) => {
     createReadStream(file).pipe(res);
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, host, () => {
     console.log(`serving ${dir} → http://127.0.0.1:${port}  (EN)`);
     console.log(`                 http://127.0.0.1:${port}/es/  (ES)`);
     console.log(`                 http://127.0.0.1:${port}/fr/  (FR)`);
