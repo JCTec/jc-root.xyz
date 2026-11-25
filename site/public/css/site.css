@@ -937,7 +937,7 @@ textarea.form-control-jc {
 }
 
 /* The ghosted monogram goes: it sits directly behind the hero's text. The
-   mycelium stays in every mode: it is faint, already quieted behind the text
+   mycelium stays in every mode: it is already quieted behind the text
    column by roots.js, and part of what the site is. */
 :root[data-contrast="high"] .site-nav {
     background: #000000;

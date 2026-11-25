@@ -16,14 +16,16 @@
         return;
     }
 
-    /* Tuning. Alphas sit low on #0a0a0b, so body copy keeps its full
-       contrast; all three were raised by a fifth together (from 0.15, 0.035,
-       0.045) so the roots read a little whiter while each generation keeps
-       its share. See MASK_MAX for the extra quieting behind text. */
-    var STROKE = "214, 224, 216";
-    var BASE_ALPHA = 0.18;
-    var GEN_FALLOFF = 0.042;
-    var MIN_ALPHA = 0.054;
+    /* Tuning. White, and bright enough to notice in the margins. Behind the
+       text, COLUMN_MASK brings the brightest root down to 0.176, where the
+       faintest text color (--jc-faint) still has 4.6:1 against it. Raise
+       BASE_ALPHA and COLUMN_MASK has to rise with it. */
+    var STROKE = "255, 255, 255";
+    var BASE_ALPHA = 0.32;
+    var GEN_FALLOFF = 0.075;
+    var MIN_ALPHA = 0.096;
+    var PULL = 0.03;           /* how firmly a root keeps to its aim point */
+    var SIZE = 1.05;           /* scales both thickness and reach */
     var MAX_FILAMENTS = 120;
     var MAX_DPR = 2;
     var STEP_MS = 1000 / 30;   /* growth is wall-clock paced, not frame paced */
@@ -32,8 +34,8 @@
     var DECAY_STEPS = 80;
     var EDGE_PAD = 40;
     var COLUMN = 768;          /* .page-col max-width plus its inline padding */
-    var MASK_MAX = 0.6;        /* share of alpha removed dead-centre */
-    var NARROW_DAMP = 0.45;    /* flat scrim when there is no margin to trade */
+    var COLUMN_MASK = 0.45;    /* share of alpha removed behind the text */
+    var MASK_RAMP = 90;        /* px of margin over which that fades in */
     var SPAWN_REF_AREA = 1440 * 900;
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -76,30 +78,32 @@
         buildMask();
     }
 
-    /* Quiet the filaments directly behind the centred text column and let them
-       read a little more in the open margins. Where the viewport is narrow
-       enough that the column *is* the page there is no margin to trade, so
-       damp the whole field evenly rather than shaping it. */
+    /* Quiet the filaments evenly behind the centred text column and leave them
+       at full strength in the open margins. Where the viewport is narrow
+       enough that the column *is* the page, the whole field is damped. */
     function buildMask() {
         var margin = (W - COLUMN) / 2;
-        if (margin < 90) {
-            columnMask = "rgba(0, 0, 0, " + NARROW_DAMP + ")";
+        var scrim = "rgba(0, 0, 0, " + COLUMN_MASK + ")";
+        if (margin < MASK_RAMP) {
+            columnMask = scrim;
             return;
         }
-        var strength = Math.min(margin / 260, 1) * MASK_MAX;
         var edge = margin / W;
+        var open = (margin - MASK_RAMP) / W;
         var gradient = ctx.createLinearGradient(0, 0, W, 0);
         gradient.addColorStop(0, "rgba(0, 0, 0, 0)");
-        gradient.addColorStop(edge, "rgba(0, 0, 0, 0)");
-        gradient.addColorStop(0.5, "rgba(0, 0, 0, " + strength.toFixed(3) + ")");
-        gradient.addColorStop(1 - edge, "rgba(0, 0, 0, 0)");
+        gradient.addColorStop(open, "rgba(0, 0, 0, 0)");
+        gradient.addColorStop(edge, scrim);
+        gradient.addColorStop(1 - edge, scrim);
+        gradient.addColorStop(1 - open, "rgba(0, 0, 0, 0)");
         gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
         columnMask = gradient;
     }
 
     /* ---- filaments --------------------------------------------------- */
 
-    function spawn(gen, x, y, heading, energy, width) {
+    /* Forks have no aim point and wander freely. */
+    function spawn(gen, x, y, heading, energy, width, aim) {
         if (filaments.length >= MAX_FILAMENTS) {
             return;
         }
@@ -109,9 +113,10 @@
             x: x,
             y: y,
             heading: heading,
+            aim: aim || null,
             seedA: rand() * 10,
             seedB: rand() * 10,
-            stepLen: 1.6 + rand() * 0.7,
+            stepLen: (1.6 + rand() * 0.7) * SIZE,
             energy: energy,
             steps: 0,
             gen: gen,
@@ -128,19 +133,20 @@
         var inset = 6;
         var x;
         var y;
-        var heading;
         if (edge === 0) {
-            x = -inset; y = rand() * H; heading = 0;
+            x = -inset; y = rand() * H;
         } else if (edge === 1) {
-            x = W + inset; y = rand() * H; heading = Math.PI;
+            x = W + inset; y = rand() * H;
         } else if (edge === 2) {
-            x = rand() * W; y = -inset; heading = Math.PI / 2;
+            x = rand() * W; y = -inset;
         } else {
-            x = rand() * W; y = H + inset; heading = -Math.PI / 2;
+            x = rand() * W; y = H + inset;
         }
-        /* Spread the inward heading so no filament aims at a common centre. */
-        heading += (rand() - 0.5) * 1.1;
-        spawn(0, x, y, heading, 180 + rand() * 160, 1 + rand() * 0.6);
+        /* Head into the middle of the page, each to its own point there, so
+           the roots cross the content without meeting at a common centre. */
+        var aim = { x: W * (0.3 + rand() * 0.4), y: H * (0.2 + rand() * 0.6) };
+        var heading = Math.atan2(aim.y - y, aim.x - x);
+        spawn(0, x, y, heading, 180 + rand() * 160, (1 + rand() * 0.6) * SIZE, aim);
     }
 
     function advance(f) {
@@ -158,6 +164,15 @@
         var drift = Math.sin(f.steps * 0.045 + f.seedA) * 0.5 +
                     Math.sin(f.steps * 0.017 + f.seedB) * 0.5;
         f.heading += drift * 0.05;
+        if (f.aim) {
+            var dx = f.aim.x - f.x;
+            var dy = f.aim.y - f.y;
+            if (dx * dx + dy * dy < 60 * 60) {
+                f.aim = null;   /* arrived: wander on from here */
+            } else {
+                f.heading += Math.sin(Math.atan2(dy, dx) - f.heading) * PULL;
+            }
+        }
         f.x += Math.cos(f.heading) * f.stepLen;
         f.y += Math.sin(f.heading) * f.stepLen;
         f.xs.push(f.x);
