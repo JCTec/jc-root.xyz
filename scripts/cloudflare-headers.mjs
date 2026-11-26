@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* Applies the site's header and cache policy to Cloudflare.
  *
- * GitHub Pages sends no response headers of its own and offers no way to add
- * them, so everything SiteHeadersMiddleware used to apply is delivered at the
- * edge instead. That configuration lives outside this repository, where
- * nothing in CI can see it regress, so this script exists to make it
- * reproducible: the rules are generated from lib/headers.mjs and
- * lib/cache-policy.mjs, which stay the single source of truth.
+ * The origin (scripts/serve.mjs) sends these headers too; the edge applies
+ * them as well, so a response is right whichever side a change breaks. The
+ * edge half lives outside this repository, where nothing in CI can see it
+ * regress, so this script exists to make it reproducible: the rules are
+ * generated from lib/headers.mjs and lib/cache-policy.mjs, which stay the
+ * single source of truth.
  *
  * Usage:  node scripts/cloudflare-headers.mjs [--dry-run]
  * Env:    CLOUDFLARE_API_TOKEN   needs Zone → Transform Rules → Edit

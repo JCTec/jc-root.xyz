@@ -2,10 +2,10 @@
 /* Serves a build the way the deployed site is served, for local work and for
  * browser-check.mjs.
  *
- * Not a development convenience only: it applies lib/cache-policy.mjs and the
- * edge headers from lib/headers.mjs, so what a browser sees here is what it
- * would see through Cloudflare in front of GitHub Pages. It also mirrors the
- * two behaviours a static host adds on its own: a directory serves its
+ * It is also the production origin: the Heroku image (Dockerfile) runs exactly
+ * this over the dist/ its build tested. It applies lib/cache-policy.mjs, the
+ * edge headers from lib/headers.mjs and the HSTS the origin owns, so what a
+ * browser sees here is what it sees through Cloudflare. A directory serves its
  * index.html, and a bare `/es` or `/fr` redirects to `/es/` or `/fr/`.
  *
  * Usage:  node scripts/serve.mjs [dir] [port]      (defaults: dist 8080)
@@ -26,7 +26,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { cachePolicyForPath } from "../lib/cache-policy.mjs";
-import { EDGE_HEADERS } from "../lib/headers.mjs";
+import { EDGE_HEADERS, HSTS_FROM_ORIGIN } from "../lib/headers.mjs";
 
 const TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -47,13 +47,17 @@ const TYPES = {
    backslash (a second path separator to some clients). */
 const UNSERVABLE = /[\x00-\x1f\x7f\\]/;
 
+/* On every response, errors included. The edge adds the same EDGE_HEADERS;
+   HSTS comes from here alone (lib/headers.mjs says why). */
+const HEADERS = { ...EDGE_HEADERS, "Strict-Transport-Security": HSTS_FROM_ORIGIN };
+
 function plain(res, status, headers) {
     res.writeHead(status, { "Content-Type": TYPES[".txt"], ...headers });
     res.end(`${status}\n`);
 }
 
 function handle(dir, req, res) {
-    const headers = { ...EDGE_HEADERS };
+    const headers = { ...HEADERS };
 
     let urlPath;
     try {
@@ -74,7 +78,7 @@ function handle(dir, req, res) {
 
     if (existsSync(file) && statSync(file).isDirectory()) {
         if (!safe.endsWith("/")) {
-            // What GitHub Pages does with a bare directory name. Built from the
+            // What a static host does with a bare directory name. Built from the
             // normalized path with exactly one leading slash: the raw path could
             // be `//evil.example/../es`, which a browser reads as another host.
             const location = encodeURI(`/${safe.replace(/^\/+/, "")}/`);
@@ -116,7 +120,7 @@ export function createSiteServer(dir) {
         } catch {
             // Whatever a future change breaks, it breaks one response.
             if (res.headersSent) res.destroy();
-            else plain(res, 500, { ...EDGE_HEADERS });
+            else plain(res, 500, { ...HEADERS });
         }
     });
 }

@@ -1,0 +1,14 @@
+# The image build runs the full gate (scripts/release.sh), so it needs the
+# sources and tests, including .github/: test/cv.test.mjs reads ci.yml.
+# Everything it builds, it builds fresh.
+.git
+node_modules
+dist
+dist-cv
+docs
+heroku
+tmp
+.env
+.env.*
+.DS_Store
+**/.DS_Store

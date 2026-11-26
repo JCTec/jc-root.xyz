@@ -1,5 +1,5 @@
 /* Invariants about the markup the build actually emits, and about the
-   directory it hands to GitHub Pages.
+   directory it hands to the server.
  *
  * A port of Tests/AppTests/RenderedPageTests.swift plus the page-level
  * assertions from AppTests.swift. Every failure these describe has already
@@ -440,22 +440,3 @@ test("Discovery surfaces agree with the pages that were emitted", () => {
     assert.ok(existsSync(join(outDir, "llms.txt")));
 });
 
-test("The output carries what GitHub Pages needs to serve it", () => {
-    // Without CNAME the custom domain is dropped on the next deploy; without
-    // .nojekyll, Pages runs the output through Jekyll and eats anything
-    // beginning with an underscore.
-    assert.equal(readFileSync(join(outDir, "CNAME"), "utf8").trim(), "jc-root.xyz");
-    assert.ok(existsSync(join(outDir, ".nojekyll")));
-
-    // ...except while previewing, when claiming the domain would redirect the
-    // preview URL to a host that still points somewhere else.
-    const preview = mkdtempSync(join(tmpdir(), "jc-root-preview-"));
-    try {
-        build(preview, { env: { PAGES_PREVIEW: "1" } });
-        assert.ok(!existsSync(join(preview, "CNAME")), "a preview build claimed the domain");
-        assert.ok(existsSync(join(preview, "index.html")));
-        assert.ok(existsSync(join(preview, ".nojekyll")));
-    } finally {
-        rmSync(preview, { recursive: true, force: true });
-    }
-});

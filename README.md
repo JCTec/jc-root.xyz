@@ -62,11 +62,11 @@ node --test test/*.test.mjs
 node scripts/serve.mjs dist 8080  # http://127.0.0.1:8080  ·  .../es/  ·  .../fr/
 ```
 
-`scripts/serve.mjs` is not just a convenience: it applies the same cache policy
-and the same security headers the edge applies, and mirrors the two behaviours a
-static host adds on its own: a directory serves its `index.html`, and a bare
-`/es` redirects to `/es/`. What a browser sees there is what it sees in
-production.
+`scripts/serve.mjs` is not just a convenience: it is the production origin, the
+process the Heroku image runs. It applies the same cache policy and the same
+security headers the edge applies, plus HSTS, a directory serves its
+`index.html`, and a bare `/es` redirects to `/es/`. What a browser sees there is
+what it sees in production.
 
 ## Testing
 
@@ -77,7 +77,7 @@ Invariants of the build and of the markup it emits.
 
 **`node --test test/rendered/*.test.mjs`**: the rendered CVs, which the
 hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`)
-and poppler's `pdfinfo`; CI runs it right after rendering them.
+and poppler's `pdfinfo`; `scripts/release.sh` runs it right after rendering them.
 Each locale's CV must be exactly two pages.
 
 **`node scripts/browser-check.mjs`**: needs a running server and a local
@@ -97,11 +97,10 @@ node scripts/browser-check.mjs
 
 | Var | Default | Purpose |
 |---|---|---|
-| `CANONICAL_HOST` | `jc-root.xyz` | The custom domain. Written to `dist/CNAME` and used to derive the base URL. |
+| `CANONICAL_HOST` | `jc-root.xyz` | The custom domain, from which the base URL is derived. |
 | `SITE_BASE_URL` | `https://$CANONICAL_HOST` | Base for canonical/hreflang/sitemap/og URLs. Override to build a preview. |
 | `ASSET_VERSION` | derived from `site/public/` | Stamp for `?v=` cache busting. Normally leave unset: the build hashes the bytes of `site/public/`, so the stamp cannot disagree with the assets it names. Setting it **overrides** that: a stale value pins every asset URL. |
-| `BUILD_YEAR` | the current year | Footer copyright. Baked in at build time; see the scheduled rebuild below. |
-| `PAGES_PREVIEW` | unset | When set, `dist/CNAME` is **not** written. Only for publishing before DNS points at the repository: a CNAME file claims the domain on deploy, and Pages then redirects its own `*.github.io` URL to a host that still resolves elsewhere, making the preview unreachable. |
+| `BUILD_YEAR` | the current year | Footer copyright. Baked in at build time; see [Deploy](#deploy) for the January redeploy. |
 | `GITHUB_URL` | `https://github.com/JCTec` | Hero + footer link. |
 | `LINKEDIN_URL` | `https://www.linkedin.com/in/jctec` | Footer link. |
 | `APPSTORE_URL` | developer page `id1346871945` | Footer link. |
@@ -164,15 +163,17 @@ Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
 nothing to cache), and the test suite asserts against *those*. Chrome only
 prints them (`Page.printToPDF` over the DevTools Protocol, through the same
-package-free client `browser-check.mjs` uses). In CI it is a Chrome for Testing
-build pinned by version and SHA-256 in `ci.yml`, so a Chrome release cannot
-silently repaginate the document and nothing is installed from a package
-registry in the job that uploads the site. Locally any Chrome renders; set
-`CHROME` to the same version to see exactly what CI will. The PDFs are tagged
-(real headings, lists and reading order for screen readers), and **each must
-fit on two pages**. CI checks both on the rendered files and fails the build otherwise,
-so a copy change that pushes a locale onto a third page is caught before it
-publishes; tighten the copy, or the print stylesheet, to fix it.
+package-free client `browser-check.mjs` uses). In CI and in the Heroku image
+build it is a Chrome for Testing build pinned by version and SHA-256 in
+`scripts/fetch-chrome.sh`, so a Chrome release cannot silently repaginate the
+document and nothing is installed from npm or PyPI in a build that produces the
+site. Locally any Chrome renders; set `CHROME` to the same version to see
+exactly what CI will. The PDFs are tagged (real headings, lists and reading
+order for screen readers), and **each must fit on two pages**.
+`scripts/release.sh` checks both on the rendered files, in CI and in the Heroku
+build, and fails otherwise, so a copy change that pushes a locale onto a third
+page is caught before it publishes; tighten the copy, or the print stylesheet,
+to fix it.
 
 **The Download CV link is stamped.** The PDF keeps one name on every release,
 so each page links it as `…-cv.pdf?v=<stamp>`, twelve hex characters of a
@@ -187,9 +188,10 @@ hash of the CV that build renders.
 `dist/index.html`; a binary in the tree would start drifting from the catalog
 that generates it the first time someone edited the strings and forgot to
 re-render. The render writes each file under its *published* basename, so
-the PDF Chrome prints is already the file the site links to; CI copies them
-into `dist/` after the render, so Pages publishes them at `CV_PATH` and its
-locale variants alongside the site, and every push to main replaces them.
+the PDF Chrome prints is already the file the site links to;
+`scripts/release.sh` copies them into `dist/` after the render, so the site
+serves them at `CV_PATH` and its locale variants, and every deploy replaces
+them.
 
 It was a GitHub release asset first, and that was the wrong home. Release
 assets on a **private** repository are served only to an authenticated browser
@@ -204,12 +206,14 @@ Two consequences worth knowing:
   artifact server-side, single file or not, with no setting to opt out. The
   artifact is for checking a PR; `dist/` is what people download.
 - `build.mjs` cannot produce this asset: rendering it needs a Chrome, which
-  only CI is guaranteed to have. So it is the one thing the page references that a bare
-  `node build.mjs` does not emit, and `test/build.test.mjs` exempts them by
-  name. The invariant is not weakened, only split: `test/cv.test.mjs` asserts
-  that each page links the basename the render produced, and reads the
-  workflow to check CI copies and uploads every PDF unrenamed. A rename on
-  either side alone fails the suite rather than publishing a button that 404s.
+  only CI and the Heroku image build are guaranteed to have. So it is the one
+  thing the page references that a bare `node build.mjs` does not emit, and
+  `test/build.test.mjs` exempts them by name. The invariant is not weakened,
+  only split: `test/cv.test.mjs` asserts that each page links the basename the
+  render produced, and reads `scripts/release.sh`, `ci.yml` and the
+  `Dockerfile` to check every PDF is copied in and uploaded unrenamed. A rename
+  on either side alone fails the suite rather than publishing a button that
+  404s.
 
 **One address, on the page and in the CV.** `EMAIL` (`lib/cv-content.mjs`)
 is the page's contact section, as a `mailto:` link, and the CV prints it on
@@ -229,55 +233,56 @@ form: nothing on the site posts anywhere, so the CSP's `form-action` is
 
 ## Deploy
 
-**Since 2026-11-25 the domain is served by the Heroku app `jc-root-xyz`**, a
-container that runs `scripts/serve.mjs` over the `dist/` CI built and tested.
-It is deployed by hand: the Dockerfile, `heroku.yml`, deploy script and runbook
-live in `heroku/`, which is gitignored on purpose. `heroku/deploy.sh <run-id>`
-ships that CI run's `site` artifact (one-day retention). CI still publishes
-to Pages as described below, but Pages no longer answers for `jc-root.xyz`, so
-**a push to `main` does not reach the live site**, and nor does the monthly
-rebuild: redeploy after copy changes and in early January, or the footer year
-goes stale. Heroku's managed certificate cannot renew through the Cloudflare
-proxy (its HTTP challenge is not passed through), so before it expires either
-exempt `/.well-known/acme-challenge/*` from Always Use HTTPS or switch to a
-Cloudflare Origin Certificate (`heroku certs:add`).
+The domain is served by the Heroku app `jc-root-xyz` (container stack), behind
+Cloudflare. It was GitHub Pages until November 2026; nothing in this
+repository publishes there any more.
 
-CI publishes to GitHub Pages on green `main`: the `tests` job builds `dist/` and
-uploads it, and the `deploy` job publishes exactly those bytes, not a second
-build that could differ. One-time setup:
+**Heroku deploys `main` from GitHub by itself**, with automatic deploys set to
+**wait for CI to pass**. A push to `main` runs CI; once every check on that
+commit is green, Heroku builds the image `heroku.yml` names (the `Dockerfile`)
+and releases it. The image build runs CI's gate again, `scripts/release.sh`:
+build `dist/`, run the tests, render the CVs with the pinned Chrome and hold
+them to two tagged pages. So Heroku serves a second build of the same commit,
+not CI's bytes, and a commit that would fail CI fails the image build too
+rather than ship. The image that runs is only Node, `scripts/serve.mjs` and
+that `dist/`. CI still publishes the CVs to the `cv` release.
 
-1. Repository → Settings → Pages → **Source: GitHub Actions**.
-2. Set the custom domain to `jc-root.xyz` and enable **Enforce HTTPS**. The
-   build writes `dist/CNAME` on every run, so the domain survives redeploys.
-3. Point DNS at Pages (see below), then delete the `PAGES_PREVIEW` repository
-   variable and re-run the workflow. Until that variable is gone the build
-   withholds `dist/CNAME` on purpose, so the deploy is reachable at
-   `https://<owner>.github.io/jc-root-js/` while `jc-root.xyz` still serves the
-   old origin. Deleting it is the cut-over.
+One-time setup, in the Heroku dashboard for `jc-root-xyz` → **Deploy**:
 
-`dist/.nojekyll` is written on every build. Without it Pages runs the output
-through Jekyll, which silently drops anything whose name begins with `_`.
+1. Deployment method: **GitHub**; connect this repository.
+2. Automatic deploys: branch `main`, tick **Wait for CI to pass**, enable.
+3. Manual deploy: deploy `main` once, to ship what is already there.
 
-**The scheduled run is load-bearing.** The footer year was computed per request
-by the server and is now baked in at build time. A monthly cron rebuilds and
-republishes so it cannot go stale on 1 January.
+Then, on GitHub, Settings → Pages: unpublish the site. The `github-pages`
+environment can go with it.
+
+**Redeploy in early January.** The footer year is baked in at build time, and
+nothing rebuilds on a schedule: Heroku builds only when `main` moves. Push, or
+Deploy → Manual deploy, once the year turns.
+
+Heroku's managed certificate cannot renew through the Cloudflare proxy (its
+HTTP challenge is not passed through), so before it expires either exempt
+`/.well-known/acme-challenge/*` from Always Use HTTPS or switch to a Cloudflare
+Origin Certificate (`heroku certs:add`).
 
 ## Edge configuration (Cloudflare)
 
-DNS and TLS terminate at Cloudflare in front of GitHub Pages. **GitHub Pages
-cannot send custom response headers**, so everything `SiteHeadersMiddleware`
-used to apply is reapplied here. None of it lives in this repository, and
+DNS and TLS terminate at Cloudflare in front of the Heroku app. The origin
+(`scripts/serve.mjs`) sends the security headers and cache policy itself, and
+the edge applies the same ones, so a response is right whichever side a future
+change breaks. The edge half lives in Cloudflare, not in this repository, and
 nothing in CI would catch it regressing, which is why it is written down.
 
-DNS: apex and `www` are both `CNAME` to `jctec.github.io`, proxied. Cloudflare
-flattens the apex CNAME, so no `A` records are needed.
+DNS: apex and `www` are both `CNAME` to the app's Heroku DNS targets
+(`heroku domains -a jc-root-xyz`), proxied. Cloudflare flattens the apex
+CNAME, so no `A` records are needed.
 
 **Order matters when re-pointing this domain.** Zone SSL is Full (strict), and
-GitHub cannot issue a certificate for a domain it cannot answer for directly:
-proxy first and every request 526s. Set the records **DNS-only**, set the Pages
-custom domain, wait for `https_certificate.state` to reach `approved`
-(`gh api repos/JCTec/jc-root-js/pages`), *then* turn the proxy back on. The
-certificate is what makes Full (strict) work, not the other way round.
+Heroku cannot issue a certificate for a domain it cannot answer for directly:
+proxy first and every request 526s. Set the records **DNS-only**, run
+`heroku certs:auto:refresh -a jc-root-xyz`, wait for `heroku certs:auto -a
+jc-root-xyz` to say the certificate is issued, *then* turn the proxy back on.
+The certificate is what makes Full (strict) work, not the other way round.
 
 **Response Header Transform Rule**, scoped to `jc-root.xyz`. Do not hand-write
 it: `scripts/cloudflare-headers.mjs` generates it from `lib/headers.mjs` and
@@ -301,19 +306,20 @@ Referrer-Policy:           strict-origin-when-cross-origin
 Permissions-Policy:        camera=(), microphone=(), geolocation=()
 ```
 
-**No HSTS in that list, on purpose.** GitHub Pages sends
-`Strict-Transport-Security: max-age=31556952` itself on a custom domain with
-Enforce HTTPS, and will not let you configure it. It carries no
-`includeSubDomains`. Setting the header at the edge could only shorten it.
+**No HSTS in that list, on purpose.** The origin sends
+`Strict-Transport-Security: max-age=31556952` itself (`HSTS_FROM_ORIGIN` in
+`lib/headers.mjs`, from `scripts/serve.mjs`), the year GitHub Pages used to
+send. One source for one header: the edge does not repeat it.
 
 The pages also carry the CSP and `Referrer-Policy` in `<meta>` tags, so those
 two hold even on a request that reaches the origin directly. That is belt and
 braces, not redundancy: `frame-ancestors` is **ignored** in a meta CSP, and
 `nosniff`, `X-Frame-Options`, `Permissions-Policy` and HSTS have no meta
-equivalent at all. The rule above is the only thing delivering them.
+equivalent at all. Only the headers deliver them: the origin's, and the rule
+above at the edge.
 
-**Cache Rules**, mirroring `lib/cache-policy.mjs` (Pages serves everything
-`max-age=600` and offers no way to change it):
+**Cache Rules**, mirroring `lib/cache-policy.mjs`, which the origin also
+sends, so Cloudflare's cache agrees with it:
 
 | Path | `Cache-Control` |
 |---|---|
@@ -351,12 +357,12 @@ Two pieces of edge config predate the move and are unchanged by it:
   not do.
 - **Zone SSL is Full (strict)** and the minimum TLS version is 1.2.
 
-HSTS carries neither `includeSubDomains` nor `preload`, which is the origin's
-choice rather than ours: GitHub Pages sets the header and does not make it
-configurable. The constraint that used to make `includeSubDomains` dangerous
-here (two Mailtrap subdomains that answered over HTTP and failed over HTTPS)
-no longer exists, since those records were removed with the rest of the mail
-configuration.
+HSTS carries neither `includeSubDomains` nor `preload`. Under GitHub Pages
+that was the host's choice; now it is ours, and it is unchanged: either is a
+year-long promise about every name under the domain. The constraint that used
+to make `includeSubDomains` dangerous here (two Mailtrap subdomains that
+answered over HTTP and failed over HTTPS) no longer exists, since those
+records were removed with the rest of the mail configuration.
 
 ## Upgrading Bootstrap
 
@@ -402,17 +408,18 @@ mail hard-fail.
 
 ## Security posture
 
-Verified against production after the move to GitHub Pages:
+Verified against production while it was served from GitHub Pages; re-check
+after the first deploy from Heroku:
 
 | Check | State |
 |---|---|
 | TLS | 1.3 negotiated, `TLS_AES_256_GCM_SHA384`; zone minimum 1.2 |
 | Origin validation | Cloudflare SSL Full (strict) |
-| Response headers | CSP, `nosniff`, `DENY`, Referrer-Policy, Permissions-Policy at the edge; HSTS `max-age=31556952` from the origin |
+| Response headers | CSP, `nosniff`, `DENY`, Referrer-Policy, Permissions-Policy at the edge and the origin; HSTS `max-age=31556952` from the origin only |
 | CSP in a real browser | no violations (`scripts/browser-check.mjs` against `https://jc-root.xyz`) |
 | Source exposure | only `dist/` is published; `/.git/*`, `/lib/*`, `/site/*`, `/build.mjs` all 404, no directory listings |
 | Secrets | none in the working tree or in the full history |
-| Supply chain | no runtime or build dependencies, nothing installed from a package registry; workflow actions pinned to commit SHAs; the CV's Chrome pinned by version and SHA-256 |
+| Supply chain | no runtime or build dependencies, nothing installed from npm or PyPI (the CV's font and `pdfinfo` come from the Ubuntu and Debian archives); workflow actions pinned to commit SHAs; Docker base images pinned by digest; the CV's Chrome pinned by version and SHA-256 |
 | DNSSEC | enabled at Cloudflare, **pending** the registrar DS record |
 | Mail | The domain neither sends nor receives: null MX (RFC 7505), `v=spf1 -all`, DMARC `p=reject; sp=reject` with strict alignment, and a `*._domainkey` empty key revoking every selector. Exactly one SPF and one DMARC record, which is what makes them evaluate at all |
 

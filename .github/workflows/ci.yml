@@ -1,20 +1,14 @@
-# One gate, one deploy. The full gate runs on every PR and every push to
-# main; only a green push to main deploys. Merging is the decision;
+# One gate. It runs on every PR and every push to main, and it is what Heroku
+# waits for: the app jc-root-xyz deploys main from GitHub once this workflow
+# passes on the commit, and builds its image with the same gate
+# (scripts/release.sh, from the Dockerfile). Merging is the decision;
 # deploying is a consequence.
-#
-# The scheduled run is not a health check. The footer year used to be computed
-# per request and is now baked in at build time, so the site has to be rebuilt
-# to stay correct. A monthly rebuild is the whole fix, and it costs a minute.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    # 04:17 UTC on the 1st of every month, off the hour, so it is not queued
-    # behind everyone else's midnight cron.
-    - cron: "17 4 1 * *"
   workflow_dispatch:
 
 concurrency:
@@ -26,9 +20,8 @@ permissions:
 
 # Actions are pinned to commit SHAs, not tags. A tag is a mutable pointer: if
 # `v4` were moved (by a compromise or a mistake), whatever it pointed at would
-# run inside the deploy job, which holds `id-token: write` and `pages: write`
-# and can publish to jc-root.xyz. The trailing comment is the human-readable
-# version; update both together.
+# run inside the cv-release job, which holds `contents: write`. The trailing
+# comment is the human-readable version; update both together.
 
 jobs:
   tests:
@@ -65,75 +58,23 @@ jobs:
             echo "::error::conflict marker"; exit 1
           fi
 
-      - name: Build
-        env:
-          # Set while DNS still points somewhere else: withholds dist/CNAME so
-          # the deploy does not claim jc-root.xyz and redirect the preview URL
-          # to a host that is not this one. Delete the variable to cut over.
-          PAGES_PREVIEW: ${{ vars.PAGES_PREVIEW }}
-          # Prefix for root-absolute URLs. Empty for the real site, which is
-          # served from the root of its own domain; set to /<repo> to preview
-          # on a GitHub Pages project URL, where a bare /css/site.css would
-          # resolve against the owner's domain and 404.
-          BASE_PATH: ${{ vars.BASE_PATH }}
-        run: node build.mjs
-
-      - name: Test
-        run: node --test test/*.test.mjs
-
-      # build-cv.mjs emits one HTML file per locale, which the tests above
-      # already asserted against, and render-cv.mjs prints each through Chrome
-      # to a PDF beside it under the same basename, the name the site links
-      # to, so nothing is renamed afterwards.
+      # Chrome for Testing, pinned by version and SHA-256 in
+      # scripts/fetch-chrome.sh, prints the CVs; poppler's pdfinfo and the
+      # CV's font come from the runner's apt. Nothing comes from PyPI or npm:
+      # this job uploads the site and the CVs, so a package installed here
+      # could rewrite them.
       #
-      # Chrome is the one binary this pipeline runs that is not Node, and it
-      # is pinned twice: an exact Chrome for Testing version, so a Chrome
-      # release cannot silently repaginate the CV, and the SHA-256 of that
-      # download, so the bytes that run here are the bytes that were checked.
-      # Nothing comes from PyPI or npm: this job uploads the site that the
-      # deploy job publishes, so a package installed here could rewrite it.
-      # To bump: take Stable from
-      # https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json,
-      # download its linux64 chrome-headless-shell zip, and update both.
-      #
-      # Tagged so the PDF carries its headings, lists and reading order for
-      # screen readers. Then each PDF is held to what only the rendered file
-      # can show: that it is tagged, and (test/rendered/) that it is exactly
-      # two pages. A copy change that tips a locale onto a third page, or a
-      # section lost down to one, fails here.
-      - name: Render the CVs
-        env:
-          CHROME_VERSION: "158.0.8127.88"
-          CHROME_SHA256: "63401333cc587645bfaeea7f0c90958b327d249251e23954a47f30112ca23d5b"
+      # scripts/release.sh is the whole gate, the same one the Heroku image
+      # build runs: build dist/, test it, render each locale's CV, hold every
+      # PDF to tagged and exactly two pages, and only then copy them into
+      # dist/ under the names the site links to.
+      - name: Build, test and render the CVs
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-liberation poppler-utils
-          curl -fsSL -o "$RUNNER_TEMP/chs.zip" \
-            "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip"
-          echo "$CHROME_SHA256  $RUNNER_TEMP/chs.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/chs.zip" -d "$RUNNER_TEMP"
-          export CHROME="$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
+          CHROME="$(sh scripts/fetch-chrome.sh "$RUNNER_TEMP/chrome")"
           "$CHROME" --version
-          node build-cv.mjs
-          node scripts/render-cv.mjs
-          for pdf in dist-cv/*.pdf; do
-            pages=$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')
-            tagged=$(pdfinfo "$pdf" | awk '/^Tagged:/ {print $2}')
-            echo "$pdf: $pages pages, tagged: $tagged"
-            if [ "$tagged" != "yes" ]; then
-              echo "::error::$pdf is not a tagged PDF"; exit 1
-            fi
-          done
-          node --test test/rendered/*.test.mjs
-
-      # Published from this site rather than from a GitHub release. A release
-      # asset on a private repository is served only to an authenticated
-      # browser session, so the download button 404'd for exactly the people it
-      # exists for. Copied in after the build: never committed, never in
-      # site/public/, a build output like index.html. Each locale's page links
-      # to its own file; test/cv.test.mjs holds those links to these names.
-      - name: Publish the CVs into the site
-        run: cp dist-cv/*.pdf dist/
+          CHROME="$CHROME" sh scripts/release.sh
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -146,46 +87,9 @@ jobs:
           name: site
           path: dist/
           retention-days: 1
-          include-hidden-files: true
 
-  # A green build of main is what gets published: the same bytes the tests
-  # ran against, not a second build that could differ.
-  deploy:
-    needs: tests
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
-    # Never cancel a deploy in flight; a half-published site is worse than a
-    # slightly late one.
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    steps:
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: site
-          path: dist
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      # `include-hidden-files` is not decoration: this action stopped packing
-      # dotfiles in v4, and dist/.nojekyll is a dotfile. Without it Pages runs
-      # the upload through Jekyll, which drops vendor/ (the Bootstrap the
-      # whole site is styled with), and the site arrives unstyled.
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: dist
-          include-hidden-files: true
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-  # The CV follows the same rule as the site: a green build of main publishes,
-  # and it publishes the bytes the tests ran against rather than a second
-  # render that could differ.
+  # A green build of main publishes the CVs to the `cv` release, the bytes the
+  # tests ran against rather than a second render that could differ.
   #
   # The asset hangs off a fixed `cv` tag rather than a dated release, because
   # the site links to it by URL. /releases/latest/ would resolve to whatever

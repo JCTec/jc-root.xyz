@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 
-import { CSP_HEADER } from "../lib/headers.mjs";
+import { CSP_HEADER, HSTS_FROM_ORIGIN } from "../lib/headers.mjs";
 import { createSiteServer } from "../scripts/serve.mjs";
 
 let server;
@@ -98,5 +98,6 @@ test("Every response carries the edge policy, errors included", async () => {
         const res = await get(path);
         assert.equal(res.headers["content-security-policy"], CSP_HEADER, `${path} (${res.status})`);
         assert.equal(res.headers["x-content-type-options"], "nosniff", `${path} (${res.status})`);
+        assert.equal(res.headers["strict-transport-security"], HSTS_FROM_ORIGIN, `${path} (${res.status})`);
     }
 });

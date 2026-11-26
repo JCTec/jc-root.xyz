@@ -1,7 +1,7 @@
-/* GitHub Pages ignores this policy; Cloudflare reapplies it. The rules stay
-   tested because the README's edge configuration is generated from them by
-   hand, and because the ?v= regression test in build.test.mjs asks this
-   function which assets are long-cached. */
+/* The origin (scripts/serve.mjs) sends this policy and Cloudflare reapplies
+   it. The rules stay tested because the README's edge configuration is
+   generated from them by hand, and because the ?v= regression test in
+   build.test.mjs asks this function which assets are long-cached. */
 
 import assert from "node:assert/strict";
 import { test } from "node:test";

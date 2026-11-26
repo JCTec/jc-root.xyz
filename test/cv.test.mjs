@@ -417,17 +417,22 @@ test("The CV renders one self-contained file per locale, named as it is publishe
     }
 });
 
-/* The site links to each CV by path, and CI decides what the published files
-   are called. Those live in two different files and two different languages,
-   and nothing but this test connects them: a rename on one side alone
-   publishes a button that 404s, which no other check here would notice
-   because both files remain perfectly valid on their own.
+/* The site links to each CV by path, and the release script decides what the
+   published files are called. Those live in two different files and two
+   different languages, and nothing but this test connects them: a rename on
+   one side alone publishes a button that 404s, which no other check here would
+   notice because both files remain perfectly valid on their own.
 
-   The render already writes each locale under its published basename, so CI
-   only has to keep the basenames: render every HTML beside itself, copy every
-   PDF into dist/ unrenamed, and upload every PDF unrenamed. */
-test("The files CI publishes are the files the site links to", () => {
-    const workflow = readFileSync(join(root, ".github/workflows/ci.yml"), "utf8");
+   The render already writes each locale under its published basename, so
+   scripts/release.sh only has to keep the basenames: render every HTML beside
+   itself and copy every PDF into dist/ unrenamed. CI and the Heroku image
+   build both run that script, and CI uploads every PDF unrenamed. */
+const read = (path) => readFileSync(join(root, path), "utf8");
+
+test("The files the site serves are the files it links to", () => {
+    const release = read("scripts/release.sh");
+    const workflow = read(".github/workflows/ci.yml");
+    const dockerfile = read("Dockerfile");
 
     // Each locale's page links a path whose basename the render produced.
     for (const locale of LOCALES) {
@@ -438,51 +443,67 @@ test("The files CI publishes are the files the site links to", () => {
         assert.equal(served.lastIndexOf("/"), 0, `${served} is not at the site root`);
     }
 
-    // What Pages serves: every render, copied into dist/ under its own name.
-    assert.ok(workflow.includes("node build-cv.mjs\n") && workflow.includes("node scripts/render-cv.mjs\n"),
-        "ci.yml does not build the CV HTML and print each to a PDF of the same basename");
-    assert.ok(workflow.indexOf("node build-cv.mjs\n") < workflow.indexOf("node scripts/render-cv.mjs\n"),
-        "ci.yml renders the CVs before building them");
+    // Both builders run the one gate: CI, and the image Heroku serves.
+    assert.ok(workflow.includes("sh scripts/release.sh\n"), "ci.yml does not run scripts/release.sh");
+    assert.ok(dockerfile.includes("sh scripts/release.sh\n"), "the Dockerfile does not run scripts/release.sh");
+    assert.ok(dockerfile.includes("COPY --from=build /src/dist ./dist"),
+        "the image does not serve the dist/ release.sh built");
+
+    // What the site serves: every render, copied into dist/ under its own name.
+    const buildCv = release.indexOf("node build-cv.mjs\n");
+    const render = release.indexOf("node scripts/render-cv.mjs\n");
+    assert.ok(buildCv > 0 && render > 0,
+        "release.sh does not build the CV HTML and print each to a PDF of the same basename");
+    assert.ok(buildCv < render, "release.sh renders the CVs before building them");
     // Tagged for accessibility, and held to exactly two pages: both are
     // checked on the rendered PDFs, the only place either can be seen. The
     // page count is test/rendered/, which must run after the render and
     // before the PDFs are published.
-    assert.match(workflow, /pdfinfo "\$pdf"/, "ci.yml does not inspect the rendered PDFs");
-    assert.match(workflow, /Tagged:/, "ci.yml does not check the PDFs are tagged");
-    const render = workflow.indexOf("node scripts/render-cv.mjs\n");
-    const pages = workflow.indexOf("node --test test/rendered/*.test.mjs");
-    const publish = workflow.indexOf("run: cp dist-cv/*.pdf dist/");
+    assert.match(release, /pdfinfo "\$pdf"/, "release.sh does not inspect the rendered PDFs");
+    assert.match(release, /Tagged:/, "release.sh does not check the PDFs are tagged");
+    const pages = release.indexOf("node --test test/rendered/*.test.mjs");
+    const publish = release.indexOf("\ncp dist-cv/*.pdf dist/\n");
+    assert.ok(publish > 0, "release.sh never copies the rendered PDFs into dist/ unrenamed");
     assert.ok(pages > render && pages < publish,
-        "ci.yml does not hold the rendered CVs to two pages before publishing them");
-    assert.ok(workflow.includes("run: cp dist-cv/*.pdf dist/"),
-        "ci.yml never copies the rendered PDFs into dist/ unrenamed");
+        "release.sh does not hold the rendered CVs to two pages before publishing them");
 
     // And the release assets, which are the same bytes under the same names.
     assert.ok(workflow.includes("path: dist-cv/*.pdf"), "the cv artifact is not every PDF");
     const uploaded = workflow.match(/gh release upload cv (\S+) --clobber/);
     assert.ok(uploaded, "no `gh release upload` line found in ci.yml");
     assert.equal(uploaded[1], "*.pdf", `the release uploads ${uploaded[1]}, not every PDF`);
-    assert.ok(!/\bmv\b.*\.pdf/.test(workflow), "ci.yml renames a PDF; the render already named it");
+    for (const [name, source] of [["ci.yml", workflow], ["release.sh", release]]) {
+        assert.ok(!/\bmv\b.*\.pdf/.test(source), `${name} renames a PDF; the render already named it`);
+    }
 });
 
-/* The CV is printed by a downloaded Chrome, in the same job that uploads the
-   site the deploy job publishes. Whatever runs there can rewrite dist/, so it
-   is pinned to an exact build and checked against its hash before it runs,
-   and nothing is installed from a package registry at all: WeasyPrint's
-   unpinned PyPI dependencies were exactly that hole. */
-test("CI renders with a pinned, hash-checked Chrome and installs no packages", () => {
-    const workflow = readFileSync(join(root, ".github/workflows/ci.yml"), "utf8");
+/* The CV is printed by a downloaded Chrome, in the build that produces the
+   site. Whatever runs there can rewrite dist/, so it is pinned to an exact
+   build and checked against its hash before it runs, and nothing is installed
+   from a package registry at all: WeasyPrint's unpinned PyPI dependencies
+   were exactly that hole. */
+test("Both builders render with the one pinned, hash-checked Chrome and install no packages", () => {
+    const fetch = read("scripts/fetch-chrome.sh");
 
-    assert.match(workflow, /CHROME_VERSION: "\d+\.\d+\.\d+\.\d+"/, "CHROME_VERSION is not an exact version");
-    assert.match(workflow, /CHROME_SHA256: "[0-9a-f]{64}"/, "CHROME_SHA256 is not a SHA-256");
-    const verify = workflow.indexOf('sha256sum -c -');
-    const unzip = workflow.indexOf("unzip ");
+    assert.match(fetch, /\nCHROME_VERSION="\d+\.\d+\.\d+\.\d+"\n/, "CHROME_VERSION is not an exact version");
+    assert.match(fetch, /\nCHROME_SHA256="[0-9a-f]{64}"\n/, "CHROME_SHA256 is not a SHA-256");
+    const verify = fetch.indexOf("sha256sum -c -");
+    const unzip = fetch.indexOf("unzip ");
     assert.ok(verify > 0 && verify < unzip, "the Chrome download is not hash-checked before it is unpacked");
-    assert.ok(workflow.indexOf("$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip") > 0,
+    assert.ok(fetch.includes("$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip"),
         "the download is not the pinned version");
 
-    assert.ok(!/\bpip3? install\b|\bnpm (i|ci|install)\b|\bnpx\b|\byarn\b|\bpnpm\b/.test(workflow),
-        "ci.yml installs from a package registry");
+    // The pin lives in one place: neither builder carries a Chrome of its own.
+    for (const path of [".github/workflows/ci.yml", "Dockerfile"]) {
+        const source = read(path);
+        assert.ok(source.includes('CHROME="$(sh scripts/fetch-chrome.sh '), `${path} does not print with fetch-chrome.sh`);
+        assert.ok(!/CHROME_(VERSION|SHA256)|chrome-for-testing/.test(source), `${path} pins a Chrome of its own`);
+    }
+
+    for (const path of [".github/workflows/ci.yml", "Dockerfile", "scripts/release.sh", "scripts/fetch-chrome.sh"]) {
+        assert.ok(!/\bpip3? install\b|\bnpm (i|ci|install)\b|\bnpx\b|\byarn\b|\bpnpm\b/.test(read(path)),
+            `${path} installs from a package registry`);
+    }
 });
 
 /* The PDF keeps one name on every release, so the page links it with a ?v=

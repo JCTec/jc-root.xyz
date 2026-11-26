@@ -3,7 +3,8 @@
  *
  * The Vapor original did this work per request. Nothing about it was dynamic:
  * no database, no session, no input that reaches the origin. So it happens
- * here instead, and the output is a directory GitHub Pages can serve.
+ * here instead, and the output is a directory any static server can serve:
+ * in production, scripts/serve.mjs in the Heroku image (Dockerfile).
  *
  * Usage:  node build.mjs [outDir]        (default: dist)
  * Env:    see lib/content.mjs for the full list; CANONICAL_HOST and
@@ -63,31 +64,12 @@ export function build(outDir, { env = process.env } = {}) {
         written.push(relativePath);
     }
 
-    /* The custom domain. Written on every build, so a redeploy cannot quietly
-       drop it and 404 the whole site.
-
-       PAGES_PREVIEW withholds it, and is for exactly one situation: publishing
-       to a repository before DNS points at it. A CNAME file claims the domain
-       the moment it is deployed, and Pages then redirects its own
-       *.github.io URL to a domain that still resolves somewhere else, so the
-       preview you wanted to look at becomes unreachable. Unset it to cut
-       over. */
-    if (!env.PAGES_PREVIEW) {
-        writeFileSync(join(outDir, "CNAME"), `${config.canonicalHost}\n`, "utf8");
-    }
-    // The marker that stops Pages running the output through Jekyll, which
-    // would otherwise drop any file whose name starts with `_`.
-    writeFileSync(join(outDir, ".nojekyll"), "", "utf8");
-
     return { config, written };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
     const outDir = join(root, process.argv[2] ?? "dist");
     const { config, written } = build(outDir);
-    if (process.env.PAGES_PREVIEW) {
-        console.log("  PAGES_PREVIEW set: no CNAME written, the custom domain is not claimed");
-    }
     console.log(`built ${written.length} files → ${outDir}`);
     console.log(`  base URL     ${config.siteBaseURL}`);
     console.log(`  asset stamp  ${config.assetVersion}`);
