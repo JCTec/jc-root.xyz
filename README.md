@@ -76,13 +76,12 @@ Three layers, split by what each can actually see.
 Invariants of the build and of the markup it emits.
 
 **`node --test test/rendered/*.test.mjs`**: the rendered CVs, which the
-hermetic suite cannot see. Needs the PDFs in `dist-cv/` (WeasyPrint 69.0,
-`--pdf-tags`) and poppler's `pdfinfo`; CI runs it right after rendering them.
+hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`)
+and poppler's `pdfinfo`; CI runs it right after rendering them.
 Each locale's CV must be exactly two pages.
 
 **`node scripts/browser-check.mjs`**: needs a running server and a local
-Chrome, so it stays out of CI (adding a browser there would mean a third-party
-toolchain this repo deliberately avoids). Run it before a deploy that touches
+Chrome, so it is not part of CI. Run it before a deploy that touches
 CSS, JS or the template. It checks what only an engine can compute: layout,
 focus-ring contrast, `requestAnimationFrame` behaviour, the sent-confirmation
 reveal, and **the returning visitor**: today's markup rendered against the last
@@ -156,27 +155,31 @@ credential, degree, skill and language. Structural markup in
 `cv-template.mjs`, a section added to the page outside `contentSections`, or a
 `cv.*.strings` file reappearing in `site/strings/` all fail the suite.
 
-Rendering is two steps, and only the second one is not Node:
+Rendering is two steps, both Node; the second drives a Chrome:
 
 ```sh
-node build-cv.mjs   # → dist-cv/juan-carlos-estevez-cv{,.es,.fr}.html
-for f in dist-cv/*.html; do weasyprint --pdf-tags "$f" "${f%.html}.pdf"; done   # pip install weasyprint==69.0
+node build-cv.mjs           # → dist-cv/juan-carlos-estevez-cv{,.es,.fr}.html
+node scripts/render-cv.mjs  # → the .pdf beside each; CHROME=/path/to/chrome to choose one
 ```
 
 Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
-nothing to cache), and the test suite asserts against *those*. WeasyPrint only
-rasterizes, it runs in CI, and it is pinned so a release of it cannot silently
-repaginate the document. The PDFs are tagged (`--pdf-tags`: real headings,
-lists and reading order for screen readers), and **each must fit on two
-pages**. CI checks both on the rendered files and fails the build otherwise,
+nothing to cache), and the test suite asserts against *those*. Chrome only
+prints them (`Page.printToPDF` over the DevTools Protocol, through the same
+package-free client `browser-check.mjs` uses). In CI it is a Chrome for Testing
+build pinned by version and SHA-256 in `ci.yml`, so a Chrome release cannot
+silently repaginate the document and nothing is installed from a package
+registry in the job that uploads the site. Locally any Chrome renders; set
+`CHROME` to the same version to see exactly what CI will. The PDFs are tagged
+(real headings, lists and reading order for screen readers), and **each must
+fit on two pages**. CI checks both on the rendered files and fails the build otherwise,
 so a copy change that pushes a locale onto a third page is caught before it
 publishes; tighten the copy, or the print stylesheet, to fix it.
 
 **The Download CV link is stamped.** The PDF keeps one name on every release,
 so each page links it as `…-cv.pdf?v=<stamp>`, twelve hex characters of a
 SHA-256 over the CV's HTML (`cvVersion`, computed in `buildPageContext` from
-the same render WeasyPrint is given). Edit the copy and the stamp changes, so
+the same render Chrome prints). Edit the copy and the stamp changes, so
 the next click is a URL no browser or CDN has cached; the page itself is never
 cached, so a visitor always has the current link. A build that changes nothing
 keeps the stamp. `test/cv.test.mjs` checks each page links its CV under the
@@ -186,7 +189,7 @@ hash of the CV that build renders.
 `dist/index.html`; a binary in the tree would start drifting from the catalog
 that generates it the first time someone edited the strings and forgot to
 re-render. The render writes each file under its *published* basename, so
-WeasyPrint's output is already the file the site links to; CI copies them
+the PDF Chrome prints is already the file the site links to; CI copies them
 into `dist/` after the render, so Pages publishes them at `CV_PATH` and its
 locale variants alongside the site, and every push to main replaces them.
 
@@ -202,8 +205,8 @@ Two consequences worth knowing:
 - The workflow artifact of the same file **is** a zip. GitHub zips every
   artifact server-side, single file or not, with no setting to opt out. The
   artifact is for checking a PR; `dist/` is what people download.
-- `build.mjs` cannot produce this asset: rendering it needs WeasyPrint, which
-  is Python. So it is the one thing the page references that a bare
+- `build.mjs` cannot produce this asset: rendering it needs a Chrome, which
+  only CI is guaranteed to have. So it is the one thing the page references that a bare
   `node build.mjs` does not emit, and `test/build.test.mjs` exempts them by
   name. The invariant is not weakened, only split: `test/cv.test.mjs` asserts
   that each page links the basename the render produced, and reads the
@@ -428,7 +431,7 @@ Verified against production after the move to GitHub Pages:
 | CSP in a real browser | no violations (`scripts/browser-check.mjs` against `https://jc-root.xyz`) |
 | Source exposure | only `dist/` is published; `/.git/*`, `/lib/*`, `/site/*`, `/build.mjs` all 404, no directory listings |
 | Secrets | none in the working tree or in the full history |
-| Supply chain | no runtime or build dependencies; workflow actions pinned to commit SHAs |
+| Supply chain | no runtime or build dependencies, nothing installed from a package registry; workflow actions pinned to commit SHAs; the CV's Chrome pinned by version and SHA-256 |
 | DNSSEC | enabled at Cloudflare, **pending** the registrar DS record |
 | Mail | The domain neither sends nor receives: null MX (RFC 7505), `v=spf1 -all`, DMARC `p=reject; sp=reject` with strict alignment, and a `*._domainkey` empty key revoking every selector. Exactly one SPF and one DMARC record, which is what makes them evaluate at all |
 

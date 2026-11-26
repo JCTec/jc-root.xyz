@@ -93,8 +93,8 @@ test("Every locale is published, each with its own lang and copy", () => {
     }
 });
 
-/* The assets `build.mjs` cannot produce. Rendering the CVs needs WeasyPrint,
-   which is Python and lives only in CI, so the PDFs are copied into dist/
+/* The assets `build.mjs` cannot produce. Rendering the CVs needs a Chrome,
+   which only CI is guaranteed to have, so the PDFs are copied into dist/
    there rather than written here. The invariant is not weakened, only split in
    two: `The files CI publishes are the files the site links to` in cv.test.mjs
    reads the workflow and asserts that copy exists and lands under exactly

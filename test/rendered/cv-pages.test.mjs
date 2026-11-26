@@ -1,12 +1,12 @@
 /* The rendered CVs: what only the PDFs can show.
  *
  * Not part of the hermetic suite (`test/*.test.mjs` does not reach this
- * directory): it needs the PDFs WeasyPrint writes into dist-cv/, and
+ * directory): it needs the PDFs render-cv.mjs writes into dist-cv/, and
  * poppler's pdfinfo to read them. CI runs it in the render step, right after
- * WeasyPrint. Locally:
+ * the render. Locally:
  *
  *     node build-cv.mjs
- *     for f in dist-cv/*.html; do weasyprint --pdf-tags "$f" "${f%.html}.pdf"; done
+ *     node scripts/render-cv.mjs
  *     node --test test/rendered/*.test.mjs
  *
  * A missing PDF fails rather than skips: a check that quietly passes when

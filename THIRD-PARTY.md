@@ -39,6 +39,15 @@ and the bundled JS are vendored: no source maps, RTL builds, or examples. See
 Both are unmodified and served only when a visitor picks them in the reading
 settings; the browser never fetches a face no text uses.
 
+## Chrome for Testing (CI only, not served)
+
+- **What:** `chrome-headless-shell`, the build CI uses to print the CV HTML to
+  PDF (`scripts/render-cv.mjs`). Nothing from it is served; only the PDFs it
+  writes are.
+- **Pinned:** exact version and SHA-256 of the download in
+  `.github/workflows/ci.yml`; `test/cv.test.mjs` checks both are there.
+- **Source:** https://googlechromelabs.github.io/chrome-for-testing/
+
 ## Everything else
 
 There is nothing else. The build has no dependencies: no `node_modules`, no

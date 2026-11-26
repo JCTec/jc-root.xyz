@@ -15,96 +15,11 @@
  * Requires Node 22+ (global WebSocket) and a local Chrome. Exits non-zero on
  * the first failing check, so it works as a pre-deploy gate.
  */
-import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+
+import { findChrome, launchChrome, sleep } from "./cdp.mjs";
 
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8080";
-const PORT = 9333;
-const CHROME_CANDIDATES = [
-    process.env.CHROME,
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-].filter(Boolean);
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-/* ---- tiny CDP client ------------------------------------------------- */
-
-class Page {
-    constructor(ws) {
-        this.ws = ws;
-        this.id = 0;
-        this.pending = new Map();
-        this.consoleErrors = [];
-        ws.onmessage = (e) => {
-            const m = JSON.parse(e.data);
-            if (m.id && this.pending.has(m.id)) {
-                const { resolve, reject } = this.pending.get(m.id);
-                this.pending.delete(m.id);
-                m.error ? reject(new Error(JSON.stringify(m.error))) : resolve(m.result);
-                return;
-            }
-            if (m.method === "Log.entryAdded" && m.params.entry.level === "error") {
-                this.consoleErrors.push(m.params.entry.text);
-            }
-            if (m.method === "Runtime.exceptionThrown") {
-                const d = m.params.exceptionDetails;
-                this.consoleErrors.push(d.exception?.description || d.text);
-            }
-            if (m.method === "Fetch.requestPaused") this.onPaused?.(m.params);
-        };
-    }
-
-    send(method, params = {}) {
-        return new Promise((resolve, reject) => {
-            const id = ++this.id;
-            this.pending.set(id, { resolve, reject });
-            this.ws.send(JSON.stringify({ id, method, params }));
-        });
-    }
-
-    /** Evaluate in the page and return the value, surfacing page-side throws. */
-    async eval(expression) {
-        const r = await this.send("Runtime.evaluate", {
-            expression, returnByValue: true, awaitPromise: true,
-        });
-        if (r.exceptionDetails) {
-            throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
-        }
-        return r.result.value;
-    }
-
-    async load(path = "/", { settle = 2500 } = {}) {
-        this.consoleErrors = [];
-        await this.send("Page.navigate", { url: BASE_URL + path });
-        await sleep(settle);
-    }
-}
-
-async function connect(browserPort) {
-    for (let i = 0; i < 80; i++) {
-        try {
-            const list = await (await fetch(`http://127.0.0.1:${browserPort}/json/list`)).json();
-            const target = list.find((t) => t.type === "page");
-            if (target) {
-                const ws = new WebSocket(target.webSocketDebuggerUrl);
-                await new Promise((r) => (ws.onopen = r));
-                const page = new Page(ws);
-                await page.send("Page.enable");
-                await page.send("Runtime.enable");
-                await page.send("Log.enable");
-                await page.send("Network.enable");
-                return page;
-            }
-        } catch { /* not up yet */ }
-        await sleep(250);
-    }
-    throw new Error("Chrome never exposed a debuggable page");
-}
 
 /* ---- check harness ---------------------------------------------------- */
 
@@ -187,7 +102,7 @@ const CANVAS_HASH = `(function () {
 
 /* ---- main -------------------------------------------------------------- */
 
-const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
+const chrome = findChrome();
 if (!chrome) {
     console.error("No Chrome found. Set CHROME=/path/to/chrome");
     process.exit(2);
@@ -199,16 +114,12 @@ try {
     process.exit(2);
 }
 
-const profile = mkdtempSync(join(tmpdir(), "jc-browser-check-"));
-const proc = spawn(chrome, [
-    "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-    `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-    "--window-size=1440,900", "about:blank",
-], { stdio: "ignore" });
+const { page, close } = await launchChrome(chrome, {
+    args: ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1440,900"],
+    baseUrl: BASE_URL,
+});
 
-let page;
 try {
-    page = await connect(PORT);
     await page.send("Emulation.setDeviceMetricsOverride", {
         width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
     });
@@ -385,18 +296,7 @@ try {
     });
 
 } finally {
-    try { page?.ws.close(); } catch { /* already gone */ }
-    proc.kill();
-    // Chrome keeps writing to its profile for a moment after SIGTERM; removing
-    // it too early races that. Wait for exit, then clean up best-effort: a
-    // leftover temp directory must never fail the run.
-    await new Promise((resolve) => {
-        const done = setTimeout(resolve, 3000);
-        proc.once("exit", () => { clearTimeout(done); resolve(); });
-    });
-    try {
-        rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-    } catch { /* best effort */ }
+    await close();
 }
 
 const failed = results.filter((r) => !r.ok);

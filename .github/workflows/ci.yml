@@ -86,30 +86,41 @@ jobs:
       - name: Test
         run: node --test test/*.test.mjs
 
-      # WeasyPrint is the only part of this pipeline that is not Node, and it
-      # is confined to this one step: build-cv.mjs emits one HTML file per
-      # locale, which the tests above already asserted against, and this turns
-      # each into a PDF beside it under the same basename, the name the site
-      # links to, so nothing is renamed afterwards. Pinned to the version that
-      # rendered the CV this replaces, so a WeasyPrint release cannot silently
-      # repaginate the document.
+      # build-cv.mjs emits one HTML file per locale, which the tests above
+      # already asserted against, and render-cv.mjs prints each through Chrome
+      # to a PDF beside it under the same basename, the name the site links
+      # to, so nothing is renamed afterwards.
       #
-      # Tagged (--pdf-tags) so the PDF carries its headings, lists and reading
-      # order for screen readers. Then each PDF is held to what only the
-      # rendered file can show: that it is tagged, and (test/rendered/) that
-      # it is exactly two pages. A copy change that tips a locale onto a
-      # third page, or a section lost down to one, fails here.
+      # Chrome is the one binary this pipeline runs that is not Node, and it
+      # is pinned twice: an exact Chrome for Testing version, so a Chrome
+      # release cannot silently repaginate the CV, and the SHA-256 of that
+      # download, so the bytes that run here are the bytes that were checked.
+      # Nothing comes from PyPI or npm: this job uploads the site that the
+      # deploy job publishes, so a package installed here could rewrite it.
+      # To bump: take Stable from
+      # https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json,
+      # download its linux64 chrome-headless-shell zip, and update both.
+      #
+      # Tagged so the PDF carries its headings, lists and reading order for
+      # screen readers. Then each PDF is held to what only the rendered file
+      # can show: that it is tagged, and (test/rendered/) that it is exactly
+      # two pages. A copy change that tips a locale onto a third page, or a
+      # section lost down to one, fails here.
       - name: Render the CVs
+        env:
+          CHROME_VERSION: "158.0.8127.88"
+          CHROME_SHA256: "63401333cc587645bfaeea7f0c90958b327d249251e23954a47f30112ca23d5b"
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libpango-1.0-0 libpangoft2-1.0-0 fonts-liberation poppler-utils
-          python3 -m venv .venv
-          .venv/bin/pip install --quiet weasyprint==69.0
+          sudo apt-get install -y --no-install-recommends fonts-liberation poppler-utils
+          curl -fsSL -o "$RUNNER_TEMP/chs.zip" \
+            "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip"
+          echo "$CHROME_SHA256  $RUNNER_TEMP/chs.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/chs.zip" -d "$RUNNER_TEMP"
+          export CHROME="$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
+          "$CHROME" --version
           node build-cv.mjs
-          for html in dist-cv/*.html; do
-            .venv/bin/weasyprint --pdf-tags "$html" "${html%.html}.pdf"
-          done
+          node scripts/render-cv.mjs
           for pdf in dist-cv/*.pdf; do
             pages=$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')
             tagged=$(pdfinfo "$pdf" | awk '/^Tagged:/ {print $2}')
