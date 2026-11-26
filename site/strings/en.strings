@@ -190,7 +190,7 @@
 "stack_core_label" = "Core";
 "stack_also_label" = "Also";
 "stack_media_label" = "Media & creative tools";
-"stack_core_items" = "Swift|SwiftUI (incl. 6)|UIKit|Objective-C|Combine|Swift Concurrency (async/await, Swift 6 strict concurrency)|Vapor 4 (server-side Swift)|MVVM|Clean Architecture|Coordinators|XCTest + XCUITest (Robot Pattern)|Swift Package Manager|GitHub Actions CI/CD|Accessibility (a11y, VoiceOver)|Internationalization (i18n)";
+"stack_core_items" = "Swift|SwiftUI (incl. 6)|UIKit|Objective-C|Combine|Swift Concurrency (async/await, Swift 6 strict concurrency)|Vapor 4 (server-side Swift)|MVVM|Clean Architecture|Coordinators|XCTest + XCUITest (Robot Pattern)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accessibility (a11y, VoiceOver)|Internationalization (i18n)";
 "stack_also_items" = "GraphQL|REST|Firebase|Realm|RxSwift|Stripe|Performance optimization|Xcode Instruments profiling|AI / agentic development (Claude, OpenAI, xAI, Ollama)|Apple Foundation Models (on-device LLM, tool calling)|SwiftData|App Intents|StoreKit 2|JavaScript|HTML & CSS|Leaf (server-rendered)|Fluent + PostgreSQL|Web security (sessions, CSRF, token auth)|iOS app security & hardening|SEO & structured data|Flutter (Dart)|MDM-managed devices";
 "stack_media_items" = "Final Cut Pro|GarageBand|ffmpeg (scripted video automation)";
 

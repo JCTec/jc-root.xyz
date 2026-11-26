@@ -12,8 +12,8 @@ the first call through release. Specialties: Swift, SwiftUI (incl. 6),
 UIKit, Objective-C, Combine, Swift Concurrency (async/await, Swift 6
 strict concurrency), Vapor 4 (server-side Swift, since Vapor 3), MVVM,
 Clean Architecture, Coordinators, XCTest + XCUITest (Robot Pattern), Swift
-Package Manager, GitHub Actions CI/CD, Accessibility (a11y, VoiceOver),
-Internationalization (i18n).
+Package Manager, GitHub Actions CI/CD, Fastlane, Accessibility (a11y,
+VoiceOver), Internationalization (i18n).
 Media and creative tools: Final Cut Pro, GarageBand, ffmpeg (scripted video automation).
 Modernizes legacy codebases, builds for
 accessibility, treats testing as part of the craft. At Alaska Airlines,
