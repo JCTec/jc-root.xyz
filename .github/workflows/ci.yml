@@ -67,11 +67,6 @@ jobs:
 
       - name: Build
         env:
-          # Not a secret: it is a public form endpoint and it ends up in the
-          # published HTML either way. Setting it here is what keeps the raw
-          # address out of the markup and out of the repository. Unset, the
-          # build falls back to the email-based endpoint.
-          FORMSUBMIT_ENDPOINT: ${{ vars.FORMSUBMIT_ENDPOINT }}
           # Set while DNS still points somewhere else: withholds dist/CNAME so
           # the deploy does not claim jc-root.xyz and redirect the preview URL
           # to a host that is not this one. Delete the variable to cut over.
@@ -139,15 +134,6 @@ jobs:
       # to its own file; test/cv.test.mjs holds those links to these names.
       - name: Publish the CVs into the site
         run: cp dist-cv/*.pdf dist/
-
-      # The endpoint is a repository variable, and unset it renders a
-      # placeholder rather than a destination. This is where that is caught:
-      # a form nobody can submit looks completely fine until someone tries.
-      - name: The contact form has a destination
-        run: |
-          if grep -rIq 'FORMSUBMIT_ENDPOINT-is-unset' dist/; then
-            echo "::error::FORMSUBMIT_ENDPOINT is unset; the contact form would be dead on arrival"; exit 1
-          fi
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

@@ -91,5 +91,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`built ${written.length} files → ${outDir}`);
     console.log(`  base URL     ${config.siteBaseURL}`);
     console.log(`  asset stamp  ${config.assetVersion}`);
-    console.log(`  form action  ${config.formSubmitEndpoint}`);
 }

@@ -69,7 +69,7 @@ const FOCUS = `(function () {
     var bg = parse(getComputedStyle(document.body).backgroundColor);
     var seen = [], worst = null;
     document.querySelectorAll("a[href], button, input:not([type=hidden]), textarea, select").forEach(function (el) {
-        if (el.classList.contains("honey") || el.offsetParent === null && el.className !== "skip-link") return;
+        if (el.offsetParent === null && el.className !== "skip-link") return;
         el.focus();
         var s = getComputedStyle(el);
         var visible = s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
@@ -250,49 +250,24 @@ try {
         return seen.join(", ");
     });
 
-    /* A submit lock the back button cannot clear is a dead form. */
-    await check("contact form submit lock releases on a restored page", async () => {
+    /* The contact section is the address, and on a phone it must wrap rather
+       than push the page sideways. */
+    await check("the contact address is linked and fits a phone", async () => {
+        await page.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
         await page.load("/");
-        await page.eval(`(function () {
-            var f = document.querySelector(".contact-form");
-            f.querySelector("#cf-name").value = "a";
-            f.querySelector("#cf-email").value = "a@b.co";
-            f.querySelector("#cf-message").value = "hi";
-            f.addEventListener("submit", function (e) { e.preventDefault() });
-            f.requestSubmit();
+        const mail = await page.eval(`(function () {
+            var a = document.querySelector("#contact a[href^='mailto:']");
+            if (!a) return null;
+            var r = a.getBoundingClientRect();
+            return { href: a.getAttribute("href"), text: a.textContent.trim(), right: r.right, width: innerWidth,
+                     overflows: document.documentElement.scrollWidth > innerWidth + 1 };
         })()`);
-        await sleep(300);
-        assert(await page.eval(`document.querySelector(".contact-form button[type=submit]").disabled`),
-            "submitting did not lock the button");
-        await page.eval(`window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); "ok"`);
-        await sleep(200);
-        assert((await page.eval(`document.querySelector(".contact-form button[type=submit]").disabled`)) === false,
-            "button is still disabled after a restored pageshow; the form is dead on back-navigation");
-    });
-
-    /* The one behaviour that moved from the server into JavaScript when the
-       site went static. The server rendered the confirmation only for a
-       request carrying ?sent=1; now every copy of the page carries it hidden
-       and app.js reveals it. Both halves of that are worth checking, because
-       a page that shows the confirmation to everyone is worse than one that
-       never shows it at all. */
-    await check("the sent confirmation is hidden by default and revealed by ?sent=1", async () => {
-        await page.load("/");
-        const fresh = await page.eval(`(function () {
-            var n = document.querySelector(".form-sent");
-            return { present: !!n, visible: !!n && n.offsetParent !== null };
-        })()`);
-        assert(fresh.present, "the confirmation is not in the markup at all");
-        assert(!fresh.visible, "the confirmation is visible on a page nobody submitted");
-
-        await page.load("/?sent=1");
-        const sent = await page.eval(`(function () {
-            var n = document.querySelector(".form-sent");
-            return { visible: !!n && n.offsetParent !== null, text: n ? n.textContent.trim() : "" };
-        })()`);
-        assert(sent.visible, "?sent=1 did not reveal the confirmation");
-        assert(sent.text.length > 0, "the confirmation is visible but empty");
-        return `"${sent.text.slice(0, 40)}…"`;
+        await page.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+        assert(mail, "no mailto link in the contact section");
+        assert(mail.href === "mailto:" + mail.text, `the link (${mail.href}) and its text (${mail.text}) disagree`);
+        assert(mail.right <= mail.width, "the address runs off the side of a phone");
+        assert(!mail.overflows, "the page scrolls horizontally on a phone");
+        return mail.text;
     });
 
 } finally {

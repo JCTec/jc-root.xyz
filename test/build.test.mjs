@@ -20,8 +20,8 @@ import { after, before, test } from "node:test";
 
 import { build } from "../build.mjs";
 import { cachePolicyForPath } from "../lib/cache-policy.mjs";
-import { loadConfig, UNSET_ENDPOINT } from "../lib/content.mjs";
-import { cvPathFor } from "../lib/cv-content.mjs";
+import { loadConfig } from "../lib/content.mjs";
+import { cvPathFor, EMAIL } from "../lib/cv-content.mjs";
 import { CREDENTIAL_URLS, credentials, DEGREE_URLS, degrees, EVENT_URLS, events, languages } from "../lib/education.mjs";
 import { esc } from "../lib/html.mjs";
 import { CSP_META, REFERRER_POLICY } from "../lib/headers.mjs";
@@ -392,19 +392,14 @@ test("The policy the origin cannot send travels in the markup instead", () => {
     }
 });
 
-test("The confirmation ships hidden, so the no-JS page is correct", () => {
-    const catalog = loadCatalog(STRINGS_DIR);
+test("Contact is the address, linked, and nothing on the page posts anywhere", () => {
     for (const [locale, html] of Object.entries(pages)) {
-        const note = html.match(/<p class="form-sent"([^>]*)>([^<]*)<\/p>/);
-        assert.ok(note, `no .form-sent paragraph on ${locale}`);
-        assert.ok(note[1].includes("hidden"), ".form-sent must ship hidden");
-        assert.ok(note[2].length > 0);
-        // The copy is in the catalog, not in JS.
-        assert.ok(catalog[locale].form_sent.length > 0);
-    }
-    // ...and the form sends the visitor back to the page that carries it.
-    for (const [locale, html] of Object.entries(pages)) {
-        assert.ok(html.includes(`name="_next" value="https://jc-root.xyz${homePath(locale)}?sent=1"`));
+        const contact = html.split('id="contact"')[1]?.split("</section>")[0];
+        assert.ok(contact, `${locale}: no contact section`);
+        assert.ok(contact.includes(`<a class="btn-jc btn-jc-accent cta-email" href="mailto:${EMAIL}">${EMAIL}</a>`),
+            `${locale}: the contact section does not link the address`);
+        assert.ok(!/<form\b/.test(html), `${locale}: the page still has a form`);
+        assert.ok(!/formsubmit/i.test(html), `${locale}: FormSubmit is still referenced`);
     }
 });
 
@@ -443,13 +438,6 @@ test("Discovery surfaces agree with the pages that were emitted", () => {
     }
 
     assert.ok(existsSync(join(outDir, "llms.txt")));
-});
-
-test("An unconfigured form names the missing variable, not a destination", () => {
-    // Built with no environment, the action is a placeholder that is obviously
-    // not a form target. CI refuses to publish it: a form that silently posts
-    // nowhere looks fine until someone tries to use it.
-    assert.ok(en.includes(UNSET_ENDPOINT), "expected the placeholder endpoint");
 });
 
 test("The output carries what GitHub Pages needs to serve it", () => {

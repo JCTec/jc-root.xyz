@@ -22,7 +22,7 @@ import { build } from "../build.mjs";
 import { buildPageContext, loadConfig } from "../lib/content.mjs";
 import {
     contactEntries,
-    CV_EMAIL,
+    EMAIL,
     cvOutputName,
     cvPathFor,
     cvVersion,
@@ -105,7 +105,7 @@ const contextFor = (locale) => buildPageContext({
 const textsOf = (markup, className) =>
     [...markup.matchAll(new RegExp(`class="${className}">([^<]*)<`, "g"))].map((match) => match[1]);
 
-/* The contact form is the page's one section with nothing to print. Every
+/* The contact section is the page's one section with nothing to print. Every
    other section of the page is on the CV, in the CV's order: About, Skills,
    Experience, Selected Work, Education, Diplomas & Certifications, Languages.
    A section added to the page and missing from that list still prints, after
@@ -255,15 +255,16 @@ test("Every degree, skill and language the page shows is on the CV", () => {
 });
 
 /* The header is the page's hero facts, with the address on the citizenship
-   line. The page itself never shows the address. */
-test("The CV header carries the address on the citizenship line; the page does not", () => {
+   line. The page keeps it out of the hero: its address is in the contact
+   section, which the CV leaves out. */
+test("The CV header carries the address on the citizenship line; the page's hero does not", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const ctx = contextFor(locale);
-        assert.ok(out.includes(heroIdentity(ctx, { email: CV_EMAIL })), `${locale}: the CV lacks the hero's facts`);
-        assert.ok(out.includes(`<p class="hero-status">${esc(ctx.t.hero_status)} · <a href="mailto:${CV_EMAIL}">${CV_EMAIL}</a></p>`),
+        assert.ok(out.includes(heroIdentity(ctx, { email: EMAIL })), `${locale}: the CV lacks the hero's facts`);
+        assert.ok(out.includes(`<p class="hero-status">${esc(ctx.t.hero_status)} · <a href="mailto:${EMAIL}">${EMAIL}</a></p>`),
             `${locale}: the address is not on the citizenship line`);
         assert.ok(pages[locale].includes(heroIdentity(ctx)), `${locale}: the page lacks the hero's facts`);
-        assert.ok(!pages[locale].includes(CV_EMAIL), `${locale}: the page shows the address`);
+        assert.ok(!pages[locale].includes(heroIdentity(ctx, { email: EMAIL })), `${locale}: the page's hero shows the address`);
     }
 });
 
@@ -373,9 +374,8 @@ test("Hostile copy is escaped in the rendered CV", () => {
 });
 
 test("The contact line is the site and the profiles, the address being in the header", () => {
-    const entries = contactEntries(loadConfig({ publicDirectory: null, env: { CONTACT_EMAIL: "a@b.example" } }));
+    const entries = contactEntries(loadConfig({ publicDirectory: null, env: {} }));
     assert.ok(entries.every((entry) => !entry.href.startsWith("mailto:")), "an address reached the contact line");
-    assert.ok(!html.includes("a@b.example"));
 });
 
 test("Contact links are shown bare and linked in full", () => {

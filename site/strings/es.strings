@@ -196,12 +196,6 @@
 // Contacto
 "cta_heading" = "¿Estás creando algo para plataformas Apple?";
 "cta_all_links" = "Todos los enlaces de contacto";
-"form_name" = "Nombre";
-"form_email" = "Correo electrónico";
-"form_message" = "Mensaje";
-"form_send" = "Enviar mensaje";
-"form_subject" = "Nuevo mensaje desde jc-root.xyz";
-"form_sent" = "¡Gracias! Tu mensaje va en camino. Te responderé pronto.";
 
 // Pie de página
 "footer_name" = "Juan Carlos Estévez Rodríguez";

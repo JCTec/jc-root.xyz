@@ -197,12 +197,6 @@
 // Contact
 "cta_heading" = "Building something for Apple platforms?";
 "cta_all_links" = "All contact links";
-"form_name" = "Name";
-"form_email" = "Email";
-"form_message" = "Message";
-"form_send" = "Send message";
-"form_subject" = "New message from jc-root.xyz";
-"form_sent" = "Thanks! Your message is on its way. I'll reply soon.";
 
 // Footer
 "footer_name" = "Juan Carlos Estévez Rodríguez";

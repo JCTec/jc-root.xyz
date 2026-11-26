@@ -100,8 +100,6 @@ node scripts/browser-check.mjs
 | `CANONICAL_HOST` | `jc-root.xyz` | The custom domain. Written to `dist/CNAME` and used to derive the base URL. |
 | `SITE_BASE_URL` | `https://$CANONICAL_HOST` | Base for canonical/hreflang/sitemap/og URLs. Override to build a preview. |
 | `ASSET_VERSION` | derived from `site/public/` | Stamp for `?v=` cache busting. Normally leave unset: the build hashes the bytes of `site/public/`, so the stamp cannot disagree with the assets it names. Setting it **overrides** that: a stale value pins every asset URL. |
-| `CONTACT_EMAIL` | unset | Build-time, for the one-time FormSubmit activation build only (FormSubmit has to email the real address before it will issue an alias). **Normally leave it unset.** The CV's address is not this variable: it is `CV_EMAIL` in `lib/cv-content.mjs`. |
-| `FORMSUBMIT_ENDPOINT` | `https://formsubmit.co/<CONTACT_EMAIL>` | Contact-form POST target. **After FormSubmit activation, set this** so the address leaves the HTML entirely. In CI it is the repository variable of the same name. |
 | `BUILD_YEAR` | the current year | Footer copyright. Baked in at build time; see the scheduled rebuild below. |
 | `PAGES_PREVIEW` | unset | When set, `dist/CNAME` is **not** written. Only for publishing before DNS points at the repository: a CNAME file claims the domain on deploy, and Pages then redirects its own `*.github.io` URL to a host that still resolves elsewhere, making the preview unreachable. |
 | `GITHUB_URL` | `https://github.com/JCTec` | Hero + footer link. |
@@ -132,7 +130,7 @@ lib/cv-template.mjs   the print stylesheet, and the wrapper around the page's
                       so a new section prints properly without a rule of its
                       own. Add a rule only to refine how something looks.
 lib/cv-content.mjs    how a URL, a date and a description read on paper, the
-                      contact line, the header's address (CV_EMAIL), file names
+                      contact line, the header's address (EMAIL), file names
 contentSections(ctx, { linkLabel, print })   the CV's form of the page's
                       sections, laid out by the same function as the page
 ```
@@ -150,7 +148,7 @@ contentSections(ctx, { linkLabel, print })   the CV's form of the page's
   follows; a card's "Visit X →" button printed as its bare, clickable URL.
 
 `test/cv.test.mjs` holds the render to the page's facts: every section but the
-contact form, in the CV's order; every role, sentence, project, link,
+contact section, in the CV's order; every role, sentence, project, link,
 credential, degree, skill and language. Structural markup in
 `cv-template.mjs`, a section added to the page outside `contentSections`, or a
 `cv.*.strings` file reappearing in `site/strings/` all fail the suite.
@@ -213,36 +211,21 @@ Two consequences worth knowing:
   workflow to check CI copies and uploads every PDF unrenamed. A rename on
   either side alone fails the suite rather than publishing a button that 404s.
 
-**The CV carries an email address; the page does not.** The CV prints
-`CV_EMAIL` (`lib/cv-content.mjs`) on the header's citizenship line, and the
-contact line under it is `jc-root.xyz`, LinkedIn and GitHub. The page keeps
-its posture: the contact form posts to a FormSubmit alias and the raw address
-appears nowhere on it, which `test/cv.test.mjs` checks.
+**One address, on the page and in the CV.** `EMAIL` (`lib/cv-content.mjs`)
+is the page's contact section, as a `mailto:` link, and the CV prints it on
+the header's citizenship line; the contact line under it is `jc-root.xyz`,
+LinkedIn and GitHub. The CV leaves the contact section out, so the address
+appears there once.
 
 A new site locale gets its CV with no extra file: `build-cv.mjs` loops the
 same `LOCALES` the site does, over the same catalogs.
 
-## Contact form (FormSubmit)
+## Contact
 
-The form POSTs to FormSubmit: no server-side mail code, no SMTP secrets, and
-nothing a static host would have to run. One-time setup: submit the form once
-after deploy, click the activation link FormSubmit emails you, copy the random
-alias endpoint, and set the repository variable `FORMSUBMIT_ENDPOINT` to it.
-Until then the fallback endpoint contains the raw address in the form's `action`
-attribute. The CSP allows exactly one external `form-action`:
-`https://formsubmit.co`.
-
-The alias is defending against address-harvesting crawlers, not against people:
-the address is public on the GitHub profile this site links to. That is why
-the fix is "no `mailto:` and no address in the markup" rather than anything
-about secrecy.
-
-FormSubmit returns the visitor to `?sent=1`. The confirmation ships hidden in
-every copy of the page and `js/app.js` reveals it: that reveal is the one
-piece of this site that depends on JavaScript. With JS off, the form still submits and the visitor
-still lands back on the page; they just don't get the confirmation line. It is
-`hidden` rather than a CSS class precisely so the no-JS state stays correct
-against a stylesheet a day out of date.
+The contact section is the address, `EMAIL` in `lib/cv-content.mjs`, as a
+`mailto:` link, beside the button that reveals the profile links. There is no
+form: nothing on the site posts anywhere, so the CSP's `form-action` is
+`'none'`. `test/build.test.mjs` checks the link is there and no form is.
 
 ## Deploy
 
@@ -266,9 +249,7 @@ build that could differ. One-time setup:
 1. Repository → Settings → Pages → **Source: GitHub Actions**.
 2. Set the custom domain to `jc-root.xyz` and enable **Enforce HTTPS**. The
    build writes `dist/CNAME` on every run, so the domain survives redeploys.
-3. Add the repository variable `FORMSUBMIT_ENDPOINT` (Settings → Secrets and
-   variables → Actions → Variables) once the alias exists.
-4. Point DNS at Pages (see below), then delete the `PAGES_PREVIEW` repository
+3. Point DNS at Pages (see below), then delete the `PAGES_PREVIEW` repository
    variable and re-run the workflow. Until that variable is gone the build
    withholds `dist/CNAME` on purpose, so the deploy is reachable at
    `https://<owner>.github.io/jc-root-js/` while `jc-root.xyz` still serves the
@@ -313,7 +294,7 @@ token reads the ruleset list fine and then fails the write with
 `request is not authorized`. What it applies:
 
 ```
-Content-Security-Policy:   default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'none'
+Content-Security-Policy:   default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 X-Content-Type-Options:    nosniff
 X-Frame-Options:           DENY
 Referrer-Policy:           strict-origin-when-cross-origin
@@ -414,7 +395,7 @@ get wrong: RFC 7208 makes a second SPF record a `permerror`, and RFC 7489 treats
 anything other than exactly one DMARC record as *no policy at all*. Two of each
 is strictly worse than one, and worse than none.
 
-Contact goes through the form, which posts to FormSubmit and never touches this
+Contact is the proton.me address on the page, which never touches this
 domain's mail. If a mailbox is ever needed here, the null MX and the SPF both
 have to change together: a live MX under `v=spf1 -all` would have any forwarded
 mail hard-fail.

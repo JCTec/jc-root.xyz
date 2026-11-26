@@ -85,8 +85,7 @@ a {
 
 /* One focus ring for the whole site. Without it every interactive element
    fell back to the browser default (a blue #005fcc that is off-palette here
-   and only ~3.3:1 against --jc-bg), while .form-control-jc set outline: none
-   and had no ring at all. :where() keeps specificity at 0 so component rules
+   and only ~3.3:1 against --jc-bg). :where() keeps specificity at 0 so component rules
    still win; :focus-visible so a mouse click does not leave a ring behind. */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--jc-accent);
@@ -766,56 +765,8 @@ a.chip:focus-visible {
     padding-top: 1.25rem;
 }
 
-.contact-form {
-    max-width: 460px;
-    margin-top: 1.75rem;
-}
-
-.form-label-jc {
-    display: block;
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-muted);
-    margin-bottom: 0.35rem;
-}
-
-.form-control-jc {
-    display: block;
-    width: 100%;
-    background: var(--jc-field);
-    border: 1px solid var(--jc-field-border);
-    border-radius: 3px;
-    color: var(--jc-text);
-    font-size: 1rem;
-    padding: 0.55rem 0.7rem;
-    margin-bottom: 0.9rem;
-}
-
-.form-control-jc:focus {
-    border-color: var(--jc-accent);
-}
-
-textarea.form-control-jc {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.honey {
-    position: absolute;
-    left: -9999px;
-    height: 0;
-    width: 0;
-    opacity: 0;
-}
-
-.form-sent {
-    font-family: var(--jc-font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    color: var(--jc-accent);
-    margin: 1rem 0 0;
+.cta-email {
+    overflow-wrap: anywhere;
 }
 
 /* ---- footer --------------------------------------------------------- */
