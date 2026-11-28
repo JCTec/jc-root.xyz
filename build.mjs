@@ -4,7 +4,7 @@
  * The Vapor original did this work per request. Nothing about it was dynamic:
  * no database, no session, no input that reaches the origin. So it happens
  * here instead, and the output is a directory any static server can serve:
- * in production, scripts/serve.mjs in the Heroku image (Dockerfile).
+ * in production, scripts/serve.mjs.
  *
  * Usage:  node build.mjs [outDir]        (default: dist)
  * Env:    see lib/content.mjs for the full list; CANONICAL_HOST and

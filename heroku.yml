@@ -1,5 +1,0 @@
-# Heroku app jc-root-xyz (container stack). Heroku reads this on every build
-# it makes from this repository; the process it runs is the Dockerfile's CMD.
-build:
-  docker:
-    web: Dockerfile

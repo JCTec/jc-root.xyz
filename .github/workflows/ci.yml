@@ -1,8 +1,6 @@
-# One gate. It runs on every PR and every push to main, and it is what Heroku
-# waits for: the app jc-root-xyz deploys main from GitHub once this workflow
-# passes on the commit, and builds its image with the same gate
-# (scripts/release.sh, from the Dockerfile). Merging is the decision;
-# deploying is a consequence.
+# One gate. It runs on every PR and every push to main. It tests and nothing
+# else: no deploy starts from here. Deploys are manual, and ship the `site`
+# artifact this workflow uploads, the dist/ that passed every check below.
 name: CI
 
 on:
@@ -64,10 +62,9 @@ jobs:
       # this job uploads the site and the CVs, so a package installed here
       # could rewrite them.
       #
-      # scripts/release.sh is the whole gate, the same one the Heroku image
-      # build runs: build dist/, test it, render each locale's CV, hold every
-      # PDF to tagged and exactly two pages, and only then copy them into
-      # dist/ under the names the site links to.
+      # scripts/release.sh is the whole gate: build dist/, test it, render
+      # each locale's CV, hold every PDF to tagged and exactly two pages, and
+      # only then copy them into dist/ under the names the site links to.
       - name: Build, test and render the CVs
         run: |
           sudo apt-get update
@@ -78,10 +75,10 @@ jobs:
           CHROME="$CHROME" sh scripts/release.sh
 
       # What only an engine can compute: layout, focus rings, the animation,
-      # and the returning visitor (this commit's markup against the CSS/JS a
-      # visitor still holds). That is the commit last deployed: the one this
-      # push moved main from, or a PR's base. Checking against HEAD, as a
-      # local run does, would compare the commit with itself and always pass.
+      # and the returning visitor: this commit's markup against the CSS/JS a
+      # visitor may still hold, taken from the commit this push moved main
+      # from, or a PR's base. Checking against HEAD, as a local run does,
+      # would compare the commit with itself and always pass.
       - name: Browser check
         env:
           EVENT: ${{ github.event_name }}

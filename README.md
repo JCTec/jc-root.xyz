@@ -63,7 +63,7 @@ node scripts/serve.mjs dist 8080  # http://127.0.0.1:8080  ·  .../es/  ·  .../
 ```
 
 `scripts/serve.mjs` is not just a convenience: it is the production origin, the
-process the Heroku image runs. It applies the same cache policy and the same
+process the deployed image runs. It applies the same cache policy and the same
 security headers the edge applies, plus HSTS, a directory serves its
 `index.html`, and a bare `/es` redirects to `/es/`. What a browser sees there is
 what it sees in production.
@@ -85,8 +85,8 @@ CI runs it after `scripts/release.sh`, over the `dist/` that passed, with the
 same pinned Chrome. It checks what only an engine can compute: layout,
 focus-ring contrast, `requestAnimationFrame` behaviour, the contact address on a
 phone, and **the returning visitor**: today's markup rendered against the CSS/JS
-of `STALE_REF` (default `HEAD`; CI passes the commit last deployed, or a PR's
-base), which is the combination a stale cache actually produces.
+of `STALE_REF` (default `HEAD`; CI passes the commit the push moved `main`
+from, or a PR's base), which is the combination a stale cache actually produces.
 
 ```sh
 node build.mjs
@@ -164,15 +164,15 @@ Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
 nothing to cache), and the test suite asserts against *those*. Chrome only
 prints them (`Page.printToPDF` over the DevTools Protocol, through the same
-package-free client `browser-check.mjs` uses). In CI and in the Heroku image
-build it is a Chrome for Testing build pinned by version and SHA-256 in
-`scripts/fetch-chrome.sh`, so a Chrome release cannot silently repaginate the
+package-free client `browser-check.mjs` uses). In CI it is a Chrome for Testing
+build pinned by version and SHA-256 in `scripts/fetch-chrome.sh`, so a Chrome
+release cannot silently repaginate the
 document and nothing is installed from npm or PyPI in a build that produces the
 site. Locally any Chrome renders; set `CHROME` to the same version to see
 exactly what CI will. The PDFs are tagged (real headings, lists and reading
 order for screen readers), and **each must fit on two pages**.
-`scripts/release.sh` checks both on the rendered files, in CI and in the Heroku
-build, and fails otherwise, so a copy change that pushes a locale onto a third
+`scripts/release.sh` checks both on the rendered files, in CI, and fails
+otherwise, so a copy change that pushes a locale onto a third
 page is caught before it publishes; tighten the copy, or the print stylesheet,
 to fix it.
 
@@ -207,12 +207,12 @@ Two consequences worth knowing:
   artifact server-side, single file or not, with no setting to opt out. The
   artifact is for checking a PR; `dist/` is what people download.
 - `build.mjs` cannot produce this asset: rendering it needs a Chrome, which
-  only CI and the Heroku image build are guaranteed to have. So it is the one
+  only CI is guaranteed to have. So it is the one
   thing the page references that a bare `node build.mjs` does not emit, and
   `test/build.test.mjs` exempts them by name. The invariant is not weakened,
   only split: `test/cv.test.mjs` asserts that each page links the basename the
-  render produced, and reads `scripts/release.sh`, `ci.yml` and the
-  `Dockerfile` to check every PDF is copied in and uploaded unrenamed. A rename
+  render produced, and reads `scripts/release.sh` and `ci.yml` to check every
+  PDF is copied in and uploaded unrenamed. A rename
   on either side alone fails the suite rather than publishing a button that
   404s.
 
@@ -234,32 +234,18 @@ form: nothing on the site posts anywhere, so the CSP's `form-action` is
 
 ## Deploy
 
-The domain is served by the Heroku app `jc-root-xyz` (container stack), behind
-Cloudflare. It was GitHub Pages until November 2026; nothing in this
-repository publishes there any more.
+The domain is served by the Heroku app `jc-root-xyz`, behind Cloudflare. It
+was GitHub Pages until November 2026.
 
-**Heroku deploys `main` from GitHub by itself**, with automatic deploys set to
-**wait for CI to pass**. A push to `main` runs CI; once every check on that
-commit is green, Heroku builds the image `heroku.yml` names (the `Dockerfile`)
-and releases it. The image build runs CI's gate again, `scripts/release.sh`:
-build `dist/`, run the tests, render the CVs with the pinned Chrome and hold
-them to two tagged pages. So Heroku serves a second build of the same commit,
-not CI's bytes, and a commit that would fail CI fails the image build too
-rather than ship. The image that runs is only Node, `scripts/serve.mjs` and
-that `dist/`. CI still publishes the CVs to the `cv` release.
-
-One-time setup, in the Heroku dashboard for `jc-root-xyz` → **Deploy**:
-
-1. Deployment method: **GitHub**; connect this repository.
-2. Automatic deploys: branch `main`, tick **Wait for CI to pass**, enable.
-3. Manual deploy: deploy `main` once, to ship what is already there.
-
-Then, on GitHub, Settings → Pages: unpublish the site. The `github-pages`
-environment can go with it.
+**Deploys are manual, and nothing in this repository performs one.** CI tests
+every push and PR and uploads what passed: the `site` artifact is the tested
+`dist/`, CVs included (one-day retention), and a deploy ships those bytes rather
+than a second build. Merging to `main` deploys nothing. CI still publishes the
+CVs to the `cv` release.
 
 **Redeploy in early January.** The footer year is baked in at build time, and
-nothing rebuilds on a schedule: Heroku builds only when `main` moves. Push, or
-Deploy → Manual deploy, once the year turns.
+nothing rebuilds on a schedule. Once the year turns, re-run CI on `main`
+(Actions → CI → Run workflow) and deploy that run's `site` artifact.
 
 Heroku's managed certificate cannot renew through the Cloudflare proxy (its
 HTTP challenge is not passed through), so before it expires either exempt
@@ -420,7 +406,7 @@ after the first deploy from Heroku:
 | CSP in a real browser | no violations (`scripts/browser-check.mjs` against `https://jc-root.xyz`) |
 | Source exposure | only `dist/` is published; `/.git/*`, `/lib/*`, `/site/*`, `/build.mjs` all 404, no directory listings |
 | Secrets | none in the working tree or in the full history |
-| Supply chain | no runtime or build dependencies, nothing installed from npm or PyPI (the CV's font and `pdfinfo` come from the Ubuntu and Debian archives); workflow actions pinned to commit SHAs; Docker base images pinned by digest; the CV's Chrome pinned by version and SHA-256 |
+| Supply chain | no runtime or build dependencies, nothing installed from npm or PyPI (the CV's font and `pdfinfo` come from the Ubuntu and Debian archives); workflow actions pinned to commit SHAs; the CV's Chrome pinned by version and SHA-256 |
 | DNSSEC | enabled at Cloudflare, **pending** the registrar DS record |
 | Mail | The domain neither sends nor receives: null MX (RFC 7505), `v=spf1 -all`, DMARC `p=reject; sp=reject` with strict alignment, and a `*._domainkey` empty key revoking every selector. Exactly one SPF and one DMARC record, which is what makes them evaluate at all |
 

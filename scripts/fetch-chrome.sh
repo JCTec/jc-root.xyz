@@ -7,9 +7,8 @@
 # It is the one binary the build runs that is not Node, and it is pinned twice:
 # an exact Chrome for Testing version, so a Chrome release cannot silently
 # repaginate the CV, and the SHA-256 of that download, checked before it is
-# unpacked, so the bytes that run are the bytes that were checked. CI and the
-# Heroku image build (Dockerfile) both fetch it from here, so they print with
-# the same Chrome.
+# unpacked, so the bytes that run are the bytes that were checked. CI fetches
+# it from here, and so should a local run that wants to see what CI prints.
 #
 # To bump: take Stable from
 # https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json,

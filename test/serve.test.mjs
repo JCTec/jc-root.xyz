@@ -1,4 +1,4 @@
-/* scripts/serve.mjs is a public origin (the Heroku image binds it to 0.0.0.0),
+/* scripts/serve.mjs is a public origin (the deployed image binds it to 0.0.0.0),
    so each request here is one that used to crash the process or send a
    visitor off-site. Loopback only: the suite stays hermetic.
 

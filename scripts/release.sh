@@ -5,10 +5,9 @@
 #
 #   CHROME="$(sh scripts/fetch-chrome.sh /some/dir)" sh scripts/release.sh
 #
-# CI runs this as its gate, and the Heroku image build (Dockerfile) runs it
-# again on the same commit, so the build Heroku serves passed every check here
-# on the machine that built it. A copy change that tips a locale onto a third
-# page, or loses a section down to one, fails both.
+# CI runs this as its gate, and a deploy ships the dist/ it leaves behind. A
+# copy change that tips a locale onto a third page, or loses a section down to
+# one, fails it.
 set -eu
 cd "$(dirname "$0")/.."
 : "${CHROME:?set CHROME to the Chrome to print with (scripts/fetch-chrome.sh)}"

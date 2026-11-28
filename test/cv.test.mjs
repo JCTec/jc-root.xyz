@@ -425,14 +425,13 @@ test("The CV renders one self-contained file per locale, named as it is publishe
 
    The render already writes each locale under its published basename, so
    scripts/release.sh only has to keep the basenames: render every HTML beside
-   itself and copy every PDF into dist/ unrenamed. CI and the Heroku image
-   build both run that script, and CI uploads every PDF unrenamed. */
+   itself and copy every PDF into dist/ unrenamed. CI runs that script and
+   uploads every PDF unrenamed. */
 const read = (path) => readFileSync(join(root, path), "utf8");
 
 test("The files the site serves are the files it links to", () => {
     const release = read("scripts/release.sh");
     const workflow = read(".github/workflows/ci.yml");
-    const dockerfile = read("Dockerfile");
 
     // Each locale's page links a path whose basename the render produced.
     for (const locale of LOCALES) {
@@ -443,13 +442,11 @@ test("The files the site serves are the files it links to", () => {
         assert.equal(served.lastIndexOf("/"), 0, `${served} is not at the site root`);
     }
 
-    // Both builders run the one gate: CI, and the image Heroku serves.
+    // CI runs the one gate, then holds the build to a real browser too.
     assert.ok(workflow.includes("sh scripts/release.sh\n"), "ci.yml does not run scripts/release.sh");
-    assert.ok(dockerfile.includes("sh scripts/release.sh\n"), "the Dockerfile does not run scripts/release.sh");
-    // And CI, which Heroku waits for, holds the build to a real browser too.
     assert.ok(workflow.includes("node scripts/browser-check.mjs\n"), "ci.yml does not run scripts/browser-check.mjs");
-    assert.ok(dockerfile.includes("COPY --from=build /src/dist ./dist"),
-        "the image does not serve the dist/ release.sh built");
+    // And it uploads that dist/, the bytes a deploy ships.
+    assert.ok(workflow.includes("name: site\n          path: dist/\n"), "ci.yml does not upload the dist/ it tested");
 
     // What the site serves: every render, copied into dist/ under its own name.
     const buildCv = release.indexOf("node build-cv.mjs\n");
@@ -484,7 +481,7 @@ test("The files the site serves are the files it links to", () => {
    build and checked against its hash before it runs, and nothing is installed
    from a package registry at all: WeasyPrint's unpinned PyPI dependencies
    were exactly that hole. */
-test("Both builders render with the one pinned, hash-checked Chrome and install no packages", () => {
+test("CI renders with the one pinned, hash-checked Chrome and installs no packages", () => {
     const fetch = read("scripts/fetch-chrome.sh");
 
     assert.match(fetch, /\nCHROME_VERSION="\d+\.\d+\.\d+\.\d+"\n/, "CHROME_VERSION is not an exact version");
@@ -495,14 +492,12 @@ test("Both builders render with the one pinned, hash-checked Chrome and install 
     assert.ok(fetch.includes("$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip"),
         "the download is not the pinned version");
 
-    // The pin lives in one place: neither builder carries a Chrome of its own.
-    for (const path of [".github/workflows/ci.yml", "Dockerfile"]) {
-        const source = read(path);
-        assert.ok(source.includes('CHROME="$(sh scripts/fetch-chrome.sh '), `${path} does not print with fetch-chrome.sh`);
-        assert.ok(!/CHROME_(VERSION|SHA256)|chrome-for-testing/.test(source), `${path} pins a Chrome of its own`);
-    }
+    // The pin lives in one place: the workflow carries no Chrome of its own.
+    const workflow = read(".github/workflows/ci.yml");
+    assert.ok(workflow.includes('CHROME="$(sh scripts/fetch-chrome.sh '), "ci.yml does not print with fetch-chrome.sh");
+    assert.ok(!/CHROME_(VERSION|SHA256)|chrome-for-testing/.test(workflow), "ci.yml pins a Chrome of its own");
 
-    for (const path of [".github/workflows/ci.yml", "Dockerfile", "scripts/release.sh", "scripts/fetch-chrome.sh"]) {
+    for (const path of [".github/workflows/ci.yml", "scripts/release.sh", "scripts/fetch-chrome.sh"]) {
         assert.ok(!/\bpip3? install\b|\bnpm (i|ci|install)\b|\bnpx\b|\byarn\b|\bpnpm\b/.test(read(path)),
             `${path} installs from a package registry`);
     }

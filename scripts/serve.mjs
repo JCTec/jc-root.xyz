@@ -2,8 +2,8 @@
 /* Serves a build the way the deployed site is served, for local work and for
  * browser-check.mjs.
  *
- * It is also the production origin: the Heroku image (Dockerfile) runs exactly
- * this over the dist/ its build tested. It applies lib/cache-policy.mjs, the
+ * It is also the production origin: the deployed image runs exactly this over
+ * the dist/ CI built and tested. It applies lib/cache-policy.mjs, the
  * edge headers from lib/headers.mjs and the HSTS the origin owns, so what a
  * browser sees here is what it sees through Cloudflare. A directory serves its
  * index.html, and a bare `/es` or `/fr` redirects to `/es/` or `/fr/`.
@@ -11,7 +11,7 @@
  * Usage:  node scripts/serve.mjs [dir] [port]      (defaults: dist 8080)
  *
  * PORT and HOST in the environment take precedence, which is how a platform
- * such as Heroku hands a container its port and needs it bound to 0.0.0.0.
+ * hands a container its port and needs it bound to 0.0.0.0.
  * Unset, it listens on loopback only, as it always has.
  *
  * Bound to 0.0.0.0 it is a public origin, so no request may take the process
