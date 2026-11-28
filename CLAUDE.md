@@ -1,4 +1,4 @@
-# jc-root.xyz: agent rules
+# jc-root.xyz: agent rules.
 
 - Site copy lives in `site/strings/{en,es,fr}.strings`; the page, meta tags, JSON-LD and
   the CV PDF are generated from it. Change copy there, in all three locales.
