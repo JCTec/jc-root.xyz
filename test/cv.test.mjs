@@ -425,8 +425,7 @@ test("The CV renders one self-contained file per locale, named as it is publishe
 
    The render already writes each locale under its published basename, so
    scripts/release.sh only has to keep the basenames: render every HTML beside
-   itself and copy every PDF into dist/ unrenamed. CI runs that script and
-   uploads every PDF unrenamed. */
+   itself and copy every PDF into dist/ unrenamed. */
 const read = (path) => readFileSync(join(root, path), "utf8");
 
 test("The files the site serves are the files it links to", () => {
@@ -442,11 +441,11 @@ test("The files the site serves are the files it links to", () => {
         assert.equal(served.lastIndexOf("/"), 0, `${served} is not at the site root`);
     }
 
-    // CI runs the one gate, then holds the build to a real browser too.
-    assert.ok(workflow.includes("sh scripts/release.sh\n"), "ci.yml does not run scripts/release.sh");
-    assert.ok(workflow.includes("node scripts/browser-check.mjs\n"), "ci.yml does not run scripts/browser-check.mjs");
-    // And it uploads that dist/, the bytes a deploy ships.
-    assert.ok(workflow.includes("name: site\n          path: dist/\n"), "ci.yml does not upload the dist/ it tested");
+    // CI is Node alone: the CVs are printed, and the browser check run, by
+    // hand in the deploy build, never on a runner.
+    const steps = workflow.replace(/^\s*#.*$/gm, "");
+    assert.ok(!/render-cv|browser-check|fetch-chrome|CHROME/.test(steps), "ci.yml runs a Chrome");
+    assert.ok(workflow.includes("node --test test/*.test.mjs\n"), "ci.yml does not run the test suite");
 
     // What the site serves: every render, copied into dist/ under its own name.
     const buildCv = release.indexOf("node build-cv.mjs\n");
@@ -466,22 +465,15 @@ test("The files the site serves are the files it links to", () => {
     assert.ok(pages > render && pages < publish,
         "release.sh does not hold the rendered CVs to two pages before publishing them");
 
-    // And the release assets, which are the same bytes under the same names.
-    assert.ok(workflow.includes("path: dist-cv/*.pdf"), "the cv artifact is not every PDF");
-    const uploaded = workflow.match(/gh release upload cv (\S+) --clobber/);
-    assert.ok(uploaded, "no `gh release upload` line found in ci.yml");
-    assert.equal(uploaded[1], "*.pdf", `the release uploads ${uploaded[1]}, not every PDF`);
-    for (const [name, source] of [["ci.yml", workflow], ["release.sh", release]]) {
-        assert.ok(!/\bmv\b.*\.pdf/.test(source), `${name} renames a PDF; the render already named it`);
-    }
+    assert.ok(!/\bmv\b.*\.pdf/.test(release), "release.sh renames a PDF; the render already named it");
 });
 
-/* The CV is printed by a downloaded Chrome, in the build that produces the
-   site. Whatever runs there can rewrite dist/, so it is pinned to an exact
-   build and checked against its hash before it runs, and nothing is installed
-   from a package registry at all: WeasyPrint's unpinned PyPI dependencies
-   were exactly that hole. */
-test("CI renders with the one pinned, hash-checked Chrome and installs no packages", () => {
+/* The CV is printed by a Chrome in the build that produces the site, and
+   whatever runs there can rewrite dist/. scripts/fetch-chrome.sh is the
+   pinned one, an exact build checked against its hash before it runs; and
+   nothing is installed from a package registry at all: WeasyPrint's unpinned
+   PyPI dependencies were exactly that hole. */
+test("The fetched Chrome is pinned and hash-checked, and nothing installs packages", () => {
     const fetch = read("scripts/fetch-chrome.sh");
 
     assert.match(fetch, /\nCHROME_VERSION="\d+\.\d+\.\d+\.\d+"\n/, "CHROME_VERSION is not an exact version");
@@ -491,11 +483,6 @@ test("CI renders with the one pinned, hash-checked Chrome and installs no packag
     assert.ok(verify > 0 && verify < unzip, "the Chrome download is not hash-checked before it is unpacked");
     assert.ok(fetch.includes("$CHROME_VERSION/linux64/chrome-headless-shell-linux64.zip"),
         "the download is not the pinned version");
-
-    // The pin lives in one place: the workflow carries no Chrome of its own.
-    const workflow = read(".github/workflows/ci.yml");
-    assert.ok(workflow.includes('CHROME="$(sh scripts/fetch-chrome.sh '), "ci.yml does not print with fetch-chrome.sh");
-    assert.ok(!/CHROME_(VERSION|SHA256)|chrome-for-testing/.test(workflow), "ci.yml pins a Chrome of its own");
 
     for (const path of [".github/workflows/ci.yml", "scripts/release.sh", "scripts/fetch-chrome.sh"]) {
         assert.ok(!/\bpip3? install\b|\bnpm (i|ci|install)\b|\bnpx\b|\byarn\b|\bpnpm\b/.test(read(path)),

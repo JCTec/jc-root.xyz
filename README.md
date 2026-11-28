@@ -70,7 +70,9 @@ what it sees in production.
 
 ## Testing
 
-Three layers, split by what each can actually see.
+Three layers, split by what each can actually see. CI runs only the first:
+it is Node alone, with no browser. The other two need a Chrome and run by hand,
+in the deploy build.
 
 **`node --test test/*.test.mjs`**: hermetic, fast, runs in CI on every push.
 Invariants of the build and of the markup it emits.
@@ -81,12 +83,11 @@ and poppler's `pdfinfo`; `scripts/release.sh` runs it right after rendering them
 Each locale's CV must be exactly two pages.
 
 **`node scripts/browser-check.mjs`**: needs a running server and a Chrome.
-CI runs it after `scripts/release.sh`, over the `dist/` that passed, with the
-same pinned Chrome. It checks what only an engine can compute: layout,
+Run it before a deploy. It checks what only an engine can compute: layout,
 focus-ring contrast, `requestAnimationFrame` behaviour, the contact address on a
 phone, and **the returning visitor**: today's markup rendered against the CSS/JS
-of `STALE_REF` (default `HEAD`; CI passes the commit the push moved `main`
-from, or a PR's base), which is the combination a stale cache actually produces.
+of `STALE_REF` (default `HEAD`; set it to the commit currently deployed), which
+is the combination a stale cache actually produces.
 
 ```sh
 node build.mjs
@@ -105,7 +106,7 @@ node scripts/browser-check.mjs
 | `GITHUB_URL` | `https://github.com/JCTec` | Hero + footer link. |
 | `LINKEDIN_URL` | `https://www.linkedin.com/in/jctec` | Footer link. |
 | `APPSTORE_URL` | developer page `id1346871945` | Footer link. |
-| `CV_PATH` | `/juan-carlos-estevez-cv.pdf` | Where the English page's "Download CV" button points. The other locales insert theirs before the extension (`…-cv.es.pdf`, `…-cv.fr.pdf`) and each page links its own. Served from this site; CI copies the rendered PDFs into `dist/` under these names. See below. |
+| `CV_PATH` | `/juan-carlos-estevez-cv.pdf` | Where the English page's "Download CV" button points. The other locales insert theirs before the extension (`…-cv.es.pdf`, `…-cv.fr.pdf`) and each page links its own. Served from this site; `scripts/release.sh` copies the rendered PDFs into `dist/` under these names. See below. |
 
 Unlike the Vapor original, `CANONICAL_HOST` has a default. There, an unset value
 meant "you are on localhost". Here it would mean publishing
@@ -164,17 +165,15 @@ Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
 nothing to cache), and the test suite asserts against *those*. Chrome only
 prints them (`Page.printToPDF` over the DevTools Protocol, through the same
-package-free client `browser-check.mjs` uses). In CI it is a Chrome for Testing
-build pinned by version and SHA-256 in `scripts/fetch-chrome.sh`, so a Chrome
-release cannot silently repaginate the
-document and nothing is installed from npm or PyPI in a build that produces the
-site. Locally any Chrome renders; set `CHROME` to the same version to see
-exactly what CI will. The PDFs are tagged (real headings, lists and reading
-order for screen readers), and **each must fit on two pages**.
-`scripts/release.sh` checks both on the rendered files, in CI, and fails
-otherwise, so a copy change that pushes a locale onto a third
-page is caught before it publishes; tighten the copy, or the print stylesheet,
-to fix it.
+package-free client `browser-check.mjs` uses), in the deploy build, never in
+CI. Any Chrome renders. On Linux, `scripts/fetch-chrome.sh` fetches a Chrome for
+Testing build pinned by version and SHA-256, so a Chrome release cannot
+silently repaginate the document. Nothing is installed from npm or PyPI in a
+build that produces the site. The PDFs are tagged (real headings, lists and
+reading order for screen readers), and **each must fit on two pages**.
+`scripts/release.sh` checks both on the rendered files and fails otherwise, so
+a copy change that pushes a locale onto a third page is caught before it
+publishes; tighten the copy, or the print stylesheet, to fix it.
 
 **The Download CV link is stamped.** The PDF keeps one name on every release,
 so each page links it as `…-cv.pdf?v=<stamp>`, twelve hex characters of a
@@ -198,16 +197,13 @@ It was a GitHub release asset first, and that was the wrong home. Release
 assets on a **private** repository are served only to an authenticated browser
 session, so the download button 404'd for exactly the people it exists for.
 Serving it from the site needs no GitHub account, no release tag to survive,
-and goes public at the same moment the site does. The `cv` release still gets
-the same bytes as an archive, but nothing links to it.
+and goes public at the same moment the site does. The `cv` release on GitHub
+is left from then; nothing updates it any more, and nothing links to it.
 
-Two consequences worth knowing:
+One consequence worth knowing:
 
-- The workflow artifact of the same file **is** a zip. GitHub zips every
-  artifact server-side, single file or not, with no setting to opt out. The
-  artifact is for checking a PR; `dist/` is what people download.
 - `build.mjs` cannot produce this asset: rendering it needs a Chrome, which
-  only CI is guaranteed to have. So it is the one
+  only the deploy build has. So it is the one
   thing the page references that a bare `node build.mjs` does not emit, and
   `test/build.test.mjs` exempts them by name. The invariant is not weakened,
   only split: `test/cv.test.mjs` asserts that each page links the basename the
@@ -238,14 +234,20 @@ The domain is served by the Heroku app `jc-root-xyz`, behind Cloudflare. It
 was GitHub Pages until November 2026.
 
 **Deploys are manual, and nothing in this repository performs one.** CI tests
-every push and PR and uploads what passed: the `site` artifact is the tested
-`dist/`, CVs included (one-day retention), and a deploy ships those bytes rather
-than a second build. Merging to `main` deploys nothing. CI still publishes the
-CVs to the `cv` release.
+every push and PR, with Node alone, and uploads nothing. A deploy is built by
+hand with a Chrome, and ships the `dist/` that build leaves:
+
+```sh
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh scripts/release.sh
+node scripts/serve.mjs dist 8080 &
+node scripts/browser-check.mjs
+```
+
+`scripts/release.sh` needs poppler's `pdfinfo` (`brew install poppler`).
+Merging to `main` deploys nothing.
 
 **Redeploy in early January.** The footer year is baked in at build time, and
-nothing rebuilds on a schedule. Once the year turns, re-run CI on `main`
-(Actions → CI → Run workflow) and deploy that run's `site` artifact.
+nothing rebuilds on a schedule. Once the year turns, build and deploy again.
 
 Heroku's managed certificate cannot renew through the Cloudflare proxy (its
 HTTP challenge is not passed through), so before it expires either exempt
@@ -406,7 +408,7 @@ after the first deploy from Heroku:
 | CSP in a real browser | no violations (`scripts/browser-check.mjs` against `https://jc-root.xyz`) |
 | Source exposure | only `dist/` is published; `/.git/*`, `/lib/*`, `/site/*`, `/build.mjs` all 404, no directory listings |
 | Secrets | none in the working tree or in the full history |
-| Supply chain | no runtime or build dependencies, nothing installed from npm or PyPI (the CV's font and `pdfinfo` come from the Ubuntu and Debian archives); workflow actions pinned to commit SHAs; the CV's Chrome pinned by version and SHA-256 |
+| Supply chain | no runtime or build dependencies, nothing installed from npm or PyPI ; workflow actions pinned to commit SHAs; the CV's Chrome is whichever the deploy build uses, pinned by version and SHA-256 only when fetched with `scripts/fetch-chrome.sh` |
 | DNSSEC | enabled at Cloudflare, **pending** the registrar DS record |
 | Mail | The domain neither sends nor receives: null MX (RFC 7505), `v=spf1 -all`, DMARC `p=reject; sp=reject` with strict alignment, and a `*._domainkey` empty key revoking every selector. Exactly one SPF and one DMARC record, which is what makes them evaluate at all |
 

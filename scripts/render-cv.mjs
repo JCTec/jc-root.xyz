@@ -7,9 +7,9 @@
  * and reading order for screen readers) and paged by the CV's own `@page`
  * rule, so the print stylesheet in lib/cv-template.mjs is the whole layout.
  *
- * CI renders with the Chrome for Testing build pinned (version and SHA-256)
- * in .github/workflows/ci.yml, so a Chrome release cannot repaginate the CV
- * unseen. Locally, point CHROME at the same version to see what CI will.
+ * It runs in the deploy build (scripts/release.sh), never in CI. Any Chrome
+ * prints; scripts/fetch-chrome.sh fetches a pinned one (version and SHA-256)
+ * on Linux, so a Chrome release cannot repaginate the CV unseen.
  *
  * Usage:  node build-cv.mjs
  *         CHROME=/path/to/chrome-headless-shell node scripts/render-cv.mjs [dir]

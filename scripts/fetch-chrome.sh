@@ -7,8 +7,8 @@
 # It is the one binary the build runs that is not Node, and it is pinned twice:
 # an exact Chrome for Testing version, so a Chrome release cannot silently
 # repaginate the CV, and the SHA-256 of that download, checked before it is
-# unpacked, so the bytes that run are the bytes that were checked. CI fetches
-# it from here, and so should a local run that wants to see what CI prints.
+# unpacked, so the bytes that run are the bytes that were checked. CI does not
+# use it (CI runs no Chrome); a Linux deploy build can, for a reproducible CV.
 #
 # To bump: take Stable from
 # https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json,

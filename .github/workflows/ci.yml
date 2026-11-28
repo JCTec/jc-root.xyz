@@ -1,6 +1,7 @@
-# One gate. It runs on every PR and every push to main. It tests and nothing
-# else: no deploy starts from here. Deploys are manual, and ship the `site`
-# artifact this workflow uploads, the dist/ that passed every check below.
+# One gate. It runs on every PR and every push to main, and it tests and
+# nothing else: Node alone, no browser, nothing installed, nothing uploaded,
+# no deploy. What needs a Chrome runs by hand, where the deploy is built: the
+# CV PDFs (scripts/release.sh) and scripts/browser-check.mjs.
 name: CI
 
 on:
@@ -18,8 +19,8 @@ permissions:
 
 # Actions are pinned to commit SHAs, not tags. A tag is a mutable pointer: if
 # `v4` were moved (by a compromise or a mistake), whatever it pointed at would
-# run inside the cv-release job, which holds `contents: write`. The trailing
-# comment is the human-readable version; update both together.
+# run here. The trailing comment is the human-readable version; update both
+# together.
 
 jobs:
   tests:
@@ -56,110 +57,11 @@ jobs:
             echo "::error::conflict marker"; exit 1
           fi
 
-      # Chrome for Testing, pinned by version and SHA-256 in
-      # scripts/fetch-chrome.sh, prints the CVs; poppler's pdfinfo and the
-      # CV's font come from the runner's apt. Nothing comes from PyPI or npm:
-      # this job uploads the site and the CVs, so a package installed here
-      # could rewrite them.
-      #
-      # scripts/release.sh is the whole gate: build dist/, test it, render
-      # each locale's CV, hold every PDF to tagged and exactly two pages, and
-      # only then copy them into dist/ under the names the site links to.
-      - name: Build, test and render the CVs
+      # The hermetic suite: the build, the markup it emits and the CV HTML
+      # Chrome would print, all asserted from Node. build-cv.mjs runs too, so
+      # the script the deploy build depends on is known to work.
+      - name: Build and test
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-liberation poppler-utils
-          CHROME="$(sh scripts/fetch-chrome.sh "$RUNNER_TEMP/chrome")"
-          "$CHROME" --version
-          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
-          CHROME="$CHROME" sh scripts/release.sh
-
-      # What only an engine can compute: layout, focus rings, the animation,
-      # and the returning visitor: this commit's markup against the CSS/JS a
-      # visitor may still hold, taken from the commit this push moved main
-      # from, or a PR's base. Checking against HEAD, as a local run does,
-      # would compare the commit with itself and always pass.
-      - name: Browser check
-        env:
-          EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          case "$EVENT" in
-            push) ref="$BEFORE" ;;
-            pull_request) ref="$BASE" ;;
-            *) ref="" ;;
-          esac
-          if [ -z "$ref" ] || [ "$ref" = "0000000000000000000000000000000000000000" ]; then
-            git fetch --no-tags --deepen=1 origin
-            ref="$(git rev-parse HEAD^)"
-          else
-            git fetch --no-tags --depth=1 origin "$ref"
-          fi
-          echo "stale assets from $ref"
-          node scripts/serve.mjs dist 8080 &
-          for _ in $(seq 50); do
-            curl -fs -o /dev/null http://127.0.0.1:8080/ && break
-            sleep 0.2
-          done
-          STALE_REF="$ref" node scripts/browser-check.mjs
-
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: cv
-          path: dist-cv/*.pdf
-          retention-days: 30
-
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: site
-          path: dist/
-          retention-days: 1
-
-  # A green build of main publishes the CVs to the `cv` release, the bytes the
-  # tests ran against rather than a second render that could differ.
-  #
-  # The asset hangs off a fixed `cv` tag rather than a dated release, because
-  # the site links to it by URL. /releases/latest/ would resolve to whatever
-  # release is newest and an unrelated tag would quietly take the link over;
-  # a fixed tag re-uploaded in place keeps one stable URL that is never stale.
-  cv-release:
-    needs: tests
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    # Never race two uploads at the same asset name.
-    concurrency:
-      group: cv-release
-      cancel-in-progress: false
-    steps:
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: cv
-
-      - name: Attach the CV to the cv release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          if ! gh release view cv >/dev/null 2>&1; then
-            gh release create cv \
-              --title "Curriculum Vitae" \
-              --notes "Rendered from site/strings/ on every push to main. Not edited by hand, and not committed to the repository; see README.md."
-          fi
-          # A release asset is served raw, unlike a workflow artifact, which
-          # GitHub always zips. So these names are the filenames that land in
-          # someone's Downloads folder (worth more than "cv.pdf" there), and
-          # they are the same names the site serves, one per locale.
-          gh release upload cv *.pdf --clobber
-          # Replacing the files alone left the release looking months old: the
-          # tag stayed on the commit that first created it, and GitHub dates a
-          # release by when it was published. So point the tag at the commit
-          # these PDFs were rendered from, and republish (draft, then public
-          # again) so the release reads as today's, Latest, with its source.
-          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/cv" -f sha="$GITHUB_SHA" -F force=true >/dev/null
-          gh release edit cv --draft=true >/dev/null
-          gh release edit cv --draft=false --latest \
-            --title "Curriculum Vitae · $(date -u +%F)" \
-            --notes "The CV in English, Spanish and French, rendered from site/strings/ by CI from commit ${GITHUB_SHA:0:7}. Refreshed on every push to main; not edited by hand. The same files the site's Download CV button serves." >/dev/null
+          node build.mjs
+          node --test test/*.test.mjs
+          node build-cv.mjs

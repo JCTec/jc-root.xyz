@@ -3,11 +3,12 @@
 # with $CHROME, held to a tagged PDF of exactly two pages, then copied into
 # dist/ under the name the page links to.
 #
-#   CHROME="$(sh scripts/fetch-chrome.sh /some/dir)" sh scripts/release.sh
+#   CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh scripts/release.sh
+#   CHROME="$(sh scripts/fetch-chrome.sh /some/dir)" sh scripts/release.sh   # Linux, pinned
 #
-# CI runs this as its gate, and a deploy ships the dist/ it leaves behind. A
-# copy change that tips a locale onto a third page, or loses a section down to
-# one, fails it.
+# The deploy build: run it by hand, and deploy the dist/ it leaves behind. CI
+# runs only the Node half (no Chrome there). A copy change that tips a locale
+# onto a third page, or loses a section down to one, fails it.
 set -eu
 cd "$(dirname "$0")/.."
 : "${CHROME:?set CHROME to the Chrome to print with (scripts/fetch-chrome.sh)}"
