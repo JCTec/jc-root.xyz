@@ -446,6 +446,8 @@ test("The files the site serves are the files it links to", () => {
     // Both builders run the one gate: CI, and the image Heroku serves.
     assert.ok(workflow.includes("sh scripts/release.sh\n"), "ci.yml does not run scripts/release.sh");
     assert.ok(dockerfile.includes("sh scripts/release.sh\n"), "the Dockerfile does not run scripts/release.sh");
+    // And CI, which Heroku waits for, holds the build to a real browser too.
+    assert.ok(workflow.includes("node scripts/browser-check.mjs\n"), "ci.yml does not run scripts/browser-check.mjs");
     assert.ok(dockerfile.includes("COPY --from=build /src/dist ./dist"),
         "the image does not serve the dist/ release.sh built");
 

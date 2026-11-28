@@ -74,7 +74,38 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-liberation poppler-utils
           CHROME="$(sh scripts/fetch-chrome.sh "$RUNNER_TEMP/chrome")"
           "$CHROME" --version
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
           CHROME="$CHROME" sh scripts/release.sh
+
+      # What only an engine can compute: layout, focus rings, the animation,
+      # and the returning visitor (this commit's markup against the CSS/JS a
+      # visitor still holds). That is the commit last deployed: the one this
+      # push moved main from, or a PR's base. Checking against HEAD, as a
+      # local run does, would compare the commit with itself and always pass.
+      - name: Browser check
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          case "$EVENT" in
+            push) ref="$BEFORE" ;;
+            pull_request) ref="$BASE" ;;
+            *) ref="" ;;
+          esac
+          if [ -z "$ref" ] || [ "$ref" = "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --deepen=1 origin
+            ref="$(git rev-parse HEAD^)"
+          else
+            git fetch --no-tags --depth=1 origin "$ref"
+          fi
+          echo "stale assets from $ref"
+          node scripts/serve.mjs dist 8080 &
+          for _ in $(seq 50); do
+            curl -fs -o /dev/null http://127.0.0.1:8080/ && break
+            sleep 0.2
+          done
+          STALE_REF="$ref" node scripts/browser-check.mjs
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

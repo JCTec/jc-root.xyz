@@ -11,6 +11,8 @@
  *
  * Env:    BASE_URL   default http://127.0.0.1:8080
  *         CHROME     path to a Chrome/Chromium binary
+ *         STALE_REF  the commit whose CSS/JS a returning visitor still holds,
+ *                    default HEAD; CI passes the commit last deployed
  *
  * Requires Node 22+ (global WebSocket) and a local Chrome. Exits non-zero on
  * the first failing check, so it works as a pre-deploy gate.
@@ -20,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import { findChrome, launchChrome, sleep } from "./cdp.mjs";
 
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8080";
+const STALE_REF = process.env.STALE_REF || "HEAD";
 
 /* ---- check harness ---------------------------------------------------- */
 
@@ -148,13 +151,14 @@ try {
      * Markup is served no-cache; CSS and JS are cached for a day under a
      * ?v=ASSET_VERSION that only CI ever changes. A returning visitor can
      * therefore run today's markup against yesterday's assets. Replay that
-     * combination: serve the last committed CSS/JS with the working-tree
-     * markup and require the page to still be structurally sound.
+     * combination: serve STALE_REF's CSS/JS (the last commit, by default)
+     * with the working-tree markup and require the page to still be
+     * structurally sound.
      */
     const previous = {};
     for (const path of ["site/public/css/site.css", "site/public/js/app.js"]) {
         try {
-            previous[path.split("/").pop()] = execFileSync("git", ["show", `HEAD:${path}`],
+            previous[path.split("/").pop()] = execFileSync("git", ["show", `${STALE_REF}:${path}`],
                 { stdio: ["ignore", "pipe", "ignore"] });
         } catch { /* new file, nothing cached to go stale */ }
     }
@@ -176,7 +180,7 @@ try {
     await page.send("Fetch.disable");
     page.onPaused = null;
 
-    await check("survives a returning visitor's stale CSS/JS (today's markup, HEAD's assets)", () => {
+    await check(`survives a returning visitor's stale CSS/JS (today's markup, ${STALE_REF}'s assets)`, () => {
         assert(stale.canvasPosition === "fixed",
             `canvas fell into normal flow (position: ${stale.canvasPosition}); its layout depends on a separately cached file`);
         assert(stale.canvasPointerEvents === "none", `canvas became interactive (${stale.canvasPointerEvents})`);

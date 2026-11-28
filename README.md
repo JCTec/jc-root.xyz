@@ -80,12 +80,13 @@ hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`
 and poppler's `pdfinfo`; `scripts/release.sh` runs it right after rendering them.
 Each locale's CV must be exactly two pages.
 
-**`node scripts/browser-check.mjs`**: needs a running server and a local
-Chrome, so it is not part of CI. Run it before a deploy that touches
-CSS, JS or the template. It checks what only an engine can compute: layout,
-focus-ring contrast, `requestAnimationFrame` behaviour, the sent-confirmation
-reveal, and **the returning visitor**: today's markup rendered against the last
-committed CSS/JS, which is the combination a stale cache actually produces.
+**`node scripts/browser-check.mjs`**: needs a running server and a Chrome.
+CI runs it after `scripts/release.sh`, over the `dist/` that passed, with the
+same pinned Chrome. It checks what only an engine can compute: layout,
+focus-ring contrast, `requestAnimationFrame` behaviour, the contact address on a
+phone, and **the returning visitor**: today's markup rendered against the CSS/JS
+of `STALE_REF` (default `HEAD`; CI passes the commit last deployed, or a PR's
+base), which is the combination a stale cache actually produces.
 
 ```sh
 node build.mjs
