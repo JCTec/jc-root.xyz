@@ -4,8 +4,7 @@
  * The CV is the page's own sections in their print form (contentSections with
  * `print`) under a print stylesheet, rendered from the page's own context.
  * This build emits a single self-contained HTML file per locale, which
- * scripts/render-cv.mjs prints to the tagged PDF the site serves and the `cv` release
- * carries.
+ * scripts/render-cv.mjs prints to the tagged PDF the site serves.
  *
  * Splitting the render from the rasterization is what keeps the repository
  * dependency-free. Node produces the HTML and the test suite asserts against

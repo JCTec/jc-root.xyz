@@ -197,8 +197,8 @@ It was a GitHub release asset first, and that was the wrong home. Release
 assets on a **private** repository are served only to an authenticated browser
 session, so the download button 404'd for exactly the people it exists for.
 Serving it from the site needs no GitHub account, no release tag to survive,
-and goes public at the same moment the site does. The `cv` release on GitHub
-is left from then; nothing updates it any more, and nothing links to it.
+and goes public at the same moment the site does. The site is the only place
+the CV is published; the `cv` release is gone.
 
 One consequence worth knowing:
 
