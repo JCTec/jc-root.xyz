@@ -309,6 +309,46 @@ a {
     padding: 2.25rem 0 2.75rem;
 }
 
+/* The work history starts folded behind a button-styled <summary>; the
+   open state is announced by <details>, the label and chevron follow it. */
+.exp-toggle {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.exp-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.exp-toggle::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.exp-fold[open] > .exp-toggle::after {
+    transform: translateY(0.1rem) rotate(-135deg);
+}
+
+.exp-toggle-hide,
+.exp-fold[open] > .exp-toggle > .exp-toggle-show {
+    display: none;
+}
+
+.exp-fold[open] > .exp-toggle > .exp-toggle-hide {
+    display: inline;
+}
+
+.exp-fold[open] > .exp-toggle {
+    margin-bottom: 1rem;
+}
+
 .exp-item {
     border-top: 1px solid var(--jc-border);
     padding: 1.15rem 0;

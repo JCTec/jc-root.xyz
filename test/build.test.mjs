@@ -110,6 +110,19 @@ test("A skill that links out does so in every locale, as a chip", () => {
     }
 });
 
+/* The page folds the work history behind a closed <details>; every role is
+   still in the markup, so crawlers read it all. The CV prints it unfolded. */
+test("The work history starts folded on the page, with every role inside the fold", () => {
+    for (const [locale, html] of Object.entries(pages)) {
+        const section = html.match(/<section[^>]* id="experience">([\s\S]*?)<\/section>/)?.[1] ?? "";
+        const fold = section.match(/<details class="exp-fold">([\s\S]*?)<\/details>/)?.[1];
+        assert.ok(fold, `${locale}: no closed .exp-fold`);
+        const roles = (section.match(/<article class="exp-item">/g) ?? []).length;
+        assert.ok(roles > 0, `${locale}: no roles`);
+        assert.equal((fold.match(/<article class="exp-item">/g) ?? []).length, roles, `${locale}: a role outside the fold`);
+    }
+});
+
 /* Education, diplomas and languages were one block of sentences. Each is its
    own section now, its rows counted from the catalog, so a fourth language
    is a strings edit and nothing else. Conferences and workshops have their

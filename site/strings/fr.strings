@@ -66,6 +66,8 @@
 
 // Expérience
 "exp_heading" = "Expérience";
+"exp_show" = "Voir l'expérience";
+"exp_hide" = "Masquer l'expérience";
 
 "exp1_role" = "Développement iOS indépendant et conseil";
 "exp1_company" = "À mon compte";

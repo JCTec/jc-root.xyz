@@ -32,6 +32,8 @@ const PRE_ESCAPED = new Set([
     "options",              // one group's radio options, each esc()'d
     "label",                // langToggle's esc(t["lang_" + locale]); cardLink's escaped parts
     "experience",
+    "experienceList",       // the roles' list, assembled from `experience`
+    "experienceBody",       // that list, folded in a <details> on the page
     "description",          // a role's description: esc()'d paragraph, or its bullets
     "bullets(job.description)", // one <li> per sentence, each esc()'d
     "aboutBody",            // esc(about_body) and esc(about_personal)
