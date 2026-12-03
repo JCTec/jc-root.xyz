@@ -4,7 +4,7 @@
 
 // Meta
 "meta_title" = "Senior iOS Developer for Hire · Swift, SwiftUI | Juan Carlos Estévez";
-"meta_description" = "Senior iOS developer for hire, freelance, full-time or remote: 6+ years shipping Swift and SwiftUI apps on iPhone, iPad and Mac, accessibility built in.";
+"meta_description" = "Senior iOS developer for hire, freelance, full-time or remote: 5+ years shipping Swift and SwiftUI apps on iPhone, iPad and Mac, accessibility built in.";
 "og_image_alt" = "Juan Carlos Estévez Rodríguez, Senior iOS Engineer, available for hire";
 
 // Accessibility
@@ -59,7 +59,7 @@
 
 // About
 "about_heading" = "About";
-"about_body" = "Senior iOS Engineer with 6+ years of professional experience, plus 2 earlier years shipping production code while studying for my engineering degree, completed in July 2021. I take full ownership of features and architecture, from the first call to the release: I modernize legacy codebases, build for accessibility, and treat testing as part of the craft, not an afterthought. At Alaska Airlines I made an assistive hardware keypad drive VoiceOver on airport bag tag stations. On the App Store since 2018 with four shipped apps across iPhone, iPad and Mac. Recently I have carried that ownership past the app layer, into AI agentic workflows and hardware-software integration. I own two products end to end: Sideshore, a wind forecast app on iPhone, iPad and Mac from one native SwiftUI target, and Zhen, an open-source macOS network scanner written entirely in Swift 6.";
+"about_body" = "Senior iOS Engineer with 5+ years of professional experience, plus 2 earlier years of internships shipping apps and learning while studying for my engineering degree, completed in July 2021. I take full ownership of features and architecture, from the first call to the release: I modernize legacy codebases, build for accessibility, and treat testing as part of the craft, not an afterthought. At Alaska Airlines I made an assistive hardware keypad drive VoiceOver on airport bag tag stations. On the App Store since 2018 with four shipped apps across iPhone, iPad and Mac. Recently I have carried that ownership past the app layer, into AI agentic workflows and hardware-software integration. I own two products end to end: Sideshore, a wind forecast app on iPhone, iPad and Mac from one native SwiftUI target, and Zhen, an open-source macOS network scanner written entirely in Swift 6.";
 "about_personal" = "Away from the keyboard I edit video in Final Cut Pro, which I used to do for short films as a student, make music in GarageBand, and go rock climbing.";
 "about_availability" = "Available now: freelance, full-time or remote.";
 "about_citizenship" = "Dual Mexican–Spanish citizen.";
@@ -74,10 +74,10 @@
 "exp1_meta" = "Dec 2024 – Present";
 "exp1_desc" = "Designed, built and shipped Sideshore to the App Store: a wind forecast and live-station app on iPhone, iPad and Mac from one native SwiftUI target, with an in-house Swift package that handles all networking on device (request merging, rate limiting, retries, disk cache for offline). Built and open-sourced Zhen, a native macOS network scanner written entirely in Swift 6: an engine, command line and privileged helper in one Swift package, a notarized SwiftUI app on top, and a pre-registered measurement study behind its timing model. Shipped MythLog to the Mac App Store. Delivered a client project end-to-end: a book app for a writer, built in Flutter. Shipped AI and agentic workflows into production apps and tooling (Claude, OpenAI, xAI, Ollama), and trained on Apple's Foundation Models framework. Also build and operate After Dark Stories, a production web product on server-side Swift.";
 
-"exp2_role" = "Senior Software Engineer";
+"exp2_role" = "Senior Full Stack Engineer (iOS Focus)";
 "exp2_company" = "Alaska Airlines, contracted through Affirma Consulting";
 "exp2_meta" = "Dec 2023 – Nov 2024";
-"exp2_desc" = "Worked on the iPad software behind Alaska's self-service bag tag stations, about 330 stations in 79 airports across the US. Owned accessibility for the station and drove a11y adoption on the team: integrated the Storm Interface assistive keypad with VoiceOver, mapping its keys as keyboard input to drive navigation and speech. Worked on the station's local-network layer, with the iPad managing TCP connections to the Aila scanner enclosure and the bag tag printer, and implemented MRZ passport reading on the Aila hardware end to end. Built features around the stations' MDM-managed iPad setup. Maintained older applications built on custom in-house passport-scanning frameworks.";
+"exp2_desc" = "Worked on the iPad software behind Alaska's self-service bag tag stations, about 330 stations in 79 airports across the US. Owned accessibility for the station and drove a11y adoption on the team: integrated the Storm Interface assistive keypad with VoiceOver, mapping its keys as keyboard input to drive navigation and speech. Worked on the station's local-network layer, with the iPad managing TCP connections to the Aila scanner enclosure and the bag tag printer, and implemented MRZ passport reading on the Aila hardware end to end. Built features around the stations' MDM-managed iPad setup. Maintained older applications built on custom in-house passport-scanning frameworks, and took on smaller backend tasks in Go.";
 
 "exp3_role" = "Senior iOS Engineer";
 "exp3_company" = "Peek.com";
@@ -89,15 +89,15 @@
 "exp4_meta" = "Aug 2020 – Aug 2021";
 "exp4_desc" = "Co-founded the company with friends and led its engineering: a 100% Swift product (Vapor backend, iOS front end, shared Swift libraries between the two) shipping two production iOS apps in SwiftUI and UIKit with secure Stripe payment flows.";
 
-"exp5_role" = "Full Stack Engineer (iOS Focus)";
+"exp5_role" = "Full Stack Engineering Intern (iOS Focus)";
 "exp5_company" = "Sunwise";
 "exp5_meta" = "Jun 2019 – Aug 2020";
-"exp5_desc" = "Delivered production iOS features end-to-end in Swift and Objective-C against REST APIs, with full production responsibility, held alongside my final university coursework.";
+"exp5_desc" = "Sunwise builds ERP software for the solar industry, across web, iOS and Android apps. Started on the backend, maintaining the API in Python and Django, then moved to the iOS app: added PDF import from other apps through the iOS share sheet, and built charts of electrical and financial values.";
 
-"exp6_role" = "Full Stack Engineer";
+"exp6_role" = "iOS Engineering Intern";
 "exp6_company" = "DaCodes";
 "exp6_meta" = "Aug 2018 – Jun 2019";
-"exp6_desc" = "First engineering role: built full-stack applications for agency clients on AWS, concurrent with university coursework.";
+"exp6_desc" = "First engineering role: developed iOS apps in Swift and UIKit for multiple agency clients, including Baspul, a neighborhood-sharing social platform from Mérida, and a food tracking app, working in teams with backend, design and product.";
 
 // Selected work
 "work_heading" = "Selected work";

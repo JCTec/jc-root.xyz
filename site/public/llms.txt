@@ -6,8 +6,8 @@ Dual Mexican–Spanish citizen. Working languages: English (C2), Spanish
 
 ## Summary
 
-6+ years of professional iOS experience plus 2 earlier years shipping
-production code. Takes full ownership of features and architecture, from
+5+ years of professional iOS experience plus 2 earlier years of
+internships shipping apps and learning. Takes full ownership of features and architecture, from
 the first call through release. Specialties: Swift, SwiftUI (incl. 6),
 UIKit, Objective-C, Combine, Swift Concurrency (async/await, Swift 6
 strict concurrency), Vapor 4 (server-side Swift, since Vapor 3), MVVM,

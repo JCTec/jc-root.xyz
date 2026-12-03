@@ -3,7 +3,7 @@
 
 // Meta
 "meta_title" = "Desarrollador iOS Senior freelance y remoto | Juan Carlos Estévez";
-"meta_description" = "Desarrollador iOS Senior freelance, de tiempo completo o remoto: más de 6 años publicando apps Swift y SwiftUI en iPhone, iPad y Mac, con accesibilidad.";
+"meta_description" = "Desarrollador iOS Senior freelance, de tiempo completo o remoto: más de 5 años publicando apps Swift y SwiftUI en iPhone, iPad y Mac, con accesibilidad.";
 "og_image_alt" = "Juan Carlos Estévez Rodríguez, Desarrollador iOS Senior, disponible para contratación";
 
 // Accesibilidad
@@ -58,7 +58,7 @@
 
 // Acerca de
 "about_heading" = "Acerca de";
-"about_body" = "Desarrollador iOS Senior con más de 6 años de experiencia profesional, más 2 años previos publicando código en producción mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, de la primera llamada al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico asistivo controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En el App Store desde 2018 con cuatro apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app: flujos de trabajo con agentes de IA e integración de hardware y software. Tengo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6.";
+"about_body" = "Desarrollador iOS Senior con más de 5 años de experiencia profesional, más 2 años previos de prácticas publicando apps y aprendiendo mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, de la primera llamada al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico asistivo controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En el App Store desde 2018 con cuatro apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app: flujos de trabajo con agentes de IA e integración de hardware y software. Tengo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6.";
 "about_personal" = "Lejos del teclado edito video en Final Cut Pro, como solía hacer con cortos en mis años de estudiante, hago música en GarageBand y practico escalada en roca.";
 "about_availability" = "Disponible ahora: freelance, de tiempo completo o remoto.";
 "about_citizenship" = "Doble nacionalidad mexicana y española.";
@@ -73,10 +73,10 @@
 "exp1_meta" = "dic. 2024 – actualidad";
 "exp1_desc" = "Diseñé, construí y publiqué Sideshore en el App Store: una app de pronóstico de viento y estaciones en vivo para iPhone, iPad y Mac desde un único target nativo en SwiftUI, con un paquete Swift propio que gestiona toda la red en el dispositivo (fusión de peticiones, limitación de tasa, reintentos y caché en disco para uso sin conexión). Construí y publiqué como código abierto Zhen, un escáner de red nativo para macOS escrito íntegramente en Swift 6: el motor, la línea de comandos y un helper privilegiado en un solo paquete Swift, una app SwiftUI notarizada encima y un estudio de medición prerregistrado que respalda su modelo de tiempos. Publiqué MythLog en el Mac App Store. Entregué de principio a fin un proyecto para un cliente: una app de libro para un escritor, desarrollada en Flutter. Integré IA y flujos con agentes en apps y herramientas de producción (Claude, OpenAI, xAI, Ollama), y me formé en el framework Foundation Models de Apple. También construyo y opero After Dark Stories, un producto web en producción sobre Swift en el servidor.";
 
-"exp2_role" = "Ingeniero de Software Senior";
+"exp2_role" = "Ingeniero Full Stack Senior (enfoque iOS)";
 "exp2_company" = "Alaska Airlines, contratado a través de Affirma Consulting";
 "exp2_meta" = "dic. 2023 – nov. 2024";
-"exp2_desc" = "Trabajé en el software para iPad de las estaciones de autoservicio de etiquetas de equipaje de Alaska, unas 330 estaciones en 79 aeropuertos de todo Estados Unidos. Fui responsable de la accesibilidad de la estación e impulsé la adopción de a11y en el equipo: integré el teclado asistivo de Storm Interface con VoiceOver, asignando sus teclas como entrada de teclado para controlar la navegación y la voz. Trabajé en la capa de red local de la estación, con el iPad gestionando las conexiones TCP con la carcasa del escáner Aila y con la impresora de etiquetas de equipaje, e implementé de principio a fin la lectura MRZ de pasaportes en el hardware de Aila. Desarrollé funcionalidades en torno al parque de iPads de las estaciones, gestionado por MDM. Mantuve aplicaciones anteriores construidas sobre frameworks internos propios de escaneo de pasaportes.";
+"exp2_desc" = "Trabajé en el software para iPad de las estaciones de autoservicio de etiquetas de equipaje de Alaska, unas 330 estaciones en 79 aeropuertos de todo Estados Unidos. Fui responsable de la accesibilidad de la estación e impulsé la adopción de a11y en el equipo: integré el teclado asistivo de Storm Interface con VoiceOver, asignando sus teclas como entrada de teclado para controlar la navegación y la voz. Trabajé en la capa de red local de la estación, con el iPad gestionando las conexiones TCP con la carcasa del escáner Aila y con la impresora de etiquetas de equipaje, e implementé de principio a fin la lectura MRZ de pasaportes en el hardware de Aila. Desarrollé funcionalidades en torno al parque de iPads de las estaciones, gestionado por MDM. Mantuve apps anteriores sobre frameworks propios de escaneo de pasaportes y resolví tareas menores de backend en Go.";
 
 "exp3_role" = "Ingeniero iOS Senior";
 "exp3_company" = "Peek.com";
@@ -88,15 +88,15 @@
 "exp4_meta" = "ago. 2020 – ago. 2021";
 "exp4_desc" = "Cofundé la empresa con amigos y lideré su ingeniería: un producto 100% Swift (backend en Vapor, front end iOS y bibliotecas Swift compartidas entre ambos) con dos apps iOS en producción en SwiftUI y UIKit y flujos de pago seguros con Stripe.";
 
-"exp5_role" = "Ingeniero Full Stack (enfoque iOS)";
+"exp5_role" = "Practicante de ingeniería Full Stack (enfoque iOS)";
 "exp5_company" = "Sunwise";
 "exp5_meta" = "jun. 2019 – ago. 2020";
-"exp5_desc" = "Entregué funcionalidades iOS en producción de principio a fin con Swift y Objective-C sobre APIs REST, con plena responsabilidad de producción, en paralelo con los últimos cursos de la carrera.";
+"exp5_desc" = "ERP para la industria solar, con apps web, iOS y Android: empecé en el backend manteniendo la API en Python y Django; luego, en la app iOS, agregué la importación de PDF desde la hoja de compartir de iOS y creé gráficas de valores eléctricos y financieros.";
 
-"exp6_role" = "Ingeniero Full Stack";
+"exp6_role" = "Practicante de ingeniería iOS";
 "exp6_company" = "DaCodes";
 "exp6_meta" = "ago. 2018 – jun. 2019";
-"exp6_desc" = "Primer puesto de ingeniería: construí aplicaciones full-stack para clientes de agencia sobre AWS, en paralelo con la universidad.";
+"exp6_desc" = "Primer puesto como ingeniero: desarrollé apps iOS en Swift y UIKit para varios clientes de la agencia, entre ellas Baspul, una red social vecinal de Mérida, y una app de seguimiento de alimentación, trabajando en equipo con backend, diseño y producto.";
 
 // Trabajo seleccionado
 "work_heading" = "Trabajo seleccionado";
