@@ -93,14 +93,9 @@ test("Every locale is published, each with its own lang and copy", () => {
     }
 });
 
-/* The assets `build.mjs` cannot produce. Rendering the CVs needs a Chrome,
-   so scripts/release.sh copies the PDFs into dist/ rather than this build
-   writing them. The invariant is not weakened, only split in two: `The files
-   the site serves are the files it links to` in cv.test.mjs reads
-   release.sh and asserts that copy exists and lands under exactly these
-   names. Anything else a page references must still be in the output. */
+/* The CV PDFs ship from site/cv/ like any other file, so every asset a page
+   references, its Download CV link included, must be in the output. */
 const { cvPath } = loadConfig({ publicDirectory: null, env: {} });
-const SUPPLIED_BY_RELEASE = new Set(LOCALES.map((locale) => cvPathFor(locale, cvPath)));
 
 test("A skill that links out does so in every locale, as a chip", () => {
     for (const [locale, html] of Object.entries(pages)) {
@@ -227,7 +222,6 @@ test("Every asset each page references is actually in the output", () => {
 
         for (const ref of refs) {
             const path = ref.split("?")[0];
-            if (SUPPLIED_BY_RELEASE.has(path)) continue;
             assert.ok(
                 existsSync(join(outDir, path)),
                 `${locale} page references ${ref} but ${path} is not in the output`,

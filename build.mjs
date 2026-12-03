@@ -10,12 +10,13 @@
  * Env:    see lib/content.mjs for the full list; CANONICAL_HOST and
  *         SITE_BASE_URL are the two that decide what URLs get published.
  */
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { shippedFiles } from "./lib/asset-version.mjs";
 import { buildPageContext, loadConfig } from "./lib/content.mjs";
+import { cvOutputName, cvPathFor } from "./lib/cv-content.mjs";
 import { robotsTxt, sitemapXML } from "./lib/seo.mjs";
 import { homePath, loadCatalog, LOCALES } from "./lib/strings.mjs";
 import { home } from "./lib/templates.mjs";
@@ -24,6 +25,36 @@ const root = dirname(fileURLToPath(import.meta.url));
 export const SITE_DIR = join(root, "site");
 export const PUBLIC_DIR = join(SITE_DIR, "public");
 export const STRINGS_DIR = join(SITE_DIR, "strings");
+/* The printed CVs, committed: printing needs a Chrome, which the machine that
+   builds the site does not have. scripts/release.sh writes them here. */
+export const CV_DIR = join(SITE_DIR, "cv");
+
+/** Copies each locale's committed CV PDF to the path its page links, after
+    checking it was printed from the CV this build describes.
+
+    site/cv/stamps.json records, per locale, the cvVersion of the CV HTML each
+    PDF was printed from: the same stamp the page puts on its Download CV link.
+    A copy edit changes the CV, and so its stamp, so a PDF that was not printed
+    again no longer matches and the build stops here. Shipping it would hand
+    out last week's CV under this week's link. */
+function copyCVs(outDir, contexts, config) {
+    const stampsFile = join(CV_DIR, "stamps.json");
+    const stamps = existsSync(stampsFile) ? JSON.parse(readFileSync(stampsFile, "utf8")) : {};
+    const written = [];
+    for (const [locale, ctx] of Object.entries(contexts)) {
+        const name = cvOutputName(locale, "pdf", config.cvPath);
+        const current = ctx.cvHref.split("?v=")[1];
+        if (stamps[locale] !== current || !existsSync(join(CV_DIR, name))) {
+            throw new Error(`site/cv/${name} was not printed from the current ${locale} CV `
+                + `(printed: ${stamps[locale] ?? "none"}, current: ${current}). Print it again: `
+                + `CHROME=/path/to/chrome sh scripts/release.sh, then commit site/cv/.`);
+        }
+        const served = cvPathFor(locale, config.cvPath).replace(/^\//, "");
+        cpSync(join(CV_DIR, name), join(outDir, served));
+        written.push(served);
+    }
+    return written;
+}
 
 /** Where a locale's page is written, relative to the output directory.
     `/es/` and `/fr/` are directories with an index, which is what a static
@@ -42,14 +73,18 @@ export function build(outDir, { env = process.env } = {}) {
     const config = loadConfig({ publicDirectory: PUBLIC_DIR, env });
     const catalog = loadCatalog(STRINGS_DIR);
     const written = [];
+    const contexts = {};
 
     for (const locale of LOCALES) {
         const ctx = buildPageContext({ locale, config, table: catalog[locale] });
+        contexts[locale] = ctx;
         const target = join(outDir, outputPath(locale));
         mkdirSync(dirname(target), { recursive: true });
         writeFileSync(target, home(ctx), "utf8");
         written.push(outputPath(locale));
     }
+
+    written.push(...copyCVs(outDir, contexts, config));
 
     writeFileSync(join(outDir, "robots.txt"), robotsTxt(config.siteBaseURL), "utf8");
     writeFileSync(join(outDir, "sitemap.xml"), sitemapXML(config.siteBaseURL), "utf8");

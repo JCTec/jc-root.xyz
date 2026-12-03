@@ -14,3 +14,6 @@
   fails otherwise (CI has no Chrome and cannot see it), so render with
   `node build-cv.mjs && node scripts/render-cv.mjs` and check the page count before
   proposing copy that lengthens it.
+- The PDFs the site serves are committed in `site/cv/`, stamped with the CV they were
+  printed from; `build.mjs` and the tests refuse a stale one. After any change to what the
+  CV says, run `CHROME=... sh scripts/release.sh` and commit `site/cv/` in the same commit.

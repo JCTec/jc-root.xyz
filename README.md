@@ -71,15 +71,17 @@ what it sees in production.
 ## Testing
 
 Three layers, split by what each can actually see. CI runs only the first:
-it is Node alone, with no browser. The other two need a Chrome and run by hand,
-in the deploy build.
+it is Node alone, with no browser. The other two need a Chrome and run by hand:
+the rendered check whenever the CVs are printed, the browser check before a
+deploy.
 
 **`node --test test/*.test.mjs`**: hermetic, fast, runs in CI on every push.
 Invariants of the build and of the markup it emits.
 
 **`node --test test/rendered/*.test.mjs`**: the rendered CVs, which the
-hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`)
-and poppler's `pdfinfo`; `scripts/release.sh` runs it right after rendering them.
+hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`),
+read by `lib/pdf-info.mjs` (no poppler); `scripts/release.sh` runs it right after
+rendering them.
 Each locale's CV must be exactly two pages.
 
 **`node scripts/browser-check.mjs`**: needs a running server and a Chrome.
@@ -106,7 +108,7 @@ node scripts/browser-check.mjs
 | `GITHUB_URL` | `https://github.com/JCTec` | Hero + footer link. |
 | `LINKEDIN_URL` | `https://www.linkedin.com/in/jctec` | Footer link. |
 | `APPSTORE_URL` | developer page `id1346871945` | Footer link. |
-| `CV_PATH` | `/juan-carlos-estevez-cv.pdf` | Where the English page's "Download CV" button points. The other locales insert theirs before the extension (`…-cv.es.pdf`, `…-cv.fr.pdf`) and each page links its own. Served from this site; `scripts/release.sh` copies the rendered PDFs into `dist/` under these names. See below. |
+| `CV_PATH` | `/juan-carlos-estevez-cv.pdf` | Where the English page's "Download CV" button points. The other locales insert theirs before the extension (`…-cv.es.pdf`, `…-cv.fr.pdf`) and each page links its own. Served from this site; `scripts/release.sh` stores the rendered PDFs in `site/cv/` and `build.mjs` copies them into `dist/` under these names. See below. |
 
 Unlike the Vapor original, `CANONICAL_HOST` has a default. There, an unset value
 meant "you are on localhost". Here it would mean publishing
@@ -165,8 +167,8 @@ Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
 nothing to cache), and the test suite asserts against *those*. Chrome only
 prints them (`Page.printToPDF` over the DevTools Protocol, through the same
-package-free client `browser-check.mjs` uses), in the deploy build, never in
-CI. Any Chrome renders. On Linux, `scripts/fetch-chrome.sh` fetches a Chrome for
+package-free client `browser-check.mjs` uses), by `scripts/release.sh`, never in
+CI or the deploy build. Any Chrome renders. On Linux, `scripts/fetch-chrome.sh` fetches a Chrome for
 Testing build pinned by version and SHA-256, so a Chrome release cannot
 silently repaginate the document. Nothing is installed from npm or PyPI in a
 build that produces the site. The PDFs are tagged (real headings, lists and
@@ -184,14 +186,17 @@ cached, so a visitor always has the current link. A build that changes nothing
 keeps the stamp. `test/cv.test.mjs` checks each page links its CV under the
 hash of the CV that build renders.
 
-**The PDFs are never committed.** They are build outputs like
-`dist/index.html`; a binary in the tree would start drifting from the catalog
-that generates it the first time someone edited the strings and forgot to
-re-render. The render writes each file under its *published* basename, so
-the PDF Chrome prints is already the file the site links to;
-`scripts/release.sh` copies them into `dist/` after the render, so the site
-serves them at `CV_PATH` and its locale variants, and every deploy replaces
-them.
+**The PDFs are committed, in `site/cv/`, and cannot drift.** The machine
+that builds the deploy has no Chrome and cannot print them; a deploy built
+without them served the Download CV links as empty 404s. So
+`scripts/release.sh` prints them, holds them to the checks above, and stores
+them in `site/cv/` with `stamps.json`: the `cvVersion` of the CV each was
+printed from, the same stamp its page link carries. `build.mjs` copies them
+into `dist/` under their published names, and **refuses to build** when a
+stamp is not the current CV's, so an edit to the strings that was not printed
+again fails CI (`test/cv.test.mjs`) and the deploy build alike instead of
+shipping last week's CV. After any change to what the CV says, run
+`scripts/release.sh` and commit `site/cv/` with it.
 
 It was a GitHub release asset first, and that was the wrong home. Release
 assets on a **private** repository are served only to an authenticated browser
@@ -202,15 +207,12 @@ the CV is published; the `cv` release is gone.
 
 One consequence worth knowing:
 
-- `build.mjs` cannot produce this asset: rendering it needs a Chrome, which
-  only the deploy build has. So it is the one
-  thing the page references that a bare `node build.mjs` does not emit, and
-  `test/build.test.mjs` exempts them by name. The invariant is not weakened,
-  only split: `test/cv.test.mjs` asserts that each page links the basename the
-  render produced, and reads `scripts/release.sh` and `ci.yml` to check every
-  PDF is copied in and uploaded unrenamed. A rename
-  on either side alone fails the suite rather than publishing a button that
-  404s.
+- Every file a page references is in the output of a bare `node build.mjs`,
+  the CVs included, and `test/build.test.mjs` holds it to that with no
+  exemption. `test/cv.test.mjs` asserts that each page links the basename the
+  render produced and that `scripts/release.sh` checks the PDFs before it
+  stores them. A rename on either side alone fails the suite rather than
+  publishing a button that 404s.
 
 **One address, on the page and in the CV.** `EMAIL` (`lib/cv-content.mjs`)
 is the page's contact section, as a `mailto:` link, and the CV prints it on
@@ -233,18 +235,19 @@ form: nothing on the site posts anywhere, so the CSP's `form-action` is
 The domain is served by the Heroku app `jc-root-xyz`, behind Cloudflare. It
 was GitHub Pages until November 2026.
 
-**Deploys are manual, and nothing in this repository performs one.** CI tests
-every push and PR, with Node alone, and uploads nothing. A deploy is built by
-hand with a Chrome, and ships the `dist/` that build leaves:
+**The deploy build is Node alone.** Nothing in this repository performs a
+deploy, and CI tests every push and PR with Node alone and uploads nothing.
+`node build.mjs` writes the whole of `dist/`, CV PDFs included (from
+`site/cv/`), and fails if one was printed from an older CV. Chrome is needed
+only to print the CVs after a change to what they say, and for the browser
+check before a deploy:
 
 ```sh
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh scripts/release.sh
+git add site/cv            # the printed CVs and their stamps, with the change
 node scripts/serve.mjs dist 8080 &
 node scripts/browser-check.mjs
 ```
-
-`scripts/release.sh` needs poppler's `pdfinfo` (`brew install poppler`).
-Merging to `main` deploys nothing.
 
 **Redeploy in early January.** The footer year is baked in at build time, and
 nothing rebuilds on a schedule. Once the year turns, build and deploy again.

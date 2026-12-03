@@ -1,9 +1,9 @@
 /* The rendered CVs: what only the PDFs can show.
  *
  * Not part of the hermetic suite (`test/*.test.mjs` does not reach this
- * directory): it needs the PDFs render-cv.mjs writes into dist-cv/, and
- * poppler's pdfinfo to read them. CI runs it in the render step, right after
- * the render. Locally:
+ * directory): it needs the PDFs render-cv.mjs writes into dist-cv/, read by
+ * lib/pdf-info.mjs. scripts/release.sh runs it right after the render.
+ * Locally:
  *
  *     node build-cv.mjs
  *     node scripts/render-cv.mjs
@@ -14,13 +14,13 @@
  */
 
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
 import { loadConfig } from "../../lib/content.mjs";
 import { cvOutputName } from "../../lib/cv-content.mjs";
+import { pdfInfo } from "../../lib/pdf-info.mjs";
 import { LOCALES } from "../../lib/strings.mjs";
 
 const CV_DIR = join(import.meta.dirname, "..", "..", "dist-cv");
@@ -29,10 +29,7 @@ const CV_DIR = join(import.meta.dirname, "..", "..", "dist-cv");
 const { cvPath } = loadConfig({ publicDirectory: null, env: process.env });
 
 function pageCount(pdf) {
-    const info = execFileSync("pdfinfo", [pdf], { encoding: "utf8" });
-    const match = info.match(/^Pages:\s+(\d+)$/m);
-    assert.ok(match, `pdfinfo reported no page count for ${pdf}`);
-    return Number(match[1]);
+    return pdfInfo(readFileSync(pdf)).pages;
 }
 
 /* Exactly two: a third page is a CV that spilled over, and a single page

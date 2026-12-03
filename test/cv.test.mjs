@@ -12,7 +12,7 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -447,7 +447,8 @@ test("The files the site serves are the files it links to", () => {
     assert.ok(!/render-cv|browser-check|fetch-chrome|CHROME/.test(steps), "ci.yml runs a Chrome");
     assert.ok(workflow.includes("node --test test/*.test.mjs\n"), "ci.yml does not run the test suite");
 
-    // What the site serves: every render, copied into dist/ under its own name.
+    // What the site serves: every render, stored in site/cv/ under its own
+    // name once it has passed the checks, then shipped by the site build.
     const buildCv = release.indexOf("node build-cv.mjs\n");
     const render = release.indexOf("node scripts/render-cv.mjs\n");
     assert.ok(buildCv > 0 && render > 0,
@@ -456,14 +457,14 @@ test("The files the site serves are the files it links to", () => {
     // Tagged for accessibility, and held to exactly two pages: both are
     // checked on the rendered PDFs, the only place either can be seen. The
     // page count is test/rendered/, which must run after the render and
-    // before the PDFs are published.
-    assert.match(release, /pdfinfo "\$pdf"/, "release.sh does not inspect the rendered PDFs");
+    // before the PDFs are stored.
+    assert.match(release, /node scripts\/pdf-info\.mjs "\$pdf"/, "release.sh does not inspect the rendered PDFs");
     assert.match(release, /Tagged:/, "release.sh does not check the PDFs are tagged");
     const pages = release.indexOf("node --test test/rendered/*.test.mjs");
-    const publish = release.indexOf("\ncp dist-cv/*.pdf dist/\n");
-    assert.ok(publish > 0, "release.sh never copies the rendered PDFs into dist/ unrenamed");
-    assert.ok(pages > render && pages < publish,
-        "release.sh does not hold the rendered CVs to two pages before publishing them");
+    const store = release.indexOf("\nnode scripts/store-cv.mjs\n");
+    assert.ok(store > 0, "release.sh never stores the rendered PDFs in site/cv/");
+    assert.ok(pages > render && pages < store,
+        "release.sh does not hold the rendered CVs to two pages before storing them");
 
     assert.ok(!/\bmv\b.*\.pdf/.test(release), "release.sh renames a PDF; the render already named it");
 });
@@ -487,6 +488,19 @@ test("The fetched Chrome is pinned and hash-checked, and nothing installs packag
     for (const path of [".github/workflows/ci.yml", "scripts/release.sh", "scripts/fetch-chrome.sh"]) {
         assert.ok(!/\bpip3? install\b|\bnpm (i|ci|install)\b|\bnpx\b|\byarn\b|\bpnpm\b/.test(read(path)),
             `${path} installs from a package registry`);
+    }
+});
+
+/* The committed PDFs are the ones the site ships, so each must have been
+   printed from the CV the strings describe now. A copy edit without a fresh
+   print fails here, in CI, and build.mjs refuses to build. */
+test("Each committed CV PDF was printed from the current CV", () => {
+    const stamps = JSON.parse(read("site/cv/stamps.json"));
+    for (const [locale, out] of Object.entries(renders)) {
+        const name = cvOutputName(locale, "pdf", cvPath);
+        assert.ok(existsSync(join(root, "site/cv", name)), `${locale}: site/cv/${name} is not committed`);
+        assert.equal(stamps[locale], cvVersion(out),
+            `${locale}: site/cv/${name} was printed from an older CV; run scripts/release.sh and commit site/cv/`);
     }
 });
 
