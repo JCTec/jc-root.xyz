@@ -15,5 +15,6 @@
   `node build-cv.mjs && node scripts/render-cv.mjs` and check the page count before
   proposing copy that lengthens it.
 - The PDFs the site serves are committed in `site/cv/`, stamped with the CV they were
-  printed from; `build.mjs` and the tests refuse a stale one. After any change to what the
-  CV says, run `CHROME=... sh scripts/release.sh` and commit `site/cv/` in the same commit.
+  printed from; `build.mjs` and the tests refuse a stale one. CI prints and commits them
+  after a push to main that changes the CV; locally, run `CHROME=... sh scripts/release.sh`
+  and commit `site/cv/` with the change, so the tests pass before pushing.

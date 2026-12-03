@@ -70,9 +70,9 @@ what it sees in production.
 
 ## Testing
 
-Three layers, split by what each can actually see. CI runs only the first:
-it is Node alone, with no browser. The other two need a Chrome and run by hand:
-the rendered check whenever the CVs are printed, the browser check before a
+Three layers, split by what each can actually see. CI runs the first on every
+push and PR, and the second whenever it prints the CVs (see "The CV" below).
+The third needs a Chrome and a running server, and runs by hand before a
 deploy.
 
 **`node --test test/*.test.mjs`**: hermetic, fast, runs in CI on every push.
@@ -167,8 +167,8 @@ Splitting it that way is what keeps this repository dependency-free. Node emits
 one self-contained HTML file per locale (no stylesheet link, no assets,
 nothing to cache), and the test suite asserts against *those*. Chrome only
 prints them (`Page.printToPDF` over the DevTools Protocol, through the same
-package-free client `browser-check.mjs` uses), by `scripts/release.sh`, never in
-CI or the deploy build. Any Chrome renders. On Linux, `scripts/fetch-chrome.sh` fetches a Chrome for
+package-free client `browser-check.mjs` uses), by `scripts/release.sh`: in CI on
+main, or by hand; never in the deploy build. Any Chrome renders. On Linux, `scripts/fetch-chrome.sh` fetches a Chrome for
 Testing build pinned by version and SHA-256, so a Chrome release cannot
 silently repaginate the document. Nothing is installed from npm or PyPI in a
 build that produces the site. The PDFs are tagged (real headings, lists and
@@ -194,9 +194,22 @@ them in `site/cv/` with `stamps.json`: the `cvVersion` of the CV each was
 printed from, the same stamp its page link carries. `build.mjs` copies them
 into `dist/` under their published names, and **refuses to build** when a
 stamp is not the current CV's, so an edit to the strings that was not printed
-again fails CI (`test/cv.test.mjs`) and the deploy build alike instead of
-shipping last week's CV. After any change to what the CV says, run
-`scripts/release.sh` and commit `site/cv/` with it.
+again fails the tests (`test/cv.test.mjs`) and the deploy build alike instead
+of shipping last week's CV.
+
+**CI prints them.** On a push to main, `node scripts/cv-status.mjs` tells CI
+whether `site/cv/` is stale. If it is, CI fetches the pinned Chrome, installs
+the CV's font (`fonts-liberation`) with apt, runs `scripts/release.sh` with
+`CHROME_NO_SANDBOX=1` (the runner forbids the sandbox's user namespaces), and
+commits `site/cv/` back to main as `github-actions[bot]`. That commit holds
+exactly what the job just tested, and is what the deploy builds: the deploy of
+the push before it fails on the stale stamps and leaves the site as it was. A
+CV that runs to a third page fails the job, and nothing is committed. On a PR,
+stale CVs fail the check. The job needs `contents: write`, and main must accept
+pushes from GitHub Actions. To print by hand instead, run `scripts/release.sh`
+and commit `site/cv/` with the change; CI then finds them fresh and prints
+nothing. Linux prints in Liberation Sans and a Mac in Arial: the same widths,
+so the same lines, though a word may fall either side of a break.
 
 It was a GitHub release asset first, and that was the wrong home. Release
 assets on a **private** repository are served only to an authenticated browser
@@ -238,13 +251,12 @@ was GitHub Pages until November 2026.
 **The deploy build is Node alone.** Nothing in this repository performs a
 deploy, and CI tests every push and PR with Node alone and uploads nothing.
 `node build.mjs` writes the whole of `dist/`, CV PDFs included (from
-`site/cv/`), and fails if one was printed from an older CV. Chrome is needed
-only to print the CVs after a change to what they say, and for the browser
-check before a deploy:
+`site/cv/`), and fails if one was printed from an older CV. CI prints and
+commits the CVs after a push that changes them. Chrome is needed by hand only
+for the browser check before a deploy, or to print the CVs locally:
 
 ```sh
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh scripts/release.sh
-git add site/cv            # the printed CVs and their stamps, with the change
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh scripts/release.sh   # optional
 node scripts/serve.mjs dist 8080 &
 node scripts/browser-check.mjs
 ```

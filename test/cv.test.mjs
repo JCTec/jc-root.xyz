@@ -441,10 +441,20 @@ test("The files the site serves are the files it links to", () => {
         assert.equal(served.lastIndexOf("/"), 0, `${served} is not at the site root`);
     }
 
-    // CI is Node alone: the CVs are printed, and the browser check run, by
-    // hand in the deploy build, never on a runner.
+    // CI prints the CVs only when site/cv/ is stale, on main, and only
+    // through release.sh with the pinned Chrome, so every check below holds
+    // there too. The browser check stays a manual step.
     const steps = workflow.replace(/^\s*#.*$/gm, "");
-    assert.ok(!/render-cv|browser-check|fetch-chrome|CHROME/.test(steps), "ci.yml runs a Chrome");
+    assert.ok(!/render-cv|browser-check/.test(steps), "ci.yml prints or checks outside release.sh");
+    const print = steps.match(/- name: Print and commit the CVs\n([\s\S]*?)(?=\n {6}- |\n*$)/)?.[1] ?? "";
+    assert.match(print, /if: steps\.cv\.outputs\.status == 'stale' && github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/,
+        "ci.yml prints the CVs other than when they are stale on main");
+    assert.ok(print.includes('CHROME="$(sh scripts/fetch-chrome.sh '), "ci.yml prints with a Chrome other than the pinned one");
+    const run = print.indexOf("sh scripts/release.sh");
+    const commit = print.indexOf("git add site/cv\n");
+    assert.ok(run > 0 && commit > run, "ci.yml commits the CVs without printing and checking them first");
+    assert.equal(steps.match(/CHROME/g)?.length, print.match(/CHROME/g)?.length, "ci.yml uses a Chrome outside the print step");
+    assert.ok(workflow.includes("node scripts/cv-status.mjs"), "ci.yml does not check whether the CVs are stale");
     assert.ok(workflow.includes("node --test test/*.test.mjs\n"), "ci.yml does not run the test suite");
 
     // What the site serves: every render, stored in site/cv/ under its own

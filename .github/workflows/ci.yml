@@ -1,7 +1,8 @@
-# One gate. It runs on every PR and every push to main, and it tests and
-# nothing else: Node alone, no browser, nothing installed, nothing uploaded,
-# no deploy. What needs a Chrome runs by hand, where the deploy is built: the
-# CV PDFs (scripts/release.sh) and scripts/browser-check.mjs.
+# One gate. It runs on every PR and every push to main. It tests, and on a push
+# to main whose copy changed what the CV says, it prints the CVs and commits
+# them: the machine that builds the deploy has no Chrome, so it ships the PDFs
+# committed in site/cv/ and refuses stale ones. Nothing is uploaded and no
+# deploy starts here. scripts/browser-check.mjs still runs by hand.
 name: CI
 
 on:
@@ -25,6 +26,10 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    # Write, for the one step that commits the printed CVs to main. A PR from a
+    # fork gets a read-only token whatever this says.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -56,6 +61,41 @@ jobs:
           if git grep -nI -E '^(<{7}|={7}|>{7})( |$)' -- ':!*vendor*'; then
             echo "::error::conflict marker"; exit 1
           fi
+
+      # The committed CVs must have been printed from the CV the strings
+      # describe now (site/cv/stamps.json; build.mjs refuses them otherwise).
+      - name: CV status
+        id: cv
+        run: echo "status=$(node scripts/cv-status.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: CVs out of date on a PR
+        if: steps.cv.outputs.status == 'stale' && github.event_name == 'pull_request'
+        run: |
+          echo "::error::site/cv/ is stale: run scripts/release.sh and commit site/cv/, or merge and CI on main prints them"
+          exit 1
+
+      # On main, print them here. Chrome for Testing, pinned by version and
+      # SHA-256 in scripts/fetch-chrome.sh; the CV's font (Liberation Sans,
+      # metric-compatible with Arial) from the runner's apt. No sandbox: the
+      # runner forbids the user namespaces it needs, which is what stopped
+      # Chrome here in November, and the page printed is our own
+      # self-contained file. scripts/release.sh prints, holds every PDF to
+      # tagged and exactly two pages, stores them, builds and runs the suite;
+      # only then is anything committed. The push uses this job's token, so
+      # it starts no workflow of its own, and the commit holds exactly what
+      # was tested here.
+      - name: Print and commit the CVs
+        if: steps.cv.outputs.status == 'stale' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          sudo apt update
+          sudo apt install -y --no-install-recommends fonts-liberation
+          CHROME="$(sh scripts/fetch-chrome.sh "$RUNNER_TEMP/chrome")"
+          CHROME="$CHROME" CHROME_NO_SANDBOX=1 sh scripts/release.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/cv
+          git commit -m "CV: print the PDFs for ${GITHUB_SHA::7}"
+          git push origin HEAD:main
 
       # The hermetic suite: the build, the markup it emits and the CV HTML
       # Chrome would print, all asserted from Node. build-cv.mjs runs too, so
