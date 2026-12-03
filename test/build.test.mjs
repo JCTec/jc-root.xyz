@@ -21,10 +21,11 @@ import { after, before, test } from "node:test";
 import { build } from "../build.mjs";
 import { cachePolicyForPath } from "../lib/cache-policy.mjs";
 import { loadConfig } from "../lib/content.mjs";
-import { cvPathFor, EMAIL } from "../lib/cv-content.mjs";
+import { cvPathFor, EMAIL, sentences } from "../lib/cv-content.mjs";
 import { CREDENTIAL_URLS, credentials, DEGREE_URLS, degrees, EVENT_URLS, events, languages } from "../lib/education.mjs";
 import { esc } from "../lib/html.mjs";
 import { CSP_META, REFERRER_POLICY } from "../lib/headers.mjs";
+import { projectCards } from "../lib/projects.mjs";
 import { homePath, loadCatalog, LOCALES } from "../lib/strings.mjs";
 import { READING_SETTINGS } from "../lib/templates.mjs";
 import { STRINGS_DIR } from "../build.mjs";
@@ -211,6 +212,29 @@ test("Each degree link points at the entry it was written for", () => {
     }
     assert.ok(en.includes('href="https://nexteducacion.com/"'), "the M.S. does not link its school");
     assert.ok(en.includes("Next Educación · Online · Madrid, Spain"), "the M.S. does not say how it is taken");
+});
+
+/* Long text reads as its sentences, one bullet each, the words unchanged:
+   every role, and a project card past 400 characters. A shorter card stays a
+   paragraph. (About is held to the same in cv.test.mjs.) */
+test("Long descriptions are bullets on the page, one per sentence", () => {
+    const list = (cls, text) => `<ul class="${cls}">`
+        + sentences(text).map((b) => `\n                        <li>${esc(b)}</li>`).join("");
+    const catalog = loadCatalog(STRINGS_DIR);
+    for (const [locale, html] of Object.entries(pages)) {
+        const t = catalog[locale];
+        for (let n = 1; t[`exp${n}_desc`]; n++) {
+            assert.ok(html.includes(list("exp-bullets", t[`exp${n}_desc`])), `${locale}: role ${n} is not bullets`);
+        }
+        const cards = projectCards((code) => t[code]);
+        assert.ok(cards.some((card) => card.description.length > 400), "no card is long enough to test");
+        for (const card of cards) {
+            const long = card.description.length > 400;
+            assert.equal(html.includes(list("card-bullets", card.description)), long, `${locale}: ${card.name} bullets`);
+            assert.equal(html.includes(`<p class="card-desc">${esc(card.description)}</p>`), !long,
+                `${locale}: ${card.name} paragraph`);
+        }
+    }
 });
 
 test("Every asset each page references is actually in the output", () => {

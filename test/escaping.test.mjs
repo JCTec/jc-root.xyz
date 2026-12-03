@@ -34,9 +34,11 @@ const PRE_ESCAPED = new Set([
     "experience",
     "experienceList",       // the roles' list, assembled from `experience`
     "experienceBody",       // that list, folded in a <details> on the page
-    "description",          // a role's description: esc()'d paragraph, or its bullets
+    "description",          // a role's or card's description: its bullets, or an esc()'d paragraph
     "bullets(job.description)", // one <li> per sentence, each esc()'d
-    "aboutBody",            // esc(about_body) and esc(about_personal)
+    "bullets(project.description)", // the same, for a long project card on the page
+    "bullets(aboutText)",   // About's sentences on the page, each esc()'d
+    "aboutBody",            // esc(about_body) and esc(about_personal), or their bullets
     "availability",         // esc(about_availability), plus esc(about_citizenship) on the page
     "mailto",               // the CV's address on the status line, esc()'d; empty on the page
     "degrees",

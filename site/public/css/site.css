@@ -723,6 +723,36 @@ a {
     margin-bottom: 0;
 }
 
+/* Long text as its sentences, one bullet each (lib/templates.mjs): every
+   role, About, and a project card past LONG_TEXT. Same type and colour as
+   the paragraphs they stand in for; the marker takes the accent. */
+.exp-bullets,
+.about-bullets,
+.card-bullets {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--jc-muted);
+    margin-bottom: 0;
+    padding-left: 1.15rem;
+}
+
+.about-bullets {
+    line-height: 1.75;
+    max-width: 62ch;
+}
+
+.exp-bullets li + li,
+.about-bullets li + li,
+.card-bullets li + li {
+    margin-top: 0.35rem;
+}
+
+.exp-bullets li::marker,
+.about-bullets li::marker,
+.card-bullets li::marker {
+    color: var(--jc-accent);
+}
+
 .card-link {
     display: inline-block;
     font-family: var(--jc-font-mono);

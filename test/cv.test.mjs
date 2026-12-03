@@ -143,13 +143,18 @@ test("Every role prints with its dates and company, its description as one bulle
     }
 });
 
-/* About closes with its personal sentence on the page and on the CV alike. */
+/* About closes with its personal sentence on the page and on the CV alike:
+   a paragraph on paper, and on the page the same sentences as bullets. */
 test("About prints with its personal sentence, as on the page", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const t = catalog[locale];
-        const about = `<p class="about-body">${esc(t.about_body)} ${esc(t.about_personal)}</p>`;
-        assert.ok(out.includes(about), `${locale}: the CV's About is not the page's`);
-        assert.ok(pages[locale].includes(about), `${locale}: the page lost About's personal sentence`);
+        const text = `${t.about_body} ${t.about_personal}`;
+        assert.ok(out.includes(`<p class="about-body">${esc(text)}</p>`), `${locale}: the CV's About is not the page's`);
+        const bullets = sentences(text);
+        assert.equal(bullets.join(" "), text, `${locale}: About does not split into its own words`);
+        const list = `<ul class="about-bullets">${bullets.map((b) => `\n                        <li>${esc(b)}</li>`).join("")}`;
+        assert.ok(pages[locale].includes(list), `${locale}: the page's About is not its sentences as bullets`);
+        assert.ok(pages[locale].includes(`<li>${esc(t.about_personal)}</li>`), `${locale}: the page lost About's personal sentence`);
         // Availability ends at itself on paper; the citizenship is in the header.
         assert.ok(out.includes(`<p class="about-availability">${esc(t.about_availability)}</p>`),
             `${locale}: the CV's availability line is not just the availability sentence`);
