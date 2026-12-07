@@ -58,7 +58,7 @@
 
 // Acerca de
 "about_heading" = "Acerca de";
-"about_body" = "Desarrollador iOS Senior con más de 5 años de experiencia profesional, más 2 años previos de prácticas publicando apps y aprendiendo mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, de la primera llamada al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico asistivo controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En el App Store desde 2018 con cuatro apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app: flujos de trabajo con agentes de IA e integración de hardware y software. Tengo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6.";
+"about_body" = "Desarrollador iOS Senior con más de 5 años de experiencia profesional, más 2 años previos de prácticas publicando apps y aprendiendo mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, de la primera llamada al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico asistivo controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En el App Store desde 2018 con cuatro apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app: flujos de trabajo con agentes de IA. Tengo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6.";
 "about_personal" = "Fuera del trabajo edito video en Final Cut Pro, hago música en GarageBand mientras aprendo piano, automatizo trabajo de video con ffmpeg y escalo.";
 "about_availability" = "Disponible ahora: freelance, de tiempo completo o remoto.";
 "about_citizenship" = "Doble nacionalidad mexicana y española.";
@@ -111,7 +111,7 @@
 
 "p10_tags" = "macOS · iOS · Swift 6 · SwiftUI";
 "p10_name" = "MythLog Pro";
-"p10_desc" = "Edición profesional de MythLog para Mac, con una app complementaria para iPhone. El teléfono se empareja con el Mac y mantiene sincronizada, a través del propio iCloud del usuario, una copia cifrada de extremo a extremo del registro con evidencia de manipulación, con claves en el Secure Enclave y alertas en tiempo real del modo ausente. Distribuida fuera del App Store con Developer ID y notarización; licencias sobre Vapor y Polar.";
+"p10_desc" = "Edición profesional de MythLog para Mac, con una app complementaria para iPhone. El teléfono se empareja con el Mac y mantiene sincronizada, a través del propio iCloud del usuario, una copia cifrada de extremo a extremo del registro con evidencia de manipulación, con claves en el Secure Enclave y alertas en tiempo real del modo ausente. Pensada para distribuirse fuera del App Store con Developer ID y notarización; licencias sobre Vapor y Polar.";
 "p10_note" = "La edición Pro llegará pronto.";
 
 "p11_tags" = "Android · Flutter";
@@ -209,7 +209,7 @@
 "stack_core_label" = "Principales";
 "stack_also_label" = "Otras";
 "stack_media_label" = "Multimedia y herramientas creativas";
-"stack_core_items" = "Swift|SwiftUI (incl. 6)|UIKit|Objective-C|Combine|Swift Concurrency (async/await, actores, concurrencia estricta de Swift 6)|Vapor 4 (Swift en el servidor)|MVVM|Clean Architecture|Coordinators|XCTest|Swift Testing|Automatización de pruebas de UI (Robot Pattern + XCUITest)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accesibilidad (a11y, VoiceOver)|Internacionalización (i18n)";
+"stack_core_items" = "Swift|SwiftUI|UIKit|Objective-C|Combine|Swift Concurrency (async/await, actores, concurrencia estricta de Swift 6)|Vapor 4 (Swift en el servidor)|MVVM|Clean Architecture|Coordinators|XCTest|Swift Testing|Automatización de pruebas de UI (Robot Pattern + XCUITest)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accesibilidad (a11y, VoiceOver)|Internacionalización (i18n)";
 "stack_also_items" = "GraphQL|REST|Firebase|Realm|Sincronización de datos|RxSwift|Stripe|Optimización de rendimiento|Perfilado con Xcode Instruments|Desarrollo con IA / agentes (Claude, OpenAI, xAI, Ollama)|Apple Foundation Models (LLM en el dispositivo, llamadas a herramientas)|SwiftData|CloudKit / iCloud|App Intents|StoreKit 2|Developer ID y notarización|JavaScript|HTML y CSS|Leaf (renderizado en servidor)|Fluent + PostgreSQL|Seguridad web (sesiones, CSRF, tokens)|Seguridad y hardening de apps iOS|Secure Enclave|SEO y datos estructurados|Flutter (Dart)|Python|Django|Go|Dispositivos gestionados por MDM";
 "stack_media_items" = "Final Cut Pro|GarageBand|ffmpeg (automatización de video con scripts)";
 

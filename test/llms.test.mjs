@@ -24,7 +24,7 @@ const catalog = loadCatalog(STRINGS_DIR);
    so it cannot linger in llms.txt. */
 const RETIRED = [/atomic design/i, /A\/B test/i, /full-stack IoT/i, /US visa/i,
     /health and wellness/i, /dynamic lists/i, /ten languages/i,
-    /yoga/i, /kitesurf/i, /contact form/i,
+    /yoga/i, /kitesurf/i, /contact form/i, /hardware-software integration/i,
     /clients on AWS/i, /6\+ years/i];
 
 /** The project names under "## Selected work", in the order listed. */
