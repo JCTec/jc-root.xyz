@@ -469,7 +469,7 @@ test("The files the site serves are the files it links to", () => {
     assert.ok(buildCv > 0 && render > 0,
         "release.sh does not build the CV HTML and print each to a PDF of the same basename");
     assert.ok(buildCv < render, "release.sh renders the CVs before building them");
-    // Tagged for accessibility, and held to exactly two pages: both are
+    // Tagged for accessibility, and held to two or three pages: both are
     // checked on the rendered PDFs, the only place either can be seen. The
     // page count is test/rendered/, which must run after the render and
     // before the PDFs are stored.
@@ -479,7 +479,7 @@ test("The files the site serves are the files it links to", () => {
     const store = release.indexOf("\nnode scripts/store-cv.mjs\n");
     assert.ok(store > 0, "release.sh never stores the rendered PDFs in site/cv/");
     assert.ok(pages > render && pages < store,
-        "release.sh does not hold the rendered CVs to two pages before storing them");
+        "release.sh does not hold the rendered CVs to their page count before storing them");
 
     assert.ok(!/\bmv\b.*\.pdf/.test(release), "release.sh renames a PDF; the render already named it");
 });

@@ -769,6 +769,14 @@ a {
     color: var(--jc-accent-bright);
 }
 
+/* A card with no public link yet says why, where its links would be. */
+.card-note {
+    font-size: 0.85rem;
+    color: var(--jc-muted);
+    font-style: italic;
+    margin: 0.8rem 0 0;
+}
+
 
 /* ---- stack ---------------------------------------------------------- */
 

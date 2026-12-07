@@ -10,7 +10,7 @@
   remove a claim from the site.
 - The CV is the page's sections in their `print` form (`contentSections` in
   `lib/templates.mjs`); CV-only layout goes there, never in a second template, and the web
-  page must render unchanged. Each locale's PDF must fit on two pages: `scripts/release.sh`
+  page must render unchanged. Each locale's PDF must fit on three pages: `scripts/release.sh`
   fails otherwise (CI has no Chrome and cannot see it), so render with
   `node build-cv.mjs && node scripts/render-cv.mjs` and check the page count before
   proposing copy that lengthens it.

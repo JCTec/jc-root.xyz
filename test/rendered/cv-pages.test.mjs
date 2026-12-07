@@ -10,7 +10,7 @@
  *     node --test test/rendered/*.test.mjs
  *
  * A missing PDF fails rather than skips: a check that quietly passes when
- * there is nothing to check is how a third page ships.
+ * there is nothing to check is how a fourth page ships.
  */
 
 import assert from "node:assert/strict";
@@ -32,12 +32,17 @@ function pageCount(pdf) {
     return pdfInfo(readFileSync(pdf)).pages;
 }
 
-/* Exactly two: a third page is a CV that spilled over, and a single page
-   means a section went missing. */
-test("Every locale's CV is exactly two pages", () => {
+/* Two or three pages: room for the whole history without trimming it to
+   fit, and a single page means a section went missing. */
+const MIN_PAGES = 2;
+const MAX_PAGES = 3;
+
+test("Every locale's CV is two or three pages", () => {
     for (const locale of LOCALES) {
         const pdf = join(CV_DIR, cvOutputName(locale, "pdf", cvPath));
         assert.ok(existsSync(pdf), `${locale}: ${pdf} has not been rendered`);
-        assert.equal(pageCount(pdf), 2, `${locale}: ${pdf} is not two pages`);
+        const pages = pageCount(pdf);
+        assert.ok(pages >= MIN_PAGES && pages <= MAX_PAGES,
+            `${locale}: ${pdf} is ${pages} pages, not ${MIN_PAGES} to ${MAX_PAGES}`);
     }
 });

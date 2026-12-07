@@ -43,6 +43,7 @@ const PRE_ESCAPED = new Set([
     "mailto",               // the CV's address on the status line, esc()'d; empty on the page
     "degrees",
     "details",              // a degree's optional lines, each esc()'d
+    "note",                 // a card's esc()'d note, standing where its links would be
     "schoolLine",           // a degree's school and how it is taken, each esc()'d
     "printedLink",          // a degree's optional link, built by cardLink: on paper
     "pageLink",             // the same link on the page

@@ -80,7 +80,7 @@ jobs:
       # runner forbids the user namespaces it needs, which is what stopped
       # Chrome here in November, and the page printed is our own
       # self-contained file. scripts/release.sh prints, holds every PDF to
-      # tagged and exactly two pages, stores them, builds and runs the suite;
+      # tagged and two or three pages, stores them, builds and runs the suite;
       # only then is anything committed. The push uses this job's token, so
       # it starts no workflow of its own, and the commit holds exactly what
       # was tested here.

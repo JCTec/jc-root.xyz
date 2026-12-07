@@ -82,7 +82,7 @@ Invariants of the build and of the markup it emits.
 hermetic suite cannot see. Needs the PDFs in `dist-cv/` (`scripts/render-cv.mjs`),
 read by `lib/pdf-info.mjs` (no poppler); `scripts/release.sh` runs it right after
 rendering them.
-Each locale's CV must be exactly two pages.
+Each locale's CV must be two or three pages.
 
 **`node scripts/browser-check.mjs`**: needs a running server and a Chrome.
 Run it before a deploy. It checks what only an engine can compute: layout,
@@ -172,9 +172,9 @@ main, or by hand; never in the deploy build. Any Chrome renders. On Linux, `scri
 Testing build pinned by version and SHA-256, so a Chrome release cannot
 silently repaginate the document. Nothing is installed from npm or PyPI in a
 build that produces the site. The PDFs are tagged (real headings, lists and
-reading order for screen readers), and **each must fit on two pages**.
+reading order for screen readers), and **each must fit on three pages**.
 `scripts/release.sh` checks both on the rendered files and fails otherwise, so
-a copy change that pushes a locale onto a third page is caught before it
+a copy change that pushes a locale onto a fourth page is caught before it
 publishes; tighten the copy, or the print stylesheet, to fix it.
 
 **The Download CV link is stamped.** The PDF keeps one name on every release,
@@ -204,7 +204,7 @@ the CV's font (`fonts-liberation`) with apt, runs `scripts/release.sh` with
 commits `site/cv/` back to main as `github-actions[bot]`. That commit holds
 exactly what the job just tested, and is what the deploy builds: the deploy of
 the push before it fails on the stale stamps and leaves the site as it was. A
-CV that runs to a third page fails the job, and nothing is committed. On a PR,
+CV that runs to a fourth page fails the job, and nothing is committed. On a PR,
 stale CVs fail the check. The job needs `contents: write`, and main must accept
 pushes from GitHub Actions. To print by hand instead, run `scripts/release.sh`
 and commit `site/cv/` with the change; CI then finds them fresh and prints
