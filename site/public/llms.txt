@@ -9,9 +9,9 @@ Dual Mexican–Spanish citizen. Working languages: English (C2), Spanish
 5+ years of professional iOS experience plus 2 earlier years of
 internships shipping apps and learning. Takes full ownership of features and architecture, from
 the first call through release. Specialties: Swift, SwiftUI (incl. 6),
-UIKit, Objective-C, Combine, Swift Concurrency (async/await, Swift 6
-strict concurrency), Vapor 4 (server-side Swift, since Vapor 3), MVVM,
-Clean Architecture, Coordinators, XCTest + XCUITest (Robot Pattern), Swift
+UIKit, Objective-C, Combine, Swift Concurrency (async/await, actors,
+Swift 6 strict concurrency), Vapor 4 (server-side Swift, since Vapor 3), MVVM,
+Clean Architecture, Coordinators, XCTest, Swift Testing, UI test automation (Robot Pattern + XCUITest), Swift
 Package Manager, GitHub Actions CI/CD, Fastlane, Accessibility (a11y,
 VoiceOver), Internationalization (i18n).
 Media and creative tools: Final Cut Pro, GarageBand, ffmpeg (scripted video automation).
@@ -28,20 +28,27 @@ hardware-software integration. Owns two products end to end: Sideshore
 ## Selected work
 
 - Sideshore: wind forecast and live-station app in native SwiftUI for iOS,
-  iPadOS and macOS 26, MapKit, on-device data layer over Open-Meteo and NOAA:
+  iPadOS and macOS 26, MapKit, on-device data layer over Open-Meteo and NOAA,
+  built on Swift Concurrency (async/await, actors):
   https://apps.apple.com/app/sideshore/id6820650870
   https://sideshore.org/
 - Zhen: fast, native macOS network scanner, open source in Swift 6, with an engine
   and CLI (zhen-core), SwiftUI app for macOS 26 (zhen-app) and a
-  pre-registered measurement study (zhen-study); async/await and actors
-  throughout, under Swift 6 strict checking:
+  pre-registered measurement study (zhen-study); built on Swift Concurrency,
+  async/await and actors throughout, under Swift 6 strict checking:
   https://github.com/zhen-swift
 - MythLog Pro: professional edition of MythLog for the Mac, with an iPhone
   companion that keeps an end-to-end-encrypted copy of the tamper-evident log
   in sync through the user's own iCloud (Secure Enclave keys, real-time
   away-mode alerts); distributed outside the App Store with Developer ID and
   notarization, licensing on Vapor and Polar. Swift 6, SwiftUI, macOS and iOS.
-  Awaiting Apple approval, so there is no public link yet.
+  The Pro edition is coming soon; MythLog on the App Store:
+  https://apps.apple.com/app/mythlog/id6797111874
+- Los Cuentos de Zaza: a reading app for kids, with books about emotions,
+  built for a writer in Flutter for Android: a custom JSON book format, an
+  authoring tool that packages each book's text, images and animations, and
+  the reader app that loads and renders them (WebP and custom formats);
+  designed so a CMS can be added later. Coming soon, no public link yet.
 - jc-root.xyz: this site, open source; a static build in plain Node with no
   npm dependencies that generates the page, structured data and CV in three
   languages; accessible by design (AAA contrast, reading settings with

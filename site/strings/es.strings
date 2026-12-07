@@ -59,7 +59,7 @@
 // Acerca de
 "about_heading" = "Acerca de";
 "about_body" = "Desarrollador iOS Senior con más de 5 años de experiencia profesional, más 2 años previos de prácticas publicando apps y aprendiendo mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, de la primera llamada al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico asistivo controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En el App Store desde 2018 con cuatro apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app: flujos de trabajo con agentes de IA e integración de hardware y software. Tengo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6.";
-"about_personal" = "Lejos del teclado edito video en Final Cut Pro, como solía hacer con cortos en mis años de estudiante, hago música en GarageBand y practico escalada en roca.";
+"about_personal" = "Fuera del trabajo edito video en Final Cut Pro, hago música en GarageBand mientras aprendo piano, automatizo trabajo de video con ffmpeg y escalo.";
 "about_availability" = "Disponible ahora: freelance, de tiempo completo o remoto.";
 "about_citizenship" = "Doble nacionalidad mexicana y española.";
 
@@ -71,7 +71,7 @@
 "exp1_role" = "Desarrollo iOS independiente y consultoría";
 "exp1_company" = "Por cuenta propia";
 "exp1_meta" = "dic. 2024 – actualidad";
-"exp1_desc" = "Diseñé, construí y publiqué Sideshore en el App Store: una app de pronóstico de viento y estaciones en vivo para iPhone, iPad y Mac desde un único target nativo en SwiftUI, con un paquete Swift propio que gestiona toda la red en el dispositivo (fusión de peticiones, limitación de tasa, reintentos y caché en disco para uso sin conexión). Construí y publiqué como código abierto Zhen, un escáner de red nativo para macOS escrito íntegramente en Swift 6: el motor, la línea de comandos y un helper privilegiado en un solo paquete Swift, una app SwiftUI notarizada encima y un estudio de medición prerregistrado que respalda su modelo de tiempos. Publiqué MythLog en el Mac App Store. Construí MythLog Pro, una app para Mac y su complemento para iPhone que sincronizan un registro cifrado a través de iCloud. Entregué de principio a fin un proyecto para un cliente: una app de libro para un escritor, desarrollada en Flutter. Integré IA y flujos con agentes en apps y herramientas de producción (Claude, OpenAI, xAI, Ollama), y me formé en el framework Foundation Models de Apple. También construyo y opero After Dark Stories, un producto web en producción sobre Swift en el servidor.";
+"exp1_desc" = "Diseñé, construí y publiqué Sideshore en el App Store: una app de pronóstico de viento y estaciones en vivo para iPhone, iPad y Mac desde un único target nativo en SwiftUI, con un paquete Swift propio que gestiona toda la red en el dispositivo (fusión de peticiones, limitación de tasa, reintentos y caché en disco para uso sin conexión). Construí y publiqué como código abierto Zhen, un escáner de red nativo para macOS escrito íntegramente en Swift 6: el motor, la línea de comandos y un helper privilegiado en un solo paquete Swift, una app SwiftUI notarizada encima y un estudio de medición prerregistrado que respalda su modelo de tiempos. Publiqué MythLog en el Mac App Store. Construí MythLog Pro, una app para Mac y su complemento para iPhone que sincronizan un registro cifrado a través de iCloud (próximamente). Construí Los Cuentos de Zaza, una app de lectura infantil en Flutter para Android (próximamente): diseñé el formato de libro en JSON, la herramienta con la que se crean los libros y el lector. Integré IA y flujos con agentes en apps y herramientas de producción (Claude, OpenAI, xAI, Ollama), y me formé en el framework Foundation Models de Apple. También construyo y opero After Dark Stories, un producto web en producción sobre Swift en el servidor.";
 
 "exp2_role" = "Ingeniero Full Stack Senior (enfoque iOS)";
 "exp2_company" = "Alaska Airlines, contratado a través de Affirma Consulting";
@@ -86,7 +86,7 @@
 "exp4_role" = "Cofundador e Ingeniero de Software";
 "exp4_company" = "Xplain";
 "exp4_meta" = "ago. 2020 – ago. 2021";
-"exp4_desc" = "Cofundé la empresa con amigos y lideré su ingeniería: un producto 100% Swift (backend en Vapor, front end iOS y bibliotecas Swift compartidas entre ambos) con dos apps iOS en producción en SwiftUI y UIKit y flujos de pago seguros con Stripe.";
+"exp4_desc" = "Cofundé la empresa con amigos y lideré su ingeniería: un producto 100% Swift (backend en Vapor, front end iOS y bibliotecas Swift compartidas entre ambos) con dos apps iOS en producción en SwiftUI y UIKit y flujos de pago seguros con Stripe. Lideré y fui mentor de un equipo de tres ingenieros, más los practicantes que se sumaron al proyecto, marcando la dirección técnica del backend en Vapor, las apps iOS y las bibliotecas compartidas.";
 
 "exp5_role" = "Practicante de ingeniería Full Stack (enfoque iOS)";
 "exp5_company" = "Sunwise";
@@ -107,12 +107,17 @@
 
 "p8_tags" = "macOS · Swift 6 · Código abierto";
 "p8_name" = "Zhen";
-"p8_desc" = "Escáner de red rápido y nativo para Mac, escrito íntegramente en Swift 6 y publicado como código abierto en tres repositorios. zhen-core reúne el motor, la línea de comandos zhen y un helper privilegiado en un solo paquete Swift: barre una red /24 en unos tres segundos con ICMP sin privilegios, la tabla ARP del kernel y Bonjour, nombra lo que puede y dice con claridad lo que no logró averiguar y por qué. Su modelo de tiempos, retransmitir pronto y declarar tarde, se respalda en zhen-study, un estudio de medición prerregistrado frente a otras herramientas. zhen-app es la app SwiftUI para macOS 26 construida encima: escaneos en vivo, historial y actividad de cada dispositivo, notarizada y sin recopilar nada. Sin subprocesos ni binarios externos; el núcleo compila y pasa sus pruebas en Linux en CI. La concurrencia es async/await y actores en todo el código, bajo la verificación estricta de Swift 6.";
+"p8_desc" = "Escáner de red rápido y nativo para Mac, escrito íntegramente en Swift 6 y publicado como código abierto en tres repositorios. zhen-core reúne el motor, la línea de comandos zhen y un helper privilegiado en un solo paquete Swift: barre una red /24 en unos tres segundos con ICMP sin privilegios, la tabla ARP del kernel y Bonjour, nombra lo que puede y dice con claridad lo que no logró averiguar y por qué. Su modelo de tiempos, retransmitir pronto y declarar tarde, se respalda en zhen-study, un estudio de medición prerregistrado frente a otras herramientas. zhen-app es la app SwiftUI para macOS 26 construida encima: escaneos en vivo, historial y actividad de cada dispositivo, notarizada y sin recopilar nada. Sin subprocesos ni binarios externos; el núcleo compila y pasa sus pruebas en Linux en CI. Construido sobre Swift Concurrency: async/await y actores en todo el código, bajo la verificación estricta de Swift 6.";
 
 "p10_tags" = "macOS · iOS · Swift 6 · SwiftUI";
 "p10_name" = "MythLog Pro";
 "p10_desc" = "Edición profesional de MythLog para Mac, con una app complementaria para iPhone. El teléfono se empareja con el Mac y mantiene sincronizada, a través del propio iCloud del usuario, una copia cifrada de extremo a extremo del registro con evidencia de manipulación, con claves en el Secure Enclave y alertas en tiempo real del modo ausente. Distribuida fuera del App Store con Developer ID y notarización; licencias sobre Vapor y Polar.";
-"p10_note" = "En espera de la aprobación de Apple, así que aún no hay enlace público.";
+"p10_note" = "La edición Pro llegará pronto.";
+
+"p11_tags" = "Android · Flutter";
+"p11_name" = "Los Cuentos de Zaza";
+"p11_desc" = "Una app de lectura para niños, con libros sobre las emociones, hecha para un escritor. Diseñé un formato de libro propio en JSON y construí sus dos extremos: una herramienta de autoría que empaqueta el texto, las imágenes y las animaciones de cada libro, y la app lectora que los carga y los muestra, incluidos WebP y formatos propios. El formato está pensado para que más adelante se pueda añadir un CMS.";
+"p11_note" = "Próximamente.";
 
 "p9_tags" = "Web · Accesibilidad · Código abierto";
 "p9_name" = "jc-root.xyz";
@@ -124,7 +129,7 @@
 
 "p7_tags" = "iOS · iPadOS · macOS";
 "p7_name" = "Sideshore";
-"p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento, en iPhone, iPad y Mac desde un único target nativo en SwiftUI. Pone varios modelos de pronóstico lado a lado con lecturas de estaciones en vivo, y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas fijas y legibles que consideran rachas, tormentas y el ángulo del viento respecto a la costa de ese spot, con la regla decisiva junto al veredicto. El mapa anima el viento como partículas sobre MapKit, con capas de rayos, radar y tormentas. Un paquete Swift propio obtiene todo en el dispositivo desde Open-Meteo y agencias públicas, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Las alertas se validan contra los últimos 30 días.";
+"p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento, en iPhone, iPad y Mac desde un único target nativo en SwiftUI, construida sobre Swift Concurrency (async/await, actores). Pone varios modelos de pronóstico lado a lado con lecturas de estaciones en vivo, y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas fijas y legibles que consideran rachas, tormentas y el ángulo del viento respecto a la costa de ese spot, con la regla decisiva junto al veredicto. El mapa anima el viento como partículas sobre MapKit, con capas de rayos, radar y tormentas. Un paquete Swift propio obtiene todo en el dispositivo desde Open-Meteo y agencias públicas, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Las alertas se validan contra los últimos 30 días.";
 
 "p1_tags" = "iOS · iPadOS";
 "p1_name" = "Tapper Counters";
@@ -160,14 +165,22 @@
 "cred1_title" = "Inteligencia Artificial";
 "cred1_issuer" = "Universidad Anáhuac Mayab";
 "cred1_dates" = "septiembre de 2026 – actualidad";
-"cred2_type" = "Diplomado";
-"cred2_title" = "Emprendimiento";
-"cred2_issuer" = "Management Center Innsbruck";
-"cred2_dates" = "2019 – 2020";
-"cred3_type" = "Certificación";
-"cred3_title" = "Advanced SwiftUI & Declarative UI Patterns";
-"cred3_issuer" = "tryswift.co";
-"cred3_dates" = "septiembre de 2020";
+"cred2_type" = "Certificación";
+"cred2_title" = "Google UX Design Certificate";
+"cred2_issuer" = "Coursera";
+"cred2_dates" = "En curso";
+"cred3_type" = "Diplomado";
+"cred3_title" = "Hidroponía";
+"cred3_issuer" = "Universidad Anáhuac";
+"cred3_dates" = "febrero – junio de 2026";
+"cred4_type" = "Diplomado";
+"cred4_title" = "Emprendimiento";
+"cred4_issuer" = "Management Center Innsbruck";
+"cred4_dates" = "2019 – 2020";
+"cred5_type" = "Certificación";
+"cred5_title" = "Advanced SwiftUI & Declarative UI Patterns";
+"cred5_issuer" = "tryswift.co";
+"cred5_dates" = "septiembre de 2020";
 
 // Conferencias y talleres
 "events_heading" = "Conferencias y talleres";
@@ -196,8 +209,8 @@
 "stack_core_label" = "Principales";
 "stack_also_label" = "Otras";
 "stack_media_label" = "Multimedia y herramientas creativas";
-"stack_core_items" = "Swift|SwiftUI (incl. 6)|UIKit|Objective-C|Combine|Swift Concurrency (async/await, concurrencia estricta de Swift 6)|Vapor 4 (Swift en el servidor)|MVVM|Clean Architecture|Coordinators|XCTest + XCUITest (Robot Pattern)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accesibilidad (a11y, VoiceOver)|Internacionalización (i18n)";
-"stack_also_items" = "GraphQL|REST|Firebase|Realm|Sincronización de datos|RxSwift|Stripe|Optimización de rendimiento|Perfilado con Xcode Instruments|Desarrollo con IA / agentes (Claude, OpenAI, xAI, Ollama)|Apple Foundation Models (LLM en el dispositivo, llamadas a herramientas)|SwiftData|CloudKit / iCloud|App Intents|StoreKit 2|Developer ID y notarización|JavaScript|HTML y CSS|Leaf (renderizado en servidor)|Fluent + PostgreSQL|Seguridad web (sesiones, CSRF, tokens)|Seguridad y hardening de apps iOS|Secure Enclave|SEO y datos estructurados|Flutter (Dart)|Dispositivos gestionados por MDM";
+"stack_core_items" = "Swift|SwiftUI (incl. 6)|UIKit|Objective-C|Combine|Swift Concurrency (async/await, actores, concurrencia estricta de Swift 6)|Vapor 4 (Swift en el servidor)|MVVM|Clean Architecture|Coordinators|XCTest|Swift Testing|Automatización de pruebas de UI (Robot Pattern + XCUITest)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accesibilidad (a11y, VoiceOver)|Internacionalización (i18n)";
+"stack_also_items" = "GraphQL|REST|Firebase|Realm|Sincronización de datos|RxSwift|Stripe|Optimización de rendimiento|Perfilado con Xcode Instruments|Desarrollo con IA / agentes (Claude, OpenAI, xAI, Ollama)|Apple Foundation Models (LLM en el dispositivo, llamadas a herramientas)|SwiftData|CloudKit / iCloud|App Intents|StoreKit 2|Developer ID y notarización|JavaScript|HTML y CSS|Leaf (renderizado en servidor)|Fluent + PostgreSQL|Seguridad web (sesiones, CSRF, tokens)|Seguridad y hardening de apps iOS|Secure Enclave|SEO y datos estructurados|Flutter (Dart)|Python|Django|Go|Dispositivos gestionados por MDM";
 "stack_media_items" = "Final Cut Pro|GarageBand|ffmpeg (automatización de video con scripts)";
 
 // Contacto
