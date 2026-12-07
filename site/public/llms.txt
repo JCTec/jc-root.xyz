@@ -1,6 +1,7 @@
 # Juan Carlos Estévez Rodríguez · jc-root.xyz
 
-Senior iOS Engineer, available for hire (freelance, full-time or remote).
+Senior iOS Engineer, available for hire (freelance, full-time or remote),
+open to relocation.
 Dual Mexican–Spanish citizen. Working languages: English (C2), Spanish
 (native), French (B2).
 
@@ -18,11 +19,15 @@ Media and creative tools: Final Cut Pro, GarageBand, ffmpeg (scripted video auto
 Modernizes legacy codebases, builds for
 accessibility, treats testing as part of the craft. At Alaska Airlines,
 made an assistive hardware keypad drive VoiceOver on airport bag tag
-stations. On the App Store since
+stations. At Peek.com, led features from start to finish as project lead
+and mentored engineers on the team; at Xplain, as co-founder, led and
+mentored a team of three engineers. On the App Store since
 2018 with multilingual apps for iOS, iPadOS and macOS. Recently
 expanded into AI agentic workflows (Claude, OpenAI, xAI, Ollama). Owns two products end to end: Sideshore
 (wind forecast, native SwiftUI on iOS, iPadOS and macOS) and Zhen
-(open-source macOS network scanner in Swift 6).
+(open-source macOS network scanner in Swift 6). A third, MythLog Pro
+(coming soon), pairs a Mac app with an iPhone companion and keeps an
+end-to-end-encrypted log in sync between them through iCloud.
 
 ## Selected work
 
@@ -56,10 +61,11 @@ expanded into AI agentic workflows (Claude, OpenAI, xAI, Ollama). Owns two produ
   auth, billing and moderation in three locales:
   https://afterdarkstories.mx
 - Los Cuentos de Zaza: a reading app for kids, with books about emotions,
-  built for a writer in Flutter for Android: a custom JSON book format, an
-  authoring tool that packages each book's text, images and animations, and
-  the reader app that loads and renders them (WebP and custom formats);
-  designed so a CMS can be added later. Coming soon, no public link yet.
+  built for a writer in Flutter for Android, with a small media pipeline
+  behind it: a custom JSON book format that packages each book's text, images
+  and animations, the authoring tool that produces those packages, and the
+  reader app that loads and renders them (WebP and custom formats); designed
+  so a CMS can manage the books later. Coming soon, no public link yet.
 - Tapper Counters: SwiftUI tap-to-count app (iOS, iPadOS):
   https://apps.apple.com/app/tapper-counters/id6475695007
 - iCalendarKit: open-source Swift iCalendar (RFC 5545) encoder:

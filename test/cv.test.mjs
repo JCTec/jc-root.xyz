@@ -154,7 +154,9 @@ test("About prints with its personal sentence, as on the page", () => {
         assert.equal(bullets.join(" "), text, `${locale}: About does not split into its own words`);
         const list = `<ul class="about-bullets">${bullets.map((b) => `\n                        <li>${esc(b)}</li>`).join("")}`;
         assert.ok(pages[locale].includes(list), `${locale}: the page's About is not its sentences as bullets`);
-        assert.ok(pages[locale].includes(`<li>${esc(t.about_personal)}</li>`), `${locale}: the page lost About's personal sentence`);
+        for (const sentence of sentences(t.about_personal)) {
+            assert.ok(pages[locale].includes(`<li>${esc(sentence)}</li>`), `${locale}: the page lost About's personal sentences`);
+        }
         // Availability ends at itself on paper; the citizenship is in the header.
         assert.ok(out.includes(`<p class="about-availability">${esc(t.about_availability)}</p>`),
             `${locale}: the CV's availability line is not just the availability sentence`);
