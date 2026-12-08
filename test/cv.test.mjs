@@ -252,7 +252,7 @@ test("Every degree, skill and language the page shows is on the CV", () => {
         for (const degree of ctx.degrees) {
             assert.ok(out.includes(`<h3 class="exp-role">${esc(degree.title)}</h3>`), `${locale}: ${degree.title}`);
         }
-        for (const { text } of [...ctx.stackCore, ...ctx.stackAlso, ...ctx.stackMedia]) {
+        for (const { text } of ctx.stackGroups.flatMap((group) => group.items)) {
             assert.ok(out.includes(`>${esc(text)}</`), `${locale}: skill ${text} missing`);
         }
         for (const language of ctx.languages) {
@@ -426,7 +426,7 @@ test("Contact links are shown bare and linked in full", () => {
 
 test("The skills that link out on the site link out in the CV too", () => {
     for (const [locale, out] of Object.entries(renders)) {
-        assert.match(out, /<a class="chip" href="https:\/\/vapor\.codes"[^>]*>Vapor 4 [^<]*<\/a>/, `${locale}: Vapor skill unlinked`);
+        assert.match(out, /<a class="chip" href="https:\/\/vapor\.codes"[^>]*>Vapor<\/a>/, `${locale}: Vapor skill unlinked`);
     }
 });
 

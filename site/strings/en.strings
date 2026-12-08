@@ -82,12 +82,12 @@
 "exp3_role" = "Senior iOS Engineer";
 "exp3_company" = "Peek.com";
 "exp3_meta" = "Aug 2021 – Aug 2023";
-"exp3_desc" = "Built the bookings grid: a fully dynamic rows-and-columns view, server-driven and rendered in real time, that handles up to 10,000 bookings with shadows and animations intact, now in use across the US. Migrated parts of a decade-old marketplace app to SwiftUI as part of its gradual migration, on MVVM, Clean Architecture and Coordinators. Wrote automated UI tests (Robot Pattern + XCUITest) and worked on the GitHub Actions CI/CD pipeline. Integrated GraphQL and connected WiFi terminal hardware to the app. Built features on the app's data sync: Realm on device, kept consistent with the backend, RxSwift feeding the UI. Led features from start to finish as project lead. Mentored engineers on the team.";
+"exp3_desc" = "Led features from start to finish as project lead. Mentored engineers on the team. Built the bookings grid: a fully dynamic rows-and-columns view, server-driven and rendered in real time, that handles up to 10,000 bookings with shadows and animations intact, now in use across the US. Migrated parts of a decade-old marketplace app to SwiftUI as part of its gradual migration, on MVVM, Clean Architecture and Coordinators. Wrote automated UI tests (Robot Pattern + XCUITest) and worked on the GitHub Actions CI/CD pipeline. Integrated GraphQL and connected WiFi terminal hardware to the app. Worked with the app's data sync layer: Realm on device, kept consistent with the backend, RxSwift feeding the UI.";
 
 "exp4_role" = "Co-founder & Software Engineer";
 "exp4_company" = "Xplain";
 "exp4_meta" = "Aug 2020 – Aug 2021";
-"exp4_desc" = "Co-founded the company with friends and led its engineering: a 100% Swift product (Vapor backend, iOS front end, shared Swift libraries between the two) shipping two production iOS apps in SwiftUI and UIKit with secure Stripe payment flows. Led and mentored a team of three engineers plus the interns who joined the project, setting technical direction across the Vapor backend, the iOS apps and the shared libraries.";
+"exp4_desc" = "Led and mentored a team of three engineers plus interns, setting technical direction across the Vapor backend, the iOS apps and the shared libraries. Co-founded the company with friends and led its engineering: a 100% Swift product (Vapor backend, iOS front end, shared Swift libraries between the two) shipping two production iOS apps in SwiftUI and UIKit with secure Stripe payment flows.";
 
 "exp5_role" = "Full Stack Engineering Intern (iOS Focus)";
 "exp5_company" = "Sunwise";
@@ -108,7 +108,7 @@
 
 "p8_tags" = "macOS · Swift 6 · Open Source";
 "p8_name" = "Zhen";
-"p8_desc" = "Fast, native network scanner for the Mac, written entirely in Swift 6 and open-sourced across three repositories. zhen-core is the engine, the zhen command line and a privileged helper in one Swift package: it sweeps a /24 in about three seconds from unprivileged ICMP, the kernel's ARP table and Bonjour, names what it can, and says plainly what it could not work out and why. Its timing model, retransmit early and declare late, is backed by zhen-study, a pre-registered measurement study against other tooling. zhen-app is the macOS 26 SwiftUI app on top: live scans, device history and activity, notarized and collecting nothing. No subprocesses or external binaries; the core builds and tests on Linux in CI. Built on Swift Concurrency: async/await and actors throughout, under Swift 6 strict checking.";
+"p8_desc" = "Fast, native network scanner for the Mac, written entirely in Swift 6 with strict concurrency and open-sourced across three repositories. zhen-core is the engine, the zhen command line and a privileged helper in one Swift package: it sweeps a /24 in about three seconds from unprivileged ICMP, the kernel's ARP table and Bonjour, names what it can, and says plainly what it could not work out and why. Its timing model, retransmit early and declare late, is backed by zhen-study, a pre-registered measurement study against other tooling. zhen-app is the macOS 26 SwiftUI app on top: live scans, device history and activity, notarized and collecting nothing. No subprocesses or external binaries; the core builds and tests on Linux in CI. Its scanning work is isolated with actors and async/await.";
 
 "p10_tags" = "macOS · iOS · Swift 6 · SwiftUI";
 "p10_name" = "MythLog Pro";
@@ -117,7 +117,7 @@
 
 "p11_tags" = "Android · Flutter";
 "p11_name" = "Los Cuentos de Zaza";
-"p11_desc" = "A reading app for kids, with books about emotions, built for a writer, with a small media pipeline behind it. I designed a custom book format in JSON that packages each book's text, images and animations, built the authoring tool that produces those packages, and built the reader app that loads and renders them, including WebP and custom formats. The format is designed so a CMS can manage the books later.";
+"p11_desc" = "A reading app for kids, with books about emotions, built for a writer, with a small media pipeline behind it. I designed a custom book format in JSON that packages each book's text, images and animations, built the authoring tool that produces those packages, and built the reader app that loads and renders them, handling multiple image formats. The format is designed so a CMS can manage the books later.";
 "p11_note" = "Coming soon.";
 
 "p9_tags" = "Web · Accessibility · Open Source";
@@ -130,7 +130,7 @@
 
 "p7_tags" = "iOS · iPadOS · macOS · Android";
 "p7_name" = "Sideshore";
-"p7_desc" = "Wind forecast and live-station app for every wind sport, on iPhone, iPad and Mac from one native SwiftUI target, built on Swift Concurrency (async/await, actors). It sets several forecast models side by side with live station readings, and gives each saved spot a GO, MARGINAL or NO verdict from fixed, readable rules covering gusts, storms and the wind's angle to that spot's shoreline, with the deciding rule shown next to the verdict. The map animates wind as particles over MapKit, with lightning, radar and storm layers. An in-house Swift package fetches everything on the device from Open-Meteo and public agencies, with request merging, rate limiting, retries and a disk cache so the app still opens offline. Alerts backtest against the last 30 days.";
+"p7_desc" = "Wind forecast and live-station app for every wind sport, with a SwiftUI interface shared across iPhone, iPad and Mac and a data and forecast pipeline built on actors and async/await. It sets several forecast models side by side with live station readings, and gives each saved spot a GO, MARGINAL or NO verdict from fixed, readable rules covering gusts, storms and the wind's angle to that spot's shoreline, with the deciding rule shown next to the verdict. The map animates wind as particles over MapKit, with lightning, radar and storm layers. An in-house Swift package fetches everything on the device from Open-Meteo and public agencies, with request merging, rate limiting, retries and a disk cache so the app still opens offline. Alerts backtest against the last 30 days.";
 "p7_image_alt" = "Sideshore banner: three iPhone screens, the Session list, a spot's forecast and the wind map";
 
 "p1_tags" = "iOS · iPadOS";
@@ -140,7 +140,7 @@
 
 "p2_tags" = "macOS";
 "p2_name" = "MythLog";
-"p2_desc" = "Consent-first macOS app recording system events (sleep/wake, screen lock, app launches, watched-file changes, custom CLI events) into an append-only HMAC-SHA256 hash-chain ledger with a live SwiftUI timeline. Fully local, no account or analytics. macOS 14+.";
+"p2_desc" = "Consent-first macOS app recording system events (sleep/wake, screen lock, app launches, watched-file changes, custom CLI events) into an append-only HMAC-SHA256 hash-chain ledger with a live SwiftUI timeline. Fully local, no account or analytics. Swift 6 and SwiftUI, macOS 14+.";
 "p2_image_alt" = "MythLog banner: the tagline “Know what happened while you were away” beside the Mac app's day timeline";
 
 "p3_tags" = "Swift Package · Open Source";
@@ -210,12 +210,16 @@
 
 // Skills
 "stack_heading" = "Skills";
-"stack_core_label" = "Core";
+"stack_apple_label" = "Apple platforms";
+"stack_quality_label" = "Architecture and quality";
+"stack_a11y_label" = "Accessibility and localization";
+"stack_creative_label" = "Creative tools";
 "stack_also_label" = "Also";
-"stack_media_label" = "Media & creative tools";
-"stack_core_items" = "Swift|SwiftUI|UIKit|Objective-C|Combine|Swift Concurrency (async/await, actors, Swift 6 strict concurrency)|Vapor 4 (server-side Swift)|MVVM|Clean Architecture|Coordinators|XCTest|Swift Testing|UI test automation (Robot Pattern + XCUITest)|Swift Package Manager|GitHub Actions CI/CD|Fastlane|Accessibility (a11y, VoiceOver)|Internationalization (i18n)";
-"stack_also_items" = "GraphQL|REST|Firebase|Realm|Data sync|RxSwift|Stripe|Performance optimization|Xcode Instruments profiling|AI / agentic development (Claude, OpenAI, xAI, Ollama)|Apple Foundation Models (on-device LLM, tool calling)|SwiftData|CloudKit / iCloud|App Intents|StoreKit 2|Developer ID and notarization|JavaScript|HTML & CSS|Leaf (server-rendered)|Fluent + PostgreSQL|Web security (sessions, CSRF, token auth)|iOS app security & hardening|Secure Enclave|SEO & structured data|Flutter (Dart)|Python|Django|Go|MDM-managed devices";
-"stack_media_items" = "Final Cut Pro|GarageBand|ffmpeg (scripted video automation)";
+"stack_apple_items" = "Swift 6|Strict concurrency|async/await|Actors|SwiftUI|UIKit|SwiftData|CloudKit and iCloud|App Intents|StoreKit 2|Apple Foundation Models|Objective-C";
+"stack_quality_items" = "MVVM|Clean Architecture|Coordinators|Swift Testing|XCTest|XCUITest with the Robot Pattern|Instruments|Swift Package Manager|CI/CD";
+"stack_a11y_items" = "VoiceOver|Assistive hardware integration|Localization in English, Spanish and French";
+"stack_creative_items" = "Final Cut Pro|GarageBand|ffmpeg";
+"stack_also_items" = "Vapor|PostgreSQL|Leaf|GraphQL|Firebase|Stripe|JavaScript|Flutter|AI tooling|MDM-managed devices";
 
 // Contact
 "cta_heading" = "Building something for Apple platforms?";

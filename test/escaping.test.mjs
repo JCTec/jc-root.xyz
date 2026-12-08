@@ -55,9 +55,8 @@ const PRE_ESCAPED = new Set([
     "languages",
     "projects",
     "links",
-    "chips(ctx.stackCore)",
-    "chips(ctx.stackAlso)",
-    "chips(ctx.stackMedia)",
+    "chips(group.items)",   // a skill group's chips, each esc()'d
+    "skillGroups",          // the skill groups: esc()'d labels and their chips
     "heroIdentity(ctx)",    // the hero's facts, each esc()'d where they are written
     "contentSections(ctx)", // the page's sections, each esc()'d where they are written
     "ctx.jsonLD",           // raw on purpose; structured-data.mjs escaped it

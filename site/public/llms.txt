@@ -9,13 +9,18 @@ Dual Mexican–Spanish citizen. Working languages: English (C2), Spanish
 
 5+ years of professional iOS experience plus 2 earlier years of
 internships shipping apps and learning. Takes full ownership of features and architecture, from
-kickoff to release. Specialties: Swift, SwiftUI,
-UIKit, Objective-C, Combine, Swift Concurrency (async/await, actors,
-Swift 6 strict concurrency), Vapor 4 (server-side Swift, since Vapor 3), MVVM,
-Clean Architecture, Coordinators, XCTest, Swift Testing, UI test automation (Robot Pattern + XCUITest), Swift
-Package Manager, GitHub Actions CI/CD, Fastlane, Accessibility (a11y,
-VoiceOver), Internationalization (i18n).
-Media and creative tools: Final Cut Pro, GarageBand, ffmpeg (scripted video automation).
+kickoff to release. Skills:
+- Apple platforms: Swift 6, strict concurrency, async/await, actors, SwiftUI,
+  UIKit, SwiftData, CloudKit and iCloud, App Intents, StoreKit 2, Apple
+  Foundation Models, Objective-C.
+- Architecture and quality: MVVM, Clean Architecture, Coordinators, Swift
+  Testing, XCTest, XCUITest with the Robot Pattern, Instruments, Swift Package
+  Manager, CI/CD.
+- Accessibility and localization: VoiceOver, assistive hardware integration,
+  localization in English, Spanish and French.
+- Creative tools: Final Cut Pro, GarageBand, ffmpeg.
+- Also: Vapor, PostgreSQL, Leaf, GraphQL, Firebase, Stripe, JavaScript,
+  Flutter, AI tooling, MDM-managed devices.
 Modernizes legacy codebases, builds for
 accessibility, treats testing as part of the craft. At Alaska Airlines,
 made an assistive hardware keypad drive VoiceOver on airport bag tag
@@ -31,15 +36,16 @@ end-to-end-encrypted log in sync between them through iCloud.
 
 ## Selected work
 
-- Sideshore: wind forecast and live-station app in native SwiftUI for iOS,
-  iPadOS and macOS 26, MapKit, on-device data layer over Open-Meteo and NOAA,
-  built on Swift Concurrency (async/await, actors):
+- Sideshore: wind forecast and live-station app with a SwiftUI interface
+  shared across iPhone, iPad and Mac (iOS, iPadOS and macOS 26), MapKit, and a
+  data and forecast pipeline over Open-Meteo and NOAA built on actors and
+  async/await:
   https://apps.apple.com/app/sideshore/id6820650870
   https://sideshore.org/
 - Zhen: fast, native macOS network scanner, open source in Swift 6, with an engine
   and CLI (zhen-core), SwiftUI app for macOS 26 (zhen-app) and a
-  pre-registered measurement study (zhen-study); built on Swift Concurrency,
-  async/await and actors throughout, under Swift 6 strict checking:
+  pre-registered measurement study (zhen-study); written in Swift 6 with
+  strict concurrency, its scanning work isolated with actors and async/await:
   https://github.com/zhen-swift
 - MythLog Pro: professional edition of MythLog for the Mac, with an iPhone
   companion that keeps an end-to-end-encrypted copy of the tamper-evident log
@@ -48,7 +54,8 @@ end-to-end-encrypted log in sync between them through iCloud.
   notarization, licensing on Vapor and Polar. Swift 6, SwiftUI, macOS and iOS.
   The Pro edition is coming soon; MythLog on the App Store:
   https://apps.apple.com/app/mythlog/id6797111874
-- MythLog: consent-first macOS system event ledger (HMAC hash chain):
+- MythLog: consent-first macOS system event ledger (HMAC hash chain);
+  Swift 6 and SwiftUI:
   https://apps.apple.com/app/mythlog/id6797111874
 - jc-root.xyz: this site, open source; a static build in plain Node with no
   npm dependencies that generates the page, structured data and CV in three
@@ -64,7 +71,7 @@ end-to-end-encrypted log in sync between them through iCloud.
   built for a writer in Flutter for Android, with a small media pipeline
   behind it: a custom JSON book format that packages each book's text, images
   and animations, the authoring tool that produces those packages, and the
-  reader app that loads and renders them (WebP and custom formats); designed
+  reader app that loads and renders them, handling multiple image formats; designed
   so a CMS can manage the books later. Coming soon, no public link yet.
 - Tapper Counters: SwiftUI tap-to-count app (iOS, iPadOS):
   https://apps.apple.com/app/tapper-counters/id6475695007

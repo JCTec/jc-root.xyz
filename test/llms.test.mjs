@@ -25,7 +25,8 @@ const catalog = loadCatalog(STRINGS_DIR);
 const RETIRED = [/atomic design/i, /A\/B test/i, /full-stack IoT/i, /US visa/i,
     /health and wellness/i, /dynamic lists/i, /ten languages/i,
     /yoga/i, /kitesurf/i, /contact form/i, /hardware-software integration/i,
-    /clients on AWS/i, /6\+ years/i];
+    /clients on AWS/i, /6\+ years/i,
+    /\bCombine\b/, /Fastlane/, /\bSEO\b/, /hardening/i];
 
 /** The project names under "## Selected work", in the order listed. */
 function selectedWork(text) {
