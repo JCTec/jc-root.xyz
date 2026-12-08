@@ -127,7 +127,7 @@
 "p6_name" = "After Dark Stories";
 "p6_desc" = "Estudio de ficción asistida por IA, construido y operado en solitario sobre Swift en el servidor (Vapor, Fluent, PostgreSQL, Leaf), con cuentas, autenticación por tokens, cobros y moderación en tres idiomas.";
 
-"p7_tags" = "iOS · iPadOS · macOS";
+"p7_tags" = "iOS · iPadOS · macOS · Android";
 "p7_name" = "Sideshore";
 "p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento, en iPhone, iPad y Mac desde un único target nativo en SwiftUI, construida sobre Swift Concurrency (async/await, actores). Pone varios modelos de pronóstico lado a lado con lecturas de estaciones en vivo, y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas fijas y legibles que consideran rachas, tormentas y el ángulo del viento respecto a la costa de ese spot, con la regla decisiva junto al veredicto. El mapa anima el viento como partículas sobre MapKit, con capas de rayos, radar y tormentas. Un paquete Swift propio obtiene todo en el dispositivo desde Open-Meteo y agencias públicas, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Las alertas se validan contra los últimos 30 días.";
 "p7_image_alt" = "Banner de Sideshore: tres pantallas de iPhone, la lista de sesión, el pronóstico de un spot y el mapa de viento";
