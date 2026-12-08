@@ -676,7 +676,7 @@ a {
     color: var(--jc-text);
 }
 
-/* ---- selected work -------------------------------------------------- */
+/* ---- selected projects ---------------------------------------------- */
 
 .work {
     background: var(--jc-surface);
@@ -724,7 +724,7 @@ a {
 }
 
 /* Long text as its sentences, one bullet each (lib/templates.mjs): every
-   role, About, and a project card past LONG_TEXT. Same type and colour as
+   role, every selected project, and About past LONG_TEXT. Same type and colour as
    the paragraphs they stand in for; the marker takes the accent. */
 .exp-bullets,
 .about-bullets,
@@ -781,12 +781,80 @@ a {
     margin-top: 1.25rem;
 }
 
-/* A card with no public link yet says why, where its links would be. */
-.card-note {
-    font-size: 0.85rem;
+/* ---- other projects ------------------------------------------------ */
+
+/* Secondary to the cards above: a smaller heading, no card, and one dense row
+   per project (name, one line, short links), ruled off like a table. Each
+   link keeps a 44px-tall tap target. */
+.other-heading {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--jc-text);
+    margin: 2.75rem 0 0.5rem;
+}
+
+.other-projects {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--jc-border);
+}
+
+.other-project {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.85rem;
+    padding: 0.1rem 0;
+    border-bottom: 1px solid var(--jc-border);
+    font-size: 0.9rem;
+    line-height: 1.45;
     color: var(--jc-muted);
-    font-style: italic;
-    margin: 0.8rem 0 0;
+}
+
+.other-name {
+    font-weight: 700;
+    color: var(--jc-text);
+}
+
+.other-line {
+    flex: 1 1 18rem;
+    padding: 0.35rem 0;
+}
+
+.other-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--jc-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jc-accent);
+    text-decoration: none;
+}
+
+.other-link:hover,
+.other-link:focus-visible {
+    color: var(--jc-accent-bright);
+}
+
+/* On a phone every row stacks the same way, name over line over links,
+   whether or not a short name would fit beside its line. */
+@media (max-width: 575.98px) {
+    .other-project {
+        padding: 0.55rem 0 0.1rem;
+    }
+
+    .other-name,
+    .other-line {
+        flex-basis: 100%;
+    }
+
+    .other-line {
+        padding: 0.1rem 0 0.45rem;
+    }
 }
 
 

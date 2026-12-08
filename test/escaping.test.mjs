@@ -53,7 +53,8 @@ const PRE_ESCAPED = new Set([
     "noteLine",             // a credential's optional note, esc()'d
     "sourceLink",           // a credential's optional link, built by cardLink
     "languages",
-    "projects",
+    "selectedProjects",     // the full entries, each field esc()'d
+    "otherProjects",        // the compact list, each field esc()'d
     "links",
     "chips(group.items)",   // a skill group's chips, each esc()'d
     "skillGroups",          // the skill groups: esc()'d labels and their chips

@@ -99,56 +99,54 @@
 "exp6_desc" = "Primer puesto como ingeniero: desarrollé apps iOS en Swift y UIKit para varios clientes de la agencia, entre ellas Baspul, una red social vecinal de Mérida, y una app de seguimiento de alimentación, trabajando en equipo con backend, diseño y producto.";
 
 // Trabajo seleccionado
-"work_heading" = "Trabajo seleccionado";
+"work_heading" = "Proyectos destacados";
+"other_heading" = "Otros proyectos";
 "link_appstore_suffix" = "en el App Store →";
 "link_github_suffix" = "en GitHub →";
 "link_site_prefix" = "Visitar";
 "link_site_suffix" = "→";
+"link_short_appstore" = "App Store";
+"link_short_github" = "GitHub";
+"link_short_site" = "Sitio web";
 
 "p8_tags" = "macOS · Swift 6 · Código abierto";
 "p8_name" = "Zhen";
-"p8_desc" = "Escáner de red rápido y nativo para Mac, escrito íntegramente en Swift 6 y publicado como código abierto en tres repositorios. zhen-core reúne el motor, la línea de comandos zhen y un helper privilegiado en un solo paquete Swift: barre una red /24 en unos tres segundos con ICMP sin privilegios, la tabla ARP del kernel y Bonjour, nombra lo que puede y dice con claridad lo que no logró averiguar y por qué. Su modelo de tiempos, retransmitir pronto y declarar tarde, se respalda en zhen-study, un estudio de medición prerregistrado frente a otras herramientas. zhen-app es la app SwiftUI para macOS 26 construida encima, con un helper privilegiado por XPC: escaneos en vivo, historial y actividad de cada dispositivo, notarizada y sin recopilar nada. Sin subprocesos ni binarios externos; el núcleo compila y pasa sus pruebas en Linux en CI. Construido en el modo de lenguaje Swift 6 con concurrencia estricta completa, y seguridad de memoria estricta en el motor. El motor de escaneo funciona sobre actores, concurrencia estructurada y AsyncStream, y lo cubren más de 800 pruebas de Swift Testing.";
+"p8_desc" = "Escáner de red rápido y nativo para Mac: barre una red /24 en unos tres segundos con ICMP sin privilegios, la tabla ARP del kernel y Bonjour, nombra lo que puede y dice con claridad lo que no logró averiguar y por qué. Construido en el modo de lenguaje Swift 6 con concurrencia estricta completa y seguridad de memoria estricta en el motor; el motor de escaneo funciona sobre actores, concurrencia estructurada y AsyncStream, y lo cubren más de 800 pruebas de Swift Testing. zhen-app es la app SwiftUI notarizada para macOS 26 construida encima, con un helper privilegiado por XPC, escaneos en vivo e historial de dispositivos, sin recopilar nada. Código abierto en tres repositorios, sin subprocesos ni binarios externos; su modelo de tiempos se respalda en zhen-study, un estudio de medición prerregistrado frente a otras herramientas.";
 
-"p10_tags" = "macOS · iOS · Swift 6 · SwiftUI";
-"p10_name" = "MythLog Pro";
-"p10_desc" = "Edición profesional de MythLog para Mac, con una app complementaria para iPhone. El teléfono se empareja con el Mac y mantiene sincronizada, a través del propio iCloud del usuario, una copia cifrada de extremo a extremo del registro que evidencia cualquier manipulación, con claves en el Secure Enclave y alertas en tiempo real del modo ausente. Pensada para distribuirse fuera del App Store con Developer ID y notarización; licencias sobre Vapor y Polar.";
-"p10_note" = "La edición Pro llegará pronto.";
+"p12_tags" = "iOS · iPadOS · macOS · Core ML";
+"p12_name" = "SoundView";
+"p12_desc" = "Separador de stems para iPhone, iPad y Mac: entra una canción y sale cada stem, con un mezclador de varias pistas para reproducir, silenciar y aislar cada stem y exportar la mezcla o los stems en WAV o M4A. Ejecuta el modelo Demucs de Meta íntegramente en el dispositivo: convertí sus cuatro modelos ajustados a Core ML, saqué la STFT del modelo a Accelerate (vDSP) y verifiqué el resultado frente a la salida de referencia de Meta. Solo Swift 6 y SwiftUI, con pruebas unitarias y de integración en XCTest, pruebas de UI con el Robot Pattern y CI en cada push. Código abierto en GitHub; el audio nunca sale del dispositivo, sin cuenta y sin nube.";
 
-"p11_tags" = "Android · Flutter";
 "p11_name" = "Los Cuentos de Zaza";
-"p11_desc" = "Una app de lectura para niños, con libros sobre las emociones, hecha para un escritor, con un pequeño pipeline de medios detrás. Diseñé un formato de libro propio en JSON que empaqueta el texto, las imágenes y las animaciones de cada libro, construí la herramienta de autoría que genera esos paquetes y construí la app lectora que los carga y los muestra, con soporte para varios formatos de imagen. El formato está pensado para que más adelante un CMS pueda gestionar los libros.";
-"p11_note" = "Próximamente.";
+"p11_line" = "Lector de libros infantiles hecho en Flutter, próximamente.";
 
-"p9_tags" = "Web · Accesibilidad · Código abierto";
 "p9_name" = "jc-root.xyz";
-"p9_desc" = "Este sitio, de código abierto: una compilación estática en Node sin dependencias npm que genera la página, sus datos estructurados y el CV en PDF en tres idiomas a partir de un único conjunto de textos. Accesible por diseño: contraste de texto AAA, áreas táctiles de 44 px, legible sin JavaScript y ajustes de lectura con OpenDyslexic o Atkinson Hyperlegible, tamaño de texto de hasta 150 %, alto contraste y espaciado de texto WCAG.";
+"p9_line" = "Este sitio personal, accesible y trilingüe, de código abierto.";
 
-"p6_tags" = "Vapor · Leaf · JavaScript";
 "p6_name" = "After Dark Stories";
-"p6_desc" = "Estudio de ficción asistida por IA, construido y operado en solitario sobre Swift en el servidor (Vapor, Fluent, PostgreSQL, Leaf), con cuentas, autenticación por tokens, cobros y moderación en tres idiomas.";
+"p6_line" = "Estudio de ficción construido sobre Swift en el servidor.";
 
 "p7_tags" = "iOS · iPadOS · macOS · Android";
 "p7_name" = "Sideshore";
-"p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento, con una interfaz SwiftUI compartida entre iPhone, iPad y Mac y un pipeline de datos y pronósticos construido sobre actores y async/await. Pone varios modelos de pronóstico lado a lado con lecturas de estaciones en vivo, y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas fijas y legibles que consideran rachas, tormentas y el ángulo del viento respecto a la costa de ese spot, con la regla decisiva junto al veredicto. El mapa anima el viento como partículas sobre MapKit, con capas de rayos, radar y tormentas. Un paquete Swift propio obtiene todo en el dispositivo desde Open-Meteo y agencias públicas, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Las alertas se validan contra los últimos 30 días.";
+"p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento: pone varios modelos de pronóstico junto a lecturas de estaciones en vivo y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas legibles para rachas, tormentas y el ángulo del viento respecto a la costa. Una interfaz SwiftUI compartida entre iPhone, iPad y Mac, con el viento animado como partículas sobre MapKit y capas de rayos, radar y tormentas. Su pipeline de datos y pronósticos es un paquete Swift propio construido sobre actores y async/await, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Publicada en el App Store, con alertas validadas contra los últimos 30 días.";
 "p7_image_alt" = "Banner de Sideshore: tres pantallas de iPhone, la lista de sesión, el pronóstico de un spot y el mapa de viento";
 
-"p1_tags" = "iOS · iPadOS";
 "p1_name" = "Tapper Counters";
-"p1_desc" = "App personalizable para contar con un toque: entrenamientos, hábitos, marcadores y conteos. Colores por contador, incrementos personalizados, ordenamiento y una vista de conteo a pantalla completa. SwiftUI, SwiftData y App Intents, iOS 17+.";
-"p1_image_alt" = "Banner de Tapper: el ícono de la app y tres pantallas de iPhone con contadores de colores para flexiones, abdominales y sentadillas";
+"p1_line" = "App personalizable para contar con toques, para iPhone, de código abierto.";
 
-"p2_tags" = "macOS";
+"p2_tags" = "macOS · Swift 6 · SwiftUI";
 "p2_name" = "MythLog";
-"p2_desc" = "App de macOS basada en el consentimiento que registra eventos del sistema (reposo y activación, bloqueo de pantalla, apertura de apps, cambios en archivos vigilados, eventos propios por CLI) en un registro de solo anexión encadenado con hashes HMAC-SHA256, con una línea de tiempo en vivo en SwiftUI. Todo local, sin cuenta ni analítica. Swift 6 y SwiftUI, macOS 14+.";
+"p2_desc" = "App de Mac basada en el consentimiento que registra eventos del sistema (reposo y activación, bloqueo de pantalla, apertura de apps, cambios en archivos vigilados, eventos propios por CLI) en un registro de solo anexión encadenado con HMAC-SHA256. Swift 6 con concurrencia estricta completa, y una línea de tiempo en vivo en SwiftUI para cada día. Todo local, sin cuenta ni analítica, en macOS 14 y posteriores. Publicada en el Mac App Store; MythLog Pro, con una app complementaria para iPhone que guarda una copia cifrada de extremo a extremo del registro en el propio iCloud del usuario, llegará pronto.";
 "p2_image_alt" = "Banner de MythLog: el lema «Know what happened while you were away» junto a la línea de tiempo de un día en la app de Mac";
 
-"p3_tags" = "Paquete Swift · Código abierto";
 "p3_name" = "iCalendarKit";
-"p3_desc" = "Codificador Swift para datos iCalendar (RFC 5545): eventos, alarmas, zonas horarias y reglas de recurrencia. SPM, CI en Linux y macOS, documentación DocC publicada. Cofundador de la organización swift-calendar; implementé varias funcionalidades.";
+"p3_line" = "Codificador de iCalendar en Swift; co-mantenedor y colaborador.";
 
-"p4_tags" = "iOS · iPadOS";
 "p4_name" = "iBase";
-"p4_desc" = "Convertidor rápido y simple entre binario, octal, decimal y hexadecimal. En el App Store desde 2018, en inglés y español.";
+"p4_line" = "Conversor entre bases numéricas, en el App Store desde 2018.";
+
+"p13_name" = "Musée Rodin Companion";
+"p13_line" = "Guía de museo en SwiftUI para iPhone y iPad, de código abierto.";
 
 // Educación
 "edu_heading" = "Educación";

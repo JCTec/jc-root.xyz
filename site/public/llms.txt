@@ -34,53 +34,59 @@ expanded into agentic AI workflows (Claude, OpenAI, xAI, Ollama). Owns two produ
 (coming soon), pairs a Mac app with an iPhone companion and keeps an
 end-to-end-encrypted log in sync between them through iCloud.
 
-## Selected work
+## Selected projects
 
-- Sideshore: wind forecast and live-station app with a SwiftUI interface
-  shared across iPhone, iPad and Mac (iOS, iPadOS and macOS 26), MapKit, and a
-  data and forecast pipeline over Open-Meteo and NOAA built on actors and
-  async/await:
+- Sideshore: wind forecast and live-station app for every wind sport; sets
+  several forecast models beside live station readings and gives each saved
+  spot a GO, MARGINAL or NO verdict from readable rules. A SwiftUI interface
+  shared across iPhone, iPad and Mac, wind particles over MapKit, and a data
+  and forecast pipeline in an in-house Swift package built on actors and
+  async/await (request merging, rate limiting, retries, offline disk cache).
+  Shipped on the App Store:
   https://apps.apple.com/app/sideshore/id6820650870
   https://sideshore.org/
-- Zhen: fast, native macOS network scanner, open source in Swift 6, with an engine
-  and CLI (zhen-core), SwiftUI app for macOS 26 with a privileged XPC helper
-  (zhen-app) and a pre-registered measurement study (zhen-study); built in
-  Swift 6 language mode with complete strict concurrency, and strict memory
-  safety on the engine; the scan engine runs on actors, structured
-  concurrency and AsyncStream, covered by more than 800 Swift Testing tests:
+- Zhen: fast, native macOS network scanner; sweeps a /24 in about three
+  seconds from unprivileged ICMP, the kernel's ARP table and Bonjour. Built in
+  Swift 6 language mode with complete strict concurrency and strict memory
+  safety on the engine; the scan engine runs on actors, structured concurrency
+  and AsyncStream, covered by more than 800 Swift Testing tests. zhen-app is
+  the notarized macOS 26 SwiftUI app with a privileged XPC helper. Open source
+  across three repositories (zhen-core, zhen-app, and zhen-study, a
+  pre-registered measurement study):
   https://github.com/zhen-swift
-- MythLog Pro: professional edition of MythLog for the Mac, with an iPhone
-  companion that keeps an end-to-end-encrypted copy of the tamper-evident log
-  in sync through the user's own iCloud (Secure Enclave keys, real-time
-  away-mode alerts); built for distribution outside the App Store with Developer ID and
-  notarization, licensing on Vapor and Polar. Swift 6, SwiftUI, macOS and iOS.
-  The Pro edition is coming soon; MythLog on the App Store:
+- SoundView: stem separator for iPhone, iPad and Mac (one song in, every stem
+  out), with a multi-lane mixer and WAV or M4A export. Runs Meta's Demucs
+  fully on device: its four fine-tuned models converted to Core ML, the STFT
+  moved onto Accelerate (vDSP), checked against Meta's reference output. Swift
+  6 and SwiftUI only, XCTest and Robot Pattern UI tests, CI on every push.
+  Open source; audio never leaves the device:
+  https://github.com/JCTec/SoundView
+- MythLog: consent-first Mac app recording system events into an append-only
+  ledger chained with HMAC-SHA256; Swift 6 with complete strict concurrency,
+  a live SwiftUI timeline, fully local, macOS 14+. Shipped on the Mac App
+  Store. MythLog Pro, with an iPhone companion that keeps an
+  end-to-end-encrypted copy of the log in the user's own iCloud, is coming
+  soon:
   https://apps.apple.com/app/mythlog/id6797111874
-- MythLog: consent-first macOS system event ledger (HMAC hash chain);
-  Swift 6 and SwiftUI:
-  https://apps.apple.com/app/mythlog/id6797111874
-- jc-root.xyz: this site, open source; a static build in plain Node with no
-  npm dependencies that generates the page, structured data and CV in three
-  languages; accessible by design (AAA contrast, reading settings with
-  OpenDyslexic or Atkinson Hyperlegible, text size, high contrast, WCAG text
-  spacing):
-  https://github.com/JCTec/jc-root.xyz
-- After Dark Stories: AI-assisted fiction studio built and operated solo on
-  server-side Swift (Vapor, Fluent, PostgreSQL, Leaf), with accounts, token
-  auth, billing and moderation in three locales:
-  https://afterdarkstories.mx
-- Los Cuentos de Zaza: a reading app for kids, with books about emotions,
-  built for a writer in Flutter for Android, with a small media pipeline
-  behind it: a custom JSON book format that packages each book's text, images
-  and animations, the authoring tool that produces those packages, and the
-  reader app that loads and renders them, handling multiple image formats; designed
-  so a CMS can manage the books later. Coming soon, no public link yet.
-- Tapper Counters: SwiftUI tap-to-count app (iOS, iPadOS):
+
+## Other projects
+
+- Tapper Counters: customizable tap-to-count app for iPhone, open source:
   https://apps.apple.com/app/tapper-counters/id6475695007
-- iCalendarKit: open-source Swift iCalendar (RFC 5545) encoder:
-  https://github.com/swift-calendar/icalendarkit
-- iBase: number-base converter, on the App Store since 2018:
+  https://github.com/JCTec/Tapper
+- iBase: number base converter, on the App Store since 2018:
   https://apps.apple.com/app/ibase/id1346871946
+  https://github.com/JCTec/iBase
+- iCalendarKit: Swift iCalendar encoder; co-maintainer and contributor:
+  https://github.com/swift-calendar/icalendarkit
+- Los Cuentos de Zaza: children's book reader built in Flutter, coming soon;
+  no public link yet.
+- After Dark Stories: fiction studio built on server-side Swift:
+  https://afterdarkstories.mx
+- jc-root.xyz: this accessible, trilingual personal site, open source:
+  https://github.com/JCTec/jc-root.xyz
+- Musée Rodin Companion: open-source SwiftUI museum guide for iPhone and iPad:
+  https://github.com/JCTec/musee-rodin-companion-ios
 
 ## Links
 

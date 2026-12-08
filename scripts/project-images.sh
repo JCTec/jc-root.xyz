@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cuts the Selected work cards' images from each app's marketing banner: one
+# Cuts the selected projects' images from each app's marketing banner: one
 # wide 12:5 image per project, 1280x533 (twice the width a card shows it at),
 # written as WebP to site/public/icons/projects/.
 #
@@ -31,9 +31,8 @@ banner() {
   echo "$OUT/$slug.webp  ($(wc -c < "$OUT/$slug.webp" | tr -d ' ') bytes)"
 }
 
-# Sideshore and Tapper: their repositories' 2400x1000 banners, already 12:5.
+# Sideshore: its repository's 2400x1000 banner, already 12:5.
 banner sideshore "Sideshore/docs/assets/hero.png" 2400 1000 0 0
-banner tapper "Tapper/docs/assets/hero.png" 2400 1000 0 0
 # MythLog: its 2560x1280 banner, trimmed top and bottom to 12:5. That also
 # drops the banner's own transparent rounded corners; the page rounds them.
 banner mythlog "MythLogDev/MythLog/docs/images/banner.png" 2560 1067 0 107

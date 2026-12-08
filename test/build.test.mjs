@@ -215,9 +215,9 @@ test("Each degree link points at the entry it was written for", () => {
 });
 
 /* Long text reads as its sentences, one bullet each, the words unchanged:
-   every role, and a project card past 400 characters. A shorter card stays a
-   paragraph. (About is held to the same in cv.test.mjs.) */
-test("Long descriptions are bullets on the page, one per sentence", () => {
+   every role and every selected project. The other projects are one line
+   each, never a description. (About is held to the same in cv.test.mjs.) */
+test("Roles and selected projects are bullets on the page, one per sentence", () => {
     const list = (cls, text) => `<ul class="${cls}">`
         + sentences(text).map((b) => `\n                        <li>${esc(b)}</li>`).join("");
     const catalog = loadCatalog(STRINGS_DIR);
@@ -226,13 +226,17 @@ test("Long descriptions are bullets on the page, one per sentence", () => {
         for (let n = 1; t[`exp${n}_desc`]; n++) {
             assert.ok(html.includes(list("exp-bullets", t[`exp${n}_desc`])), `${locale}: role ${n} is not bullets`);
         }
-        const cards = projectCards((code) => t[code]);
-        assert.ok(cards.some((card) => card.description.length > 400), "no card is long enough to test");
-        for (const card of cards) {
-            const long = card.description.length > 400;
-            assert.equal(html.includes(list("card-bullets", card.description)), long, `${locale}: ${card.name} bullets`);
-            assert.equal(html.includes(`<p class="card-desc">${esc(card.description)}</p>`), !long,
-                `${locale}: ${card.name} paragraph`);
+        const { selected, other } = projectCards((code) => t[code]);
+        for (const card of selected) {
+            assert.ok(html.includes(list("card-bullets", card.description)), `${locale}: ${card.name} is not bullets`);
+            const count = sentences(card.description).length;
+            assert.ok(count >= 3 && count <= 4, `${locale}: ${card.name} has ${count} bullets, not 3 or 4`);
+        }
+        const rows = html.split('<ul class="other-projects">')[1]?.split("</ul>")[0] ?? "";
+        assert.equal((rows.match(/<li class="other-project">/g) ?? []).length, other.length, `${locale}: other projects`);
+        assert.ok(!/card-bullets|card-desc|card-image/.test(rows), `${locale}: an other project shows a full entry`);
+        for (const card of other) {
+            assert.ok(rows.includes(`<span class="other-line">${esc(card.line)}</span>`), `${locale}: ${card.name}'s line`);
         }
     }
 });

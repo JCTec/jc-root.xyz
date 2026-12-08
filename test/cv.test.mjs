@@ -304,35 +304,33 @@ test("A row added to the catalog alone reaches the CV", () => {
     }
 });
 
-/* A card added to the site must reach the PDF without a second edit, and a
-   catalog project with no card is one neither render target would show. */
-test("The CV lists every site project, in the site's order, with every link", () => {
+/* A project added to the site must reach the PDF without a second edit, and
+   a catalog project with no entry is one neither render target would show.
+   Both lists, selected then other, are on the page and the CV, in the site's
+   order, with every link: worded on the page, the address on paper. */
+test("The page and the CV list every project, in the site's order, with every link", () => {
     for (const [locale, out] of Object.entries(renders)) {
-        const cards = projectCards(resolver(catalog[locale]));
-        assert.equal(cards.length, catalogProjects(catalog[locale]).length,
-            `${locale}: projects in the catalog with no card, or cards with no copy`);
+        const { selected, other } = projectCards(resolver(catalog[locale]));
+        assert.equal(selected.length + other.length, catalogProjects(catalog[locale]).length,
+            `${locale}: projects in the catalog with no entry, or entries with no copy`);
 
-        let cursor = 0;
-        for (const card of cards.filter((c) => !c.webOnly)) {
-            const at = out.indexOf(`<h3 class="card-title">${esc(card.name)}</h3>`, cursor);
-            assert.ok(at > cursor, `${locale} CV lacks ${card.name}, or shows it out of site order`);
-            cursor = at;
-            for (const { url } of projectLinks(card)) {
-                assert.ok(out.includes(`href="${esc(url)}" rel="noopener">${esc(displayURL(url))}</a>`),
-                    `${locale} CV lacks the ${card.name} link ${url}`);
+        for (const [target, html] of [["CV", out], ["page", pages[locale]]]) {
+            let cursor = 0;
+            const names = [
+                ...selected.map((card) => `<h3 class="card-title">${esc(card.name)}</h3>`),
+                ...other.map((card) => `<span class="other-name">${esc(card.name)}</span>`),
+            ];
+            names.forEach((name, i) => {
+                const at = html.indexOf(name, cursor);
+                assert.ok(at > cursor, `${locale} ${target} lacks project ${i + 1}, or shows it out of site order`);
+                cursor = at;
+            });
+            for (const card of [...selected, ...other]) {
+                for (const { url } of projectLinks(card)) {
+                    const link = target === "CV" ? `href="${esc(url)}" rel="noopener">${esc(displayURL(url))}</a>` : `href="${esc(url)}"`;
+                    assert.ok(html.includes(link), `${locale} ${target} lacks the ${card.name} link ${url}`);
+                }
             }
-        }
-    }
-});
-
-/* A webOnly card is the page's alone: on the site, absent from every CV. */
-test("A webOnly project is on the page and off the CV", () => {
-    for (const [locale, out] of Object.entries(renders)) {
-        const webOnly = projectCards(resolver(catalog[locale])).filter((card) => card.webOnly);
-        assert.ok(webOnly.length > 0, `${locale}: expected this site's own card to be webOnly`);
-        for (const card of webOnly) {
-            assert.ok(!out.includes(`<h3 class="card-title">${esc(card.name)}</h3>`), `${locale} CV shows ${card.name}`);
-            assert.ok(pages[locale].includes(`<h3 class="card-title">${esc(card.name)}</h3>`), `${locale} page lacks ${card.name}`);
         }
     }
 });
@@ -341,7 +339,7 @@ test("A webOnly project is on the page and off the CV", () => {
    and never prints: the CV stays text. */
 test("A project screenshot ends its card on the page and is off the CV", () => {
     for (const [locale, out] of Object.entries(renders)) {
-        const cards = projectCards(resolver(catalog[locale]));
+        const cards = projectCards(resolver(catalog[locale])).selected;
         const withImage = cards.filter((card) => card.image);
         assert.ok(withImage.length > 0, `${locale}: expected some cards to have a screenshot`);
         const articles = [...pages[locale].matchAll(/<article class="card-project">([\s\S]*?)<\/article>/g)]

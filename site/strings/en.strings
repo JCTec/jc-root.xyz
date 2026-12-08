@@ -100,56 +100,54 @@
 "exp6_desc" = "First engineering role: developed iOS apps in Swift and UIKit for multiple agency clients, including Baspul, a neighborhood-sharing social platform from Mérida, and a food tracking app, working in teams with backend, design and product.";
 
 // Selected work
-"work_heading" = "Selected work";
+"work_heading" = "Selected Projects";
+"other_heading" = "Other Projects";
 "link_appstore_suffix" = "on the App Store →";
 "link_github_suffix" = "on GitHub →";
 "link_site_prefix" = "Visit";
 "link_site_suffix" = "→";
+"link_short_appstore" = "App Store";
+"link_short_github" = "GitHub";
+"link_short_site" = "Website";
 
 "p8_tags" = "macOS · Swift 6 · Open Source";
 "p8_name" = "Zhen";
-"p8_desc" = "Fast, native network scanner for the Mac, written entirely in Swift 6 and open-sourced across three repositories. zhen-core is the engine, the zhen command line and a privileged helper in one Swift package: it sweeps a /24 in about three seconds from unprivileged ICMP, the kernel's ARP table and Bonjour, names what it can, and says plainly what it could not work out and why. Its timing model, retransmit early and declare late, is backed by zhen-study, a pre-registered measurement study against other tooling. zhen-app is the macOS 26 SwiftUI app on top, with a privileged XPC helper: live scans, device history and activity, notarized and collecting nothing. No subprocesses or external binaries; the core builds and tests on Linux in CI. Built in Swift 6 language mode with complete strict concurrency, and strict memory safety on the engine. The scan engine runs on actors, structured concurrency and AsyncStream, and is covered by more than 800 Swift Testing tests.";
+"p8_desc" = "Fast, native network scanner for the Mac: it sweeps a /24 in about three seconds from unprivileged ICMP, the kernel's ARP table and Bonjour, names what it can, and says plainly what it could not work out and why. Built in Swift 6 language mode with complete strict concurrency and strict memory safety on the engine; the scan engine runs on actors, structured concurrency and AsyncStream and is covered by more than 800 Swift Testing tests. zhen-app is the notarized macOS 26 SwiftUI app on top, with a privileged XPC helper, live scans and device history, collecting nothing. Open source across three repositories, with no subprocesses or external binaries; its timing model is backed by zhen-study, a pre-registered measurement study against other tooling.";
 
-"p10_tags" = "macOS · iOS · Swift 6 · SwiftUI";
-"p10_name" = "MythLog Pro";
-"p10_desc" = "Professional edition of MythLog for the Mac, with an iPhone companion. The phone pairs with the Mac and keeps an end-to-end-encrypted copy of the tamper-evident log in sync through the user's own iCloud, with Secure Enclave keys and real-time away-mode alerts. Built for distribution outside the App Store with Developer ID and notarization; licensing on Vapor and Polar.";
-"p10_note" = "The Pro edition is coming soon.";
+"p12_tags" = "iOS · iPadOS · macOS · Core ML";
+"p12_name" = "SoundView";
+"p12_desc" = "Stem separator for iPhone, iPad and Mac: one song in, every stem out, with a multi-lane mixer to play, mute and solo each stem and export the mix or the stems as WAV or M4A. Runs Meta's Demucs model fully on device: I converted its four fine-tuned models to Core ML, moved the STFT outside the model onto Accelerate (vDSP), and checked the result against Meta's reference output. Swift 6 and SwiftUI only, with XCTest unit and integration tests, Robot Pattern UI tests, and CI on every push. Open source on GitHub; audio never leaves the device, with no account and no cloud.";
 
-"p11_tags" = "Android · Flutter";
 "p11_name" = "Los Cuentos de Zaza";
-"p11_desc" = "A reading app for kids, with books about emotions, built for a writer, with a small media pipeline behind it. I designed a custom book format in JSON that packages each book's text, images and animations, built the authoring tool that produces those packages, and built the reader app that loads and renders them, handling multiple image formats. The format is designed so a CMS can manage the books later.";
-"p11_note" = "Coming soon.";
+"p11_line" = "Children's book reader built in Flutter, coming soon.";
 
-"p9_tags" = "Web · Accessibility · Open Source";
 "p9_name" = "jc-root.xyz";
-"p9_desc" = "This site, open source: a static build in plain Node with no npm dependencies that generates the page, its structured data and the CV PDF in three languages from one set of strings. Accessible by design: AAA text contrast, 44px touch targets, readable without JavaScript, and reading settings for OpenDyslexic or Atkinson Hyperlegible, text size up to 150%, high contrast and WCAG text spacing.";
+"p9_line" = "This accessible, trilingual personal site, open source.";
 
-"p6_tags" = "Vapor · Leaf · JavaScript";
 "p6_name" = "After Dark Stories";
-"p6_desc" = "AI-assisted fiction studio built and operated solo on server-side Swift (Vapor, Fluent, PostgreSQL, Leaf), with accounts, token auth, billing and moderation in three locales.";
+"p6_line" = "Fiction studio built on server-side Swift.";
 
 "p7_tags" = "iOS · iPadOS · macOS · Android";
 "p7_name" = "Sideshore";
-"p7_desc" = "Wind forecast and live-station app for every wind sport, with a SwiftUI interface shared across iPhone, iPad and Mac and a data and forecast pipeline built on actors and async/await. It sets several forecast models side by side with live station readings, and gives each saved spot a GO, MARGINAL or NO verdict from fixed, readable rules covering gusts, storms and the wind's angle to that spot's shoreline, with the deciding rule shown next to the verdict. The map animates wind as particles over MapKit, with lightning, radar and storm layers. An in-house Swift package fetches everything on the device from Open-Meteo and public agencies, with request merging, rate limiting, retries and a disk cache so the app still opens offline. Alerts backtest against the last 30 days.";
+"p7_desc" = "Wind forecast and live-station app for every wind sport: it sets several forecast models beside live station readings and gives each saved spot a GO, MARGINAL or NO verdict from readable rules for gusts, storms and the wind's angle to the shore. A SwiftUI interface shared across iPhone, iPad and Mac, with wind animated as particles over MapKit and lightning, radar and storm layers. Its data and forecast pipeline is an in-house Swift package built on actors and async/await, with request merging, rate limiting, retries and a disk cache so the app still opens offline. Shipped on the App Store, with alerts backtested against the last 30 days.";
 "p7_image_alt" = "Sideshore banner: three iPhone screens, the Session list, a spot's forecast and the wind map";
 
-"p1_tags" = "iOS · iPadOS";
 "p1_name" = "Tapper Counters";
-"p1_desc" = "Customizable tap-to-count app for workouts, habits, scores and tallies. Per-counter colors, custom increments, sorting, and a focused full-screen counting view. SwiftUI, SwiftData and App Intents, iOS 17+.";
-"p1_image_alt" = "Tapper banner: the app icon and three iPhone screens of colored counters for push-ups, sit-ups and squats";
+"p1_line" = "Customizable tap-to-count app for iPhone, open source.";
 
-"p2_tags" = "macOS";
+"p2_tags" = "macOS · Swift 6 · SwiftUI";
 "p2_name" = "MythLog";
-"p2_desc" = "Consent-first macOS app recording system events (sleep/wake, screen lock, app launches, watched-file changes, custom CLI events) into an append-only HMAC-SHA256 hash-chain ledger with a live SwiftUI timeline. Fully local, no account or analytics. Swift 6 and SwiftUI, macOS 14+.";
+"p2_desc" = "Consent-first Mac app that records system events (sleep and wake, screen lock, app launches, watched-file changes, custom CLI events) into an append-only ledger chained with HMAC-SHA256. Swift 6 with complete strict concurrency, and a live SwiftUI timeline of each day. Fully local, with no account or analytics, on macOS 14 and later. Shipped on the Mac App Store; MythLog Pro, with an iPhone companion that keeps an end-to-end-encrypted copy of the log in the user's own iCloud, is coming soon.";
 "p2_image_alt" = "MythLog banner: the tagline “Know what happened while you were away” beside the Mac app's day timeline";
 
-"p3_tags" = "Swift Package · Open Source";
 "p3_name" = "iCalendarKit";
-"p3_desc" = "Swift encoder for iCalendar data (RFC 5545): events, alarms, timezones and recurrence rules. SPM, CI on Linux and macOS, published DocC docs. Co-founder of the swift-calendar org; implemented several features.";
+"p3_line" = "Swift iCalendar encoder; co-maintainer and contributor.";
 
-"p4_tags" = "iOS · iPadOS";
 "p4_name" = "iBase";
-"p4_desc" = "Fast, simple converter between binary, octal, decimal and hexadecimal. On the App Store since 2018, in English and Spanish.";
+"p4_line" = "Number base converter, on the App Store since 2018.";
+
+"p13_name" = "Musée Rodin Companion";
+"p13_line" = "Open-source SwiftUI museum guide for iPhone and iPad.";
 
 // Education
 "edu_heading" = "Education";

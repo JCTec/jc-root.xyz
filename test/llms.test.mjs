@@ -28,17 +28,19 @@ const RETIRED = [/atomic design/i, /A\/B test/i, /full-stack IoT/i, /US visa/i,
     /clients on AWS/i, /6\+ years/i,
     /\bCombine\b/, /Fastlane/, /\bSEO\b/, /hardening/i];
 
-/** The project names under "## Selected work", in the order listed. */
-function selectedWork(text) {
-    const section = text.split(/^## Selected work$/m)[1]?.split(/^## /m)[0];
-    assert.ok(section, "llms.txt has no \"## Selected work\" section");
+/** The project names under a "## <heading>" section, in the order listed. */
+function projectNames(text, heading) {
+    const section = text.split(new RegExp(`^## ${heading}$`, "m"))[1]?.split(/^## /m)[0];
+    assert.ok(section, `llms.txt has no "## ${heading}" section`);
     return [...section.matchAll(/^- ([^:\n]+):/gm)].map((m) => m[1]);
 }
 
 test("llms.txt lists the site's projects, in the site's order", () => {
-    const cards = projectCards((code) => catalog.en[code]).map((card) => card.name);
-    assert.deepEqual(selectedWork(llms), cards,
-        "Selected work in site/public/llms.txt differs from lib/projects.mjs");
+    const { selected, other } = projectCards((code) => catalog.en[code]);
+    assert.deepEqual(projectNames(llms, "Selected projects"), selected.map((card) => card.name),
+        "Selected projects in site/public/llms.txt differ from lib/projects.mjs");
+    assert.deepEqual(projectNames(llms, "Other projects"), other.map((card) => card.name),
+        "Other projects in site/public/llms.txt differ from lib/projects.mjs");
 });
 
 test("llms.txt repeats no claim the site has dropped", () => {
