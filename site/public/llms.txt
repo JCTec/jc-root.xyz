@@ -43,9 +43,11 @@ end-to-end-encrypted log in sync between them through iCloud.
   https://apps.apple.com/app/sideshore/id6820650870
   https://sideshore.org/
 - Zhen: fast, native macOS network scanner, open source in Swift 6, with an engine
-  and CLI (zhen-core), SwiftUI app for macOS 26 (zhen-app) and a
-  pre-registered measurement study (zhen-study); written in Swift 6 with
-  strict concurrency, its scanning work isolated with actors and async/await:
+  and CLI (zhen-core), SwiftUI app for macOS 26 with a privileged XPC helper
+  (zhen-app) and a pre-registered measurement study (zhen-study); built in
+  Swift 6 language mode with complete strict concurrency, and strict memory
+  safety on the engine; the scan engine runs on actors, structured
+  concurrency and AsyncStream, covered by more than 800 Swift Testing tests:
   https://github.com/zhen-swift
 - MythLog Pro: professional edition of MythLog for the Mac, with an iPhone
   companion that keeps an end-to-end-encrypted copy of the tamper-evident log
