@@ -130,17 +130,17 @@
 "p7_tags" = "iOS · iPadOS · macOS";
 "p7_name" = "Sideshore";
 "p7_desc" = "App de pronóstico de viento y estaciones en vivo para todos los deportes de viento, en iPhone, iPad y Mac desde un único target nativo en SwiftUI, construida sobre Swift Concurrency (async/await, actores). Pone varios modelos de pronóstico lado a lado con lecturas de estaciones en vivo, y da a cada spot guardado un veredicto GO, MARGINAL o NO a partir de reglas fijas y legibles que consideran rachas, tormentas y el ángulo del viento respecto a la costa de ese spot, con la regla decisiva junto al veredicto. El mapa anima el viento como partículas sobre MapKit, con capas de rayos, radar y tormentas. Un paquete Swift propio obtiene todo en el dispositivo desde Open-Meteo y agencias públicas, con fusión de peticiones, limitación de tasa, reintentos y caché en disco para que la app abra sin conexión. Las alertas se validan contra los últimos 30 días.";
-"p7_image_alt" = "Sideshore en iPhone: la lista de sesión, con el viento y el veredicto de cada spot";
+"p7_image_alt" = "Banner de Sideshore: tres pantallas de iPhone, la lista de sesión, el pronóstico de un spot y el mapa de viento";
 
 "p1_tags" = "iOS · iPadOS";
 "p1_name" = "Tapper Counters";
 "p1_desc" = "App personalizable para contar con un toque: entrenamientos, hábitos, marcadores y conteos. Colores por contador, incrementos personalizados, ordenamiento y una vista de conteo a pantalla completa. SwiftUI, SwiftData y App Intents, iOS 17+.";
-"p1_image_alt" = "Tapper Counters en iPhone: tres contadores de colores para flexiones, abdominales y sentadillas";
+"p1_image_alt" = "Banner de Tapper: el ícono de la app y tres pantallas de iPhone con contadores de colores para flexiones, abdominales y sentadillas";
 
 "p2_tags" = "macOS";
 "p2_name" = "MythLog";
 "p2_desc" = "App de macOS basada en el consentimiento que registra eventos del sistema (reposo y activación, bloqueo de pantalla, apertura de apps, cambios en archivos vigilados, eventos propios por CLI) en un registro de solo anexión encadenado con hashes HMAC-SHA256, con una línea de tiempo en vivo en SwiftUI. Todo local, sin cuenta ni analítica. macOS 14+.";
-"p2_image_alt" = "MythLog en Mac: la línea de tiempo de un día con desbloqueos, bloqueos y reposo, marcada como verificada";
+"p2_image_alt" = "Banner de MythLog: el lema «Know what happened while you were away» junto a la línea de tiempo de un día en la app de Mac";
 
 "p3_tags" = "Paquete Swift · Código abierto";
 "p3_name" = "iCalendarKit";

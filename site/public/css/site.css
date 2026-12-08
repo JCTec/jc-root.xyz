@@ -769,18 +769,16 @@ a {
     color: var(--jc-accent-bright);
 }
 
-/* A project's screenshot closes its card: a rounded square at the bottom,
-   at most the card's width on a narrow phone. */
+/* A project's banner closes its card: the card's full width, rounded. */
 .card-image {
     display: block;
-    width: 240px;
-    max-width: 100%;
+    width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 12 / 5;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 12px;
     border: 1px solid var(--jc-border);
-    margin-top: 1rem;
+    margin-top: 1.25rem;
 }
 
 /* A card with no public link yet says why, where its links would be. */

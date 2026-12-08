@@ -68,12 +68,12 @@ security headers the edge applies, plus HSTS, a directory serves its
 `index.html`, and a bare `/es` redirects to `/es/`. What a browser sees there is
 what it sees in production.
 
-The project cards' screenshots (`site/public/icons/projects/*.webp`) are cut
-from each app's App Store screenshots, which live in the apps' own
-repositories, by `sh scripts/project-images.sh` (macOS `sips` and `cwebp`;
-sources under `$DEV`, default `~/Dev`). Run it by hand when a source changes
-and commit the output; the build only ships what is committed. Only the
-apps with App Store screenshots have one, and only the page shows them.
+The project cards' banners (`site/public/icons/projects/*.webp`) are cut
+from each app's marketing banner, which lives in the app's own repository,
+by `sh scripts/project-images.sh` (macOS `sips` and `cwebp`; sources under
+`$DEV`, default `~/Dev`). Run it by hand when a source changes and commit the
+output; the build only ships what is committed. Only the apps with App Store
+marketing art have one, and only the page shows them.
 
 ## Testing
 
