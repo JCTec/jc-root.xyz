@@ -68,6 +68,13 @@ security headers the edge applies, plus HSTS, a directory serves its
 `index.html`, and a bare `/es` redirects to `/es/`. What a browser sees there is
 what it sees in production.
 
+The project cards' screenshots (`site/public/icons/projects/*.webp`) are cut
+from each app's App Store screenshots, which live in the apps' own
+repositories, by `sh scripts/project-images.sh` (macOS `sips` and `cwebp`;
+sources under `$DEV`, default `~/Dev`). Run it by hand when a source changes
+and commit the output; the build only ships what is committed. Only the
+apps with App Store screenshots have one, and only the page shows them.
+
 ## Testing
 
 Three layers, split by what each can actually see. CI runs the first on every
@@ -432,5 +439,4 @@ after the first deploy from Heroku:
 - **Publish the DNSSEC DS record at the registrar.** Cloudflare has the zone
   signed and waiting; without the DS the delegation is unsigned and a resolver
   has no way to detect a forged answer for this domain.
-- Real project screenshots for the Tapper Counters and MythLog cards.
 - GitHub repo link for MythLog when/if public (`projectCards` in `lib/projects.mjs`).

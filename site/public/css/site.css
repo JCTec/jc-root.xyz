@@ -769,6 +769,20 @@ a {
     color: var(--jc-accent-bright);
 }
 
+/* A project's screenshot closes its card: a rounded square at the bottom,
+   at most the card's width on a narrow phone. */
+.card-image {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--jc-border);
+    margin-top: 1rem;
+}
+
 /* A card with no public link yet says why, where its links would be. */
 .card-note {
     font-size: 0.85rem;

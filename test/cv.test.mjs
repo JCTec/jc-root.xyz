@@ -337,6 +337,33 @@ test("A webOnly project is on the page and off the CV", () => {
     }
 });
 
+/* A project's screenshot closes its card on the page, with its own alt text,
+   and never prints: the CV stays text. */
+test("A project screenshot ends its card on the page and is off the CV", () => {
+    for (const [locale, out] of Object.entries(renders)) {
+        const cards = projectCards(resolver(catalog[locale]));
+        const withImage = cards.filter((card) => card.image);
+        assert.ok(withImage.length > 0, `${locale}: expected some cards to have a screenshot`);
+        const articles = [...pages[locale].matchAll(/<article class="card-project">([\s\S]*?)<\/article>/g)]
+            .map((m) => m[1]);
+        assert.equal(articles.length, cards.length, `${locale}: one article per card`);
+        cards.forEach((card, i) => {
+            const images = articles[i].match(/<img class="card-image"[^>]*>/g) ?? [];
+            if (!card.image) {
+                assert.equal(images.length, 0, `${locale}: ${card.name} shows a screenshot it does not have`);
+                return;
+            }
+            assert.equal(images.length, 1, `${locale}: ${card.name} lacks its screenshot`);
+            assert.ok(card.imageAlt && card.imageAlt.trim() && card.imageAlt !== `${card.image}`,
+                `${locale}: ${card.name}'s screenshot has no alt text`);
+            assert.ok(images[0].includes(`alt="${esc(card.imageAlt)}"`), `${locale}: ${card.name}'s alt text`);
+            assert.ok(images[0].includes(`src="${esc(card.image)}?v=`), `${locale}: ${card.name}'s src`);
+            assert.ok(articles[i].trimEnd().endsWith(images[0]), `${locale}: ${card.name}'s screenshot is not last`);
+        });
+        assert.ok(!out.includes("card-image"), `${locale}: the CV prints a project screenshot`);
+    }
+});
+
 test("Every repository of a multi-repo project is linked", () => {
     for (const url of [
         "https://github.com/zhen-swift/zhen-core",

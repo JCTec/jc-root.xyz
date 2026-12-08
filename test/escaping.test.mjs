@@ -44,6 +44,7 @@ const PRE_ESCAPED = new Set([
     "degrees",
     "details",              // a degree's optional lines, each esc()'d
     "note",                 // a card's esc()'d note, standing where its links would be
+    "image",                // a card's screenshot <img>, its src and alt esc()'d; empty without one
     "schoolLine",           // a degree's school and how it is taken, each esc()'d
     "printedLink",          // a degree's optional link, built by cardLink: on paper
     "pageLink",             // the same link on the page
