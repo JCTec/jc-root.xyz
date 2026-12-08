@@ -131,14 +131,13 @@ test("Education, credentials, events and languages are four sections in every lo
 
         const education = section("education");
         const rows = degrees(t);
-        assert.ok(rows.length >= 2, `${locale}: expected at least two degrees`);
+        assert.ok(rows.length >= 1, `${locale}: expected a degree`);
         assert.equal((education.match(/<article class="exp-item">/g) ?? []).length, rows.length);
         for (const degree of rows) {
             assert.ok(education.includes(`<h3 class="exp-role">${esc(degree.title)}</h3>`), `${locale}: ${degree.title}`);
         }
-        // The degree under way says so; the finished ones do not.
+        // A degree under way says so; the finished ones do not.
         const underway = rows.filter((degree) => degree.status);
-        assert.ok(underway.length > 0, `${locale}: no degree is marked in progress`);
         assert.equal((education.match(/class="degree-status"/g) ?? []).length, underway.length);
 
         for (const [id, entries] of [["credentials", credentials(t)], ["events", events(t)]]) {
@@ -201,7 +200,7 @@ test("Each credential and event link points at the entry it was written for", ()
 /* The same pin for degrees, whose links go to the school's own site. */
 test("Each degree link points at the entry it was written for", () => {
     const titles = Object.fromEntries(degrees(loadCatalog(STRINGS_DIR).en).map((d, i) => [i + 1, d.title]));
-    const expected = { 1: "M.S. in Cybersecurity" };
+    const expected = {};
     assert.deepEqual(Object.keys(DEGREE_URLS).map(Number), Object.keys(expected).map(Number),
         "a degree link was added or removed: list its row and title here");
     for (const [row, title] of Object.entries(expected)) {
@@ -210,8 +209,6 @@ test("Each degree link points at the entry it was written for", () => {
     for (const url of Object.values(DEGREE_URLS)) {
         assert.match(url, /^https:\/\//, `${url}: not an https address`);
     }
-    assert.ok(en.includes('href="https://nexteducacion.com/"'), "the M.S. does not link its school");
-    assert.ok(en.includes("Next Educación · Online · Madrid, Spain"), "the M.S. does not say how it is taken");
 });
 
 /* Long text reads as its sentences, one bullet each, the words unchanged:

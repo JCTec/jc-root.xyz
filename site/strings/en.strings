@@ -151,15 +151,10 @@
 
 // Education
 "edu_heading" = "Education";
-"deg1_title" = "M.S. in Cybersecurity";
-"deg1_school" = "Next Educación";
-"deg1_mode" = "Online · Madrid, Spain";
-"deg1_dates" = "October 2026 – present";
-"deg1_status" = "In progress";
-"deg2_title" = "Software Engineering";
-"deg2_school" = "Universidad Anáhuac Mérida";
-"deg2_dates" = "2017 – July 2021";
-"deg2_note" = "Ingeniería en Informática y Negocios Digitales, 9 semesters. Student Council member; entrepreneurship program.";
+"deg1_title" = "Software Engineering";
+"deg1_school" = "Universidad Anáhuac Mérida";
+"deg1_dates" = "2017 – July 2021";
+"deg1_note" = "Ingeniería en Informática y Negocios Digitales, 9 semesters. Student Council member; entrepreneurship program.";
 
 // Diplomas & certifications
 "cred_heading" = "Diplomas & Certifications";
@@ -167,22 +162,18 @@
 "cred1_title" = "Artificial Intelligence";
 "cred1_issuer" = "Universidad Anáhuac Mayab";
 "cred1_dates" = "September 2026 – present";
-"cred2_type" = "Certification";
-"cred2_title" = "Google UX Design Certificate";
-"cred2_issuer" = "Coursera";
-"cred2_dates" = "In progress";
+"cred2_type" = "Diploma";
+"cred2_title" = "Hydroponics";
+"cred2_issuer" = "Universidad Anáhuac";
+"cred2_dates" = "February – June 2026";
 "cred3_type" = "Diploma";
-"cred3_title" = "Hydroponics";
-"cred3_issuer" = "Universidad Anáhuac";
-"cred3_dates" = "February – June 2026";
-"cred4_type" = "Diploma";
-"cred4_title" = "Entrepreneurship";
-"cred4_issuer" = "Management Center Innsbruck";
-"cred4_dates" = "2019 – 2020";
-"cred5_type" = "Certification";
-"cred5_title" = "Advanced SwiftUI & Declarative UI Patterns";
-"cred5_issuer" = "tryswift.co";
-"cred5_dates" = "September 2020";
+"cred3_title" = "Entrepreneurship";
+"cred3_issuer" = "Management Center Innsbruck";
+"cred3_dates" = "2019 – 2020";
+"cred4_type" = "Certification";
+"cred4_title" = "Advanced SwiftUI & Declarative UI Patterns";
+"cred4_issuer" = "tryswift.co";
+"cred4_dates" = "September 2020";
 
 // Conferences & workshops
 "events_heading" = "Conferences & Workshops";

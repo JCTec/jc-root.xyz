@@ -150,15 +150,10 @@
 
 // Educación
 "edu_heading" = "Educación";
-"deg1_title" = "Maestría en Ciberseguridad";
-"deg1_school" = "Next Educación";
-"deg1_mode" = "En línea · Madrid, España";
-"deg1_dates" = "octubre de 2026 – actualidad";
-"deg1_status" = "En curso";
-"deg2_title" = "Ingeniería en Informática y Negocios Digitales";
-"deg2_school" = "Universidad Anáhuac Mérida";
-"deg2_dates" = "2017 – julio de 2021";
-"deg2_note" = "9 semestres. Miembro del Consejo Estudiantil; programa de emprendimiento.";
+"deg1_title" = "Ingeniería en Informática y Negocios Digitales";
+"deg1_school" = "Universidad Anáhuac Mérida";
+"deg1_dates" = "2017 – julio de 2021";
+"deg1_note" = "9 semestres. Miembro del Consejo Estudiantil; programa de emprendimiento.";
 
 // Diplomados y certificaciones
 "cred_heading" = "Diplomados y certificaciones";
@@ -166,22 +161,18 @@
 "cred1_title" = "Inteligencia Artificial";
 "cred1_issuer" = "Universidad Anáhuac Mayab";
 "cred1_dates" = "septiembre de 2026 – actualidad";
-"cred2_type" = "Certificación";
-"cred2_title" = "Google UX Design Certificate";
-"cred2_issuer" = "Coursera";
-"cred2_dates" = "En curso";
+"cred2_type" = "Diplomado";
+"cred2_title" = "Hidroponía";
+"cred2_issuer" = "Universidad Anáhuac";
+"cred2_dates" = "febrero – junio de 2026";
 "cred3_type" = "Diplomado";
-"cred3_title" = "Hidroponía";
-"cred3_issuer" = "Universidad Anáhuac";
-"cred3_dates" = "febrero – junio de 2026";
-"cred4_type" = "Diplomado";
-"cred4_title" = "Emprendimiento";
-"cred4_issuer" = "Management Center Innsbruck";
-"cred4_dates" = "2019 – 2020";
-"cred5_type" = "Certificación";
-"cred5_title" = "Advanced SwiftUI & Declarative UI Patterns";
-"cred5_issuer" = "tryswift.co";
-"cred5_dates" = "septiembre de 2020";
+"cred3_title" = "Emprendimiento";
+"cred3_issuer" = "Management Center Innsbruck";
+"cred3_dates" = "2019 – 2020";
+"cred4_type" = "Certificación";
+"cred4_title" = "Advanced SwiftUI & Declarative UI Patterns";
+"cred4_issuer" = "tryswift.co";
+"cred4_dates" = "septiembre de 2020";
 
 // Conferencias y talleres
 "events_heading" = "Conferencias y talleres";
