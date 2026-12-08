@@ -4,7 +4,7 @@
 // Meta
 "meta_title" = "Ingeniero iOS Senior · Swift, SwiftUI | Juan Carlos Estévez";
 "meta_description" = "Ingeniero iOS Senior, disponible como freelance, de tiempo completo o remoto y abierto a reubicarme: más de 5 años publicando apps Swift y SwiftUI en iPhone, iPad y Mac, con accesibilidad integrada.";
-"og_image_alt" = "Juan Carlos Estévez Rodríguez, Desarrollador iOS Senior, disponible para contratación";
+"og_image_alt" = "Juan Carlos Estévez Rodríguez, Ingeniero iOS Senior";
 
 // Accesibilidad
 "skip_to_content" = "Saltar al contenido";
@@ -14,10 +14,10 @@
 "site_label" = "JC-ROOT.XYZ";
 "brand_short" = "JC";
 "hero_name" = "Juan Carlos Estévez Rodríguez";
-"hero_role" = "Desarrollador iOS Senior";
+"hero_role" = "Ingeniero iOS Senior";
 // The other wording of the role, for structured data only: search engines
 // read both, the page shows hero_role.
-"job_title_alt" = "Ingeniero iOS Senior";
+"job_title_alt" = "Desarrollador iOS Senior";
 "hero_platforms" = "iOS · iPadOS · macOS";
 "hero_status" = "Doble nacionalidad mexicana y española";
 "hero_cta_projects" = "Ver mis proyectos →";
