@@ -71,6 +71,10 @@ end-to-end-encrypted log in sync between them through iCloud.
 
 ## Other projects
 
+- MoodFlow: one-tap mood tracker for iPhone and iPad, built in SwiftUI with a
+  Home Screen widget:
+  https://moodflow.org/
+  https://apps.apple.com/app/moodflow/id6839636045
 - Tapper Counters: customizable tap-to-count app for iPhone, open source:
   https://apps.apple.com/app/tapper-counters/id6475695007
   https://github.com/JCTec/Tapper
