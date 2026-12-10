@@ -26,7 +26,8 @@ accessibility, treats testing as part of the craft. At Alaska Airlines,
 made an assistive hardware keypad drive VoiceOver on airport bag tag
 stations. At Peek.com, led features from start to finish and helped
 other engineers on the team; at Xplain, as co-founder, led and
-mentored engineers on a team of around three. On the App Store since
+mentored engineers on a team of around three, plus interns, and
+set the technical direction. On the App Store since
 2018 with multilingual apps for iOS, iPadOS and macOS. Recently
 expanded into agentic AI workflows (Claude, OpenAI, xAI, Ollama). Owns two products end to end: Sideshore
 (wind forecast, native SwiftUI on iOS, iPadOS and macOS) and Zhen
