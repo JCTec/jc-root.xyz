@@ -32,7 +32,9 @@ expanded into agentic AI workflows (Claude, OpenAI, xAI, Ollama). Owns two produ
 (wind forecast, native SwiftUI on iOS, iPadOS and macOS) and Zhen
 (open-source macOS network scanner in Swift 6). A third, MythLog Pro
 (coming soon), pairs a Mac app with an iPhone companion and keeps an
-end-to-end-encrypted log in sync between them through iCloud.
+end-to-end-encrypted log in sync between them through iCloud. Also built
+SoundView, an on-device stem separator for iPhone, iPad and Mac with a
+multi-lane mixer, running Meta's Demucs model through Core ML.
 
 ## Selected projects
 
