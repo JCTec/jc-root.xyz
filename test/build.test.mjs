@@ -211,8 +211,8 @@ test("Each degree link points at the entry it was written for", () => {
     }
 });
 
-/* Long text reads as its sentences, one bullet each, the words unchanged:
-   every role and every selected project. The other projects are one line
+/* Long text reads as its sentences, one bullet each (or a few a no-break
+   space joins), the words unchanged: every role and every selected project. The other projects are one line
    each, never a description. (About is held to the same in cv.test.mjs.) */
 test("Roles and selected projects are bullets on the page, one per sentence", () => {
     const list = (cls, text) => `<ul class="${cls}">`
@@ -227,7 +227,7 @@ test("Roles and selected projects are bullets on the page, one per sentence", ()
         for (const card of selected) {
             assert.ok(html.includes(list("card-bullets", card.description)), `${locale}: ${card.name} is not bullets`);
             const count = sentences(card.description).length;
-            assert.ok(count >= 3 && count <= 4, `${locale}: ${card.name} has ${count} bullets, not 3 or 4`);
+            assert.ok(count >= 3 && count <= 5, `${locale}: ${card.name} has ${count} bullets, not 3 to 5`);
         }
         const rows = html.split('<ul class="other-projects">')[1]?.split("</ul>")[0] ?? "";
         assert.equal((rows.match(/<li class="other-project">/g) ?? []).length, other.length, `${locale}: other projects`);

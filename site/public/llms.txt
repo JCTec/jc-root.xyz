@@ -60,8 +60,12 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   out), with a multi-lane mixer and WAV or M4A export. Runs Meta's Demucs
   fully on device: its four fine-tuned models converted to Core ML, the STFT
   moved onto Accelerate (vDSP), checked against Meta's reference output. Swift
-  6 and SwiftUI only, XCTest and Robot Pattern UI tests, CI on every push.
-  Open source; audio never leaves the device:
+  6 and SwiftUI only, tested with Swift Testing and XCTest plus Robot Pattern
+  UI tests, CI on iOS and macOS on every push. Open source. Separation, mixing
+  and export run on device with no account; the library is stored as packages
+  in the user's own iCloud Drive, with a local fallback. Localized in English,
+  Spanish and French, with VoiceOver values on every stem lane, Dynamic Type
+  and Reduce Motion support:
   https://github.com/JCTec/SoundView
 - MythLog: consent-first Mac app recording system events into an append-only
   ledger chained with HMAC-SHA256; Swift 6 with complete strict concurrency,
