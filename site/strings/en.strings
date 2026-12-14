@@ -153,7 +153,7 @@
 "p4_line" = "Number base converter, on the App Store since 2018.";
 
 "p13_name" = "Musée Rodin Companion";
-"p13_line" = "Open-source SwiftUI museum guide for iPhone and iPad.";
+"p13_line" = "Open-source museum guide: SwiftUI for iPhone and iPad, Kotlin and Jetpack Compose for Android.";
 
 // Education
 "edu_heading" = "Education";

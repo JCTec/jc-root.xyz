@@ -96,8 +96,10 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   https://afterdarkstories.mx
 - jc-root.xyz: this accessible, trilingual personal site, open source:
   https://github.com/JCTec/jc-root.xyz
-- Musée Rodin Companion: open-source SwiftUI museum guide for iPhone and iPad:
+- Musée Rodin Companion: open-source museum guide, in SwiftUI for iPhone and
+  iPad and in Kotlin with Jetpack Compose for Android:
   https://github.com/JCTec/musee-rodin-companion-ios
+  https://github.com/JCTec/musee-rodin-companion-android
 
 ## Links
 

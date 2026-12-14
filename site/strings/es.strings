@@ -150,7 +150,7 @@
 "p4_line" = "Conversor entre bases numéricas, en el App Store desde 2018.";
 
 "p13_name" = "Musée Rodin Companion";
-"p13_line" = "Guía de museo en SwiftUI para iPhone y iPad, de código abierto.";
+"p13_line" = "Guía de museo de código abierto: SwiftUI para iPhone y iPad, Kotlin y Jetpack Compose para Android.";
 
 // Educación
 "edu_heading" = "Educación";
