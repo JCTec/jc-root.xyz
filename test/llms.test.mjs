@@ -28,7 +28,8 @@ const RETIRED = [/atomic design/i, /A\/B test/i, /full-stack IoT/i, /US visa/i,
     /clients on AWS/i, /6\+ years/i,
     /\bCombine\b/, /Fastlane/, /\bSEO\b/, /hardening/i, /\bclimb/i, /never leaves the device/i,
     /project lead/i, /mentored engineers on the team/i,
-    /team of three engineers/i];
+    /team of three engineers/i, /owned accessibility/i,
+    /ffmpeg/i];
 
 /** The project names under a "## <heading>" section, in the order listed. */
 function projectNames(text, heading) {

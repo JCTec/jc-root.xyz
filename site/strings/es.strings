@@ -60,7 +60,7 @@
 "about_heading" = "Acerca de";
 "about_body" = "Ingeniero iOS Senior con más de 5 años de experiencia profesional, más 2 años previos de prácticas publicando apps y aprendiendo mientras cursaba la carrera de ingeniería, que concluí en julio de 2021. Asumo la responsabilidad completa de funcionalidades y arquitectura, del arranque al lanzamiento: modernizo bases de código heredadas, construyo pensando en la accesibilidad y trato las pruebas como parte del oficio, no como algo secundario. En Alaska Airlines hice que un teclado físico de asistencia controlara VoiceOver en las estaciones de etiquetas de equipaje de los aeropuertos. En Peek.com dirigí funcionalidades de principio a fin y ayudé a otros ingenieros del equipo, y en Xplain, la empresa que cofundé, lideré y fui mentor de ingenieros en un equipo de unos tres, más practicantes, y marqué la dirección técnica. En el App Store desde 2018 con cinco apps publicadas en iPhone, iPad y Mac. Últimamente he llevado esa responsabilidad más allá de la app, hacia flujos de trabajo con agentes de IA. Llevo dos productos propios de principio a fin: Sideshore, una app de pronóstico de viento para iPhone, iPad y Mac desde un único target nativo en SwiftUI, y Zhen, un escáner de red de código abierto para macOS escrito íntegramente en Swift 6. Un tercero, MythLog Pro, combina una app para Mac con una app complementaria para iPhone y mantiene sincronizado entre ambas, a través de iCloud, un registro cifrado de extremo a extremo; llegará pronto.";
 "about_weekend" = "Los fines de semana me gusta ir a la playa, relajarme y pasar tiempo con amigos.";
-"about_personal" = "También construí SoundView, un separador de stems en el dispositivo para iPhone, iPad y Mac con un mezclador de varias pistas, que ejecuta el modelo Demucs de Meta con Core ML. Edito video en Final Cut Pro desde niño, automatizo con scripts mi trabajo de video con ffmpeg y hago música en GarageBand mientras aprendo piano.";
+"about_personal" = "También construí SoundView, un separador de stems en el dispositivo para iPhone, iPad y Mac con un mezclador de varias pistas, que ejecuta el modelo Demucs de Meta con Core ML. Edito video en Final Cut Pro desde niño, automatizo con scripts mi trabajo de video y hago música en GarageBand mientras aprendo piano.";
 "about_availability" = "Disponible ahora: freelance, de tiempo completo o remoto, y abierto a reubicarme.";
 "about_citizenship" = "Doble nacionalidad mexicana y española.";
 
@@ -77,7 +77,7 @@
 "exp2_role" = "Ingeniero Full Stack Senior (enfoque iOS)";
 "exp2_company" = "Alaska Airlines, contratado a través de Affirma Consulting";
 "exp2_meta" = "dic. 2023 – nov. 2024";
-"exp2_desc" = "Trabajé en el software para iPad de las estaciones de autoservicio de etiquetas de equipaje de Alaska, unas 330 estaciones en 79 aeropuertos de todo Estados Unidos. Fui responsable de la accesibilidad de la estación e impulsé la adopción de a11y en el equipo. Hice que el teclado de asistencia de Storm Interface funcionara con VoiceOver: el teclado transmite el audio de VoiceOver, y asigné sus teclas como entrada de teclado para controlar la navegación y la voz. Trabajé en la capa de red local de la estación, con el iPad gestionando las conexiones TCP con la carcasa del escáner Aila y con la impresora de etiquetas de equipaje. Implementé de principio a fin la lectura MRZ de pasaportes en el hardware de Aila. Desarrollé funcionalidades en torno al parque de iPads de las estaciones, gestionado por MDM. Mantuve apps anteriores sobre frameworks propios de escaneo de pasaportes y resolví tareas menores de backend en Go.";
+"exp2_desc" = "Trabajé en el software para iPad de las estaciones de autoservicio de etiquetas de equipaje de Alaska, unas 330 estaciones en 79 aeropuertos de todo Estados Unidos. Tuve un papel clave en la adopción de a11y en el equipo, promoviendo SwiftUI. Hice que el teclado de asistencia de Storm Interface funcionara con VoiceOver: el teclado transmite el audio de VoiceOver, y asigné sus teclas como entrada de teclado para controlar la navegación y la voz. Trabajé en la capa de red local de la estación, con el iPad gestionando las conexiones TCP con la carcasa del escáner Aila y con la impresora de etiquetas de equipaje. Implementé de principio a fin la lectura MRZ de pasaportes en el hardware de Aila. Desarrollé funcionalidades en torno al parque de iPads de las estaciones, gestionado por MDM. Mantuve apps anteriores sobre frameworks propios de escaneo de pasaportes y resolví tareas menores de backend en Go.";
 
 "exp3_role" = "Ingeniero iOS Senior";
 "exp3_company" = "Peek.com";
@@ -210,7 +210,7 @@
 "stack_apple_items" = "Swift 6|Concurrencia estricta|async/await|Actores|SwiftUI|UIKit|SwiftData|CloudKit e iCloud|App Intents|StoreKit 2|Apple Foundation Models|Objective-C";
 "stack_quality_items" = "MVVM|Clean Architecture|Coordinators|Swift Testing|XCTest|XCUITest con el Robot Pattern|Instruments|Swift Package Manager|CI/CD";
 "stack_a11y_items" = "VoiceOver|Integración de hardware de asistencia|Localización en inglés, español y francés";
-"stack_creative_items" = "Final Cut Pro|GarageBand|ffmpeg";
+"stack_creative_items" = "Final Cut Pro|GarageBand|Automatización de video";
 "stack_also_items" = "Vapor|PostgreSQL|Leaf|GraphQL|Firebase|Stripe|JavaScript|Flutter|Herramientas de IA|Dispositivos gestionados por MDM";
 
 // Contacto

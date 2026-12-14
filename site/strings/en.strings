@@ -63,7 +63,7 @@
 "about_heading" = "About";
 "about_body" = "Senior iOS Engineer with 5+ years of professional experience, plus 2 earlier years of internships shipping apps and learning while studying for my engineering degree, completed in July 2021. I take full ownership of features and architecture, from kickoff to release: I modernize legacy codebases, build for accessibility, and treat testing as part of the craft, not an afterthought. At Alaska Airlines I made an assistive hardware keypad drive VoiceOver on airport bag tag stations. At Peek.com I led features from start to finish and helped other engineers on the team, and at Xplain, the company I co-founded, I led and mentored engineers on a team of around three, plus interns, and set the technical direction. I have been on the App Store since 2018, with five shipped apps across iPhone, iPad and Mac. Recently I have carried that ownership past the app layer, into agentic AI workflows. I own two products end to end: Sideshore, a wind forecast app on iPhone, iPad and Mac from one native SwiftUI target, and Zhen, an open-source macOS network scanner written entirely in Swift 6. A third, MythLog Pro, pairs a Mac app with an iPhone companion and keeps an end-to-end-encrypted log in sync between them through iCloud; it is coming soon.";
 "about_weekend" = "On weekends I like to go to the beach, relax and hang out with friends.";
-"about_personal" = "I also built SoundView, an on-device stem separator for iPhone, iPad and Mac with a multi-lane mixer, running Meta's Demucs model through Core ML. I have edited video in Final Cut Pro since I was a kid, I script my video work with ffmpeg, and I make music in GarageBand while learning piano.";
+"about_personal" = "I also built SoundView, an on-device stem separator for iPhone, iPad and Mac with a multi-lane mixer, running Meta's Demucs model through Core ML. I have edited video in Final Cut Pro since I was a kid, I automate my video work with scripts, and I make music in GarageBand while learning piano.";
 "about_availability" = "Available now: freelance, full-time or remote, and open to relocation.";
 "about_citizenship" = "Dual Mexican–Spanish citizen.";
 
@@ -80,7 +80,7 @@
 "exp2_role" = "Senior Full Stack Engineer (iOS Focus)";
 "exp2_company" = "Alaska Airlines, contracted through Affirma Consulting";
 "exp2_meta" = "Dec 2023 – Nov 2024";
-"exp2_desc" = "Worked on the iPad software behind Alaska's self-service bag tag stations, about 330 stations in 79 airports across the US. Owned accessibility for the station and drove a11y adoption on the team. Made the Storm Interface assistive keypad work with VoiceOver: the keypad carries VoiceOver's audio, and I mapped its keys as keyboard input to drive navigation and speech. Worked on the station's local-network layer, with the iPad managing TCP connections to the Aila scanner enclosure and the bag tag printer. Implemented MRZ passport reading on the Aila hardware end to end. Built features around the stations' MDM-managed iPad setup. Maintained older applications built on custom in-house passport-scanning frameworks, and took on smaller backend tasks in Go.";
+"exp2_desc" = "Worked on the iPad software behind Alaska's self-service bag tag stations, about 330 stations in 79 airports across the US. Played a key part in the team's a11y adoption, advocating for SwiftUI. Made the Storm Interface assistive keypad work with VoiceOver: the keypad carries VoiceOver's audio, and I mapped its keys as keyboard input to drive navigation and speech. Worked on the station's local-network layer, with the iPad managing TCP connections to the Aila scanner enclosure and the bag tag printer. Implemented MRZ passport reading on the Aila hardware end to end. Built features around the stations' MDM-managed iPad setup. Maintained older applications built on custom in-house passport-scanning frameworks, and took on smaller backend tasks in Go.";
 
 "exp3_role" = "Senior iOS Engineer";
 "exp3_company" = "Peek.com";
@@ -213,7 +213,7 @@
 "stack_apple_items" = "Swift 6|Strict concurrency|async/await|Actors|SwiftUI|UIKit|SwiftData|CloudKit and iCloud|App Intents|StoreKit 2|Apple Foundation Models|Objective-C";
 "stack_quality_items" = "MVVM|Clean Architecture|Coordinators|Swift Testing|XCTest|XCUITest with the Robot Pattern|Instruments|Swift Package Manager|CI/CD";
 "stack_a11y_items" = "VoiceOver|Assistive hardware integration|Localization in English, Spanish and French";
-"stack_creative_items" = "Final Cut Pro|GarageBand|ffmpeg";
+"stack_creative_items" = "Final Cut Pro|GarageBand|Video automation";
 "stack_also_items" = "Vapor|PostgreSQL|Leaf|GraphQL|Firebase|Stripe|JavaScript|Flutter|AI tooling|MDM-managed devices";
 
 // Contact
