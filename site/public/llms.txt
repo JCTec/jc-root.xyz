@@ -12,7 +12,7 @@ internships shipping apps and learning. Takes full ownership of features and arc
 kickoff to release. Skills:
 - Apple platforms: Swift 6, strict concurrency, async/await, actors, SwiftUI,
   UIKit, SwiftData, CloudKit and iCloud, App Intents, StoreKit 2, Apple
-  Foundation Models, Objective-C.
+  Foundation Models, Objective-C, visionOS, tvOS.
 - Architecture and quality: MVVM, Clean Architecture, Coordinators, Swift
   Testing, XCTest, XCUITest with the Robot Pattern, Instruments, Swift Package
   Manager, CI/CD.
@@ -94,6 +94,8 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   no public link yet.
 - After Dark Stories: fiction studio built on server-side Swift:
   https://afterdarkstories.mx
+- jc-root.xyz: this accessible, trilingual personal site, open source:
+  https://github.com/JCTec/jc-root.xyz
 - Musée Rodin Companion: open-source museum guide, in SwiftUI for iPhone and
   iPad and in Kotlin with Jetpack Compose for Android:
   https://github.com/JCTec/musee-rodin-companion-ios

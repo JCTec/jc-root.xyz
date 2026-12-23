@@ -77,7 +77,7 @@
 "exp1_role" = "Desarrollo iOS independiente y consultoría";
 "exp1_company" = "Por cuenta propia";
 "exp1_meta" = "dic. 2024 – actualidad";
-"exp1_desc" = "Diseñé, construí y publiqué Sideshore en el App Store: una app de pronóstico de viento y estaciones en vivo para iPhone, iPad y Mac desde un único target nativo en SwiftUI, con un paquete Swift propio que gestiona toda la red en el dispositivo (fusión de peticiones, limitación de tasa, reintentos y caché en disco para uso sin conexión). Todos los cálculos del viento se hacen en el dispositivo, sin ningún servicio intermediario. Construí y publiqué como código abierto Zhen, un escáner de red nativo para macOS escrito íntegramente en Swift 6: el motor, la línea de comandos y un helper privilegiado en un solo paquete Swift, una app SwiftUI notarizada encima y un estudio de medición prerregistrado que respalda su modelo de tiempos. Construí y publiqué como código abierto SoundView, un separador de stems en el dispositivo para iPhone, iPad y Mac: convertí a Core ML los cuatro modelos Demucs ajustados de Meta, pasé la STFT a Accelerate y construí un mezclador de varias pistas con exportación a WAV y M4A. Publiqué MythLog en el Mac App Store: eventos del sistema registrados en un registro de solo anexión encadenado con HMAC-SHA256, totalmente local. Construí MythLog Pro (próximamente), una app para Mac y su complemento para iPhone que mantienen sincronizado un registro cifrado de extremo a extremo a través del propio iCloud del usuario, con claves firmadas en el Secure Enclave; configuré yo mismo la distribución directa con Developer ID, hardened runtime, notarización y un servicio de licencias en Vapor. Construí Los Cuentos de Zaza, una app de lectura infantil en Flutter para Android (próximamente): diseñé el formato de libro en JSON, la herramienta con la que se crean los libros y el lector. Integré IA y flujos con agentes en apps y herramientas de producción (Claude, OpenAI, xAI, Ollama), y me formé en el framework Foundation Models de Apple. También construyo y opero After Dark Stories, un producto web en producción sobre Swift en el servidor.";
+"exp1_desc" = "Diseñé, construí y publiqué Sideshore en el App Store: una app de pronóstico de viento y estaciones en vivo para iPhone, iPad y Mac desde un único target nativo en SwiftUI, con un paquete Swift propio que gestiona toda la red en el dispositivo (fusión de peticiones, limitación de tasa, reintentos y caché en disco para uso sin conexión). Todos los cálculos del viento se hacen en el dispositivo, sin ningún servicio intermediario. Construí y publiqué como código abierto Zhen, un escáner de red nativo para macOS escrito íntegramente en Swift 6: el motor, la línea de comandos y un helper privilegiado en un solo paquete Swift, una app SwiftUI notarizada encima y un estudio de medición prerregistrado que respalda su modelo de tiempos. Construí y publiqué como código abierto SoundView, un separador de stems en el dispositivo para iPhone, iPad y Mac: convertí a Core ML los cuatro modelos Demucs ajustados de Meta, pasé la STFT a Accelerate y construí un mezclador de varias pistas con exportación a WAV y M4A. Publiqué MythLog en el Mac App Store: eventos del sistema registrados en un registro de solo anexión encadenado con HMAC-SHA256, totalmente local. Construí MythLog Pro (próximamente), una app para Mac y su complemento para iPhone que mantienen sincronizado un registro cifrado de extremo a extremo a través del propio iCloud del usuario, con claves firmadas en el Secure Enclave; configuré yo mismo la distribución directa con Developer ID, hardened runtime, notarización y un servicio de licencias en Vapor. Construí Los Cuentos de Zaza, una app de lectura infantil en Flutter para Android (próximamente): diseñé el formato de libro en JSON, la herramienta con la que se crean los libros y el lector. Integré IA y flujos con agentes en apps y herramientas de producción (Claude, OpenAI, xAI, Ollama), y me formé en el framework Foundation Models de Apple. También construyo y opero After Dark Stories, un producto web en producción sobre Swift en el servidor. Experimenté con visionOS.";
 
 "exp2_role" = "Ingeniero Full Stack Senior (enfoque iOS)";
 "exp2_company" = "Alaska Airlines, contratado a través de Affirma Consulting";
@@ -125,6 +125,9 @@
 
 "p11_name" = "Los Cuentos de Zaza";
 "p11_line" = "Lector de libros infantiles hecho en Flutter, próximamente.";
+
+"p9_name" = "jc-root.xyz";
+"p9_line" = "Este sitio personal, accesible y trilingüe, de código abierto.";
 
 "p6_name" = "After Dark Stories";
 "p6_line" = "Estudio de ficción construido sobre Swift en el servidor.";
@@ -209,7 +212,7 @@
 "stack_a11y_label" = "Accesibilidad y localización";
 "stack_creative_label" = "Herramientas creativas";
 "stack_also_label" = "Otras";
-"stack_apple_items" = "Swift 6|Concurrencia estricta|async/await|Actores|SwiftUI|UIKit|SwiftData|CloudKit e iCloud|App Intents|StoreKit 2|Apple Foundation Models|Objective-C";
+"stack_apple_items" = "Swift 6|Concurrencia estricta|async/await|Actores|SwiftUI|UIKit|SwiftData|CloudKit e iCloud|App Intents|StoreKit 2|Apple Foundation Models|Objective-C|visionOS|tvOS";
 "stack_quality_items" = "MVVM|Clean Architecture|Coordinators|Swift Testing|XCTest|XCUITest con el Robot Pattern|Instruments|Swift Package Manager|CI/CD";
 "stack_a11y_items" = "VoiceOver|Integración de hardware de asistencia|Localización en inglés, español y francés";
 "stack_creative_items" = "Final Cut Pro|GarageBand|Automatización de video";

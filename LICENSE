@@ -23,12 +23,12 @@ SOFTWARE.
 ---
 
 The MIT grant above covers the *software* in this repository: everything under
-`JCRoot/Sources/`, `JCRoot/Tests/`, `JCRoot/Public/css/`, `JCRoot/Public/js/`,
-`Scripts/`, the Dockerfile, and the CI configuration.
+`lib/`, `scripts/`, `test/`, `site/public/css/`, `site/public/js/`, the build
+scripts at the root (`build.mjs`, `build-cv.mjs`), and the CI configuration.
 
 It does not cover the personal content and identity of the site, which is
-reserved: `JCRoot/Resources/Strings/` (biography, work history, all site copy),
-`JCRoot/Public/icons/`, `JCRoot/Public/llms.txt`, and `docs/Design.pdf`. Reuse
+reserved: `site/strings/` (biography, work history, all site copy), `site/cv/`,
+`site/public/icons/`, `site/public/llms.txt`, and `docs/Design.pdf`. Reuse
 the code freely; please do not republish the CV.
 
 Third-party components are listed in THIRD-PARTY.md and remain under their own

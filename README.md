@@ -391,7 +391,7 @@ Deliberate, reviewable act (never automatic, never a CDN):
 ## Scope and licensing
 
 The code is MIT (see `LICENSE`). Reuse it. The site's copy, biography, icons
-and design are reserved: `site/strings/`, `site/public/icons/`,
+and design are reserved: `site/strings/`, `site/cv/`, `site/public/icons/`,
 `site/public/llms.txt` and `docs/Design.pdf` are a CV, not a template. Vendored third-party code is
 listed in `THIRD-PARTY.md`.
 
