@@ -94,8 +94,6 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   no public link yet.
 - After Dark Stories: fiction studio built on server-side Swift:
   https://afterdarkstories.mx
-- jc-root.xyz: this accessible, trilingual personal site, open source:
-  https://github.com/JCTec/jc-root.xyz
 - Musée Rodin Companion: open-source museum guide, in SwiftUI for iPhone and
   iPad and in Kotlin with Jetpack Compose for Android:
   https://github.com/JCTec/musee-rodin-companion-ios
