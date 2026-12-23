@@ -84,7 +84,24 @@
             });
         }
 
+        /* Reset moves nothing a screen reader is on, so say it happened. The
+           words come from the markup; emptied first, so a second reset is
+           announced too. */
+        var status = panel.querySelector("[data-reading-done]");
+        function announceReset() {
+            if (!status) {
+                return;
+            }
+            status.textContent = "";
+            window.setTimeout(function () {
+                status.textContent = status.getAttribute("data-reading-done");
+            }, 100);
+        }
+
         function open() {
+            if (status) {
+                status.textContent = "";
+            }
             if (menu) {
                 menu.open = false;
             }
@@ -143,6 +160,7 @@
                 apply(settings);
                 save(settings);
                 sync();
+                announceReset();
             } else {
                 close(true);
             }

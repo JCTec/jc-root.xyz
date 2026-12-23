@@ -42,6 +42,8 @@ const DYNAMIC_KEY_PATTERNS = [
     /^reading_(font|size|contrast|spacing)(_[a-z0-9]+)?$/,
     // templates.mjs builds `lang_<locale>` for each entry in LOCALES.
     /^lang_[a-z]+$/,
+    // And `lang_name_<locale>`, the language's full name for screen readers.
+    /^lang_name_[a-z]+$/,
 ];
 
 test("Every locale has a label for the language toggle", () => {

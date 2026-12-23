@@ -49,12 +49,17 @@
 "reading_spacing_standard" = "Estándar";
 "reading_spacing_wide" = "Amplio";
 "reading_reset" = "Restablecer";
+"reading_reset_done" = "Ajustes de lectura restablecidos.";
 "reading_close" = "Cerrar";
 "reading_note" = "Se guarda solo en este navegador.";
 
 "lang_en" = "EN";
 "lang_es" = "ES";
 "lang_fr" = "FR";
+"lang_label" = "Idioma";
+"lang_name_en" = "English";
+"lang_name_es" = "Español";
+"lang_name_fr" = "Français";
 
 // Acerca de
 "about_heading" = "Acerca de";

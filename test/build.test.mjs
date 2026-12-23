@@ -79,7 +79,7 @@ test("Every locale is published, each with its own lang and copy", () => {
         }
         assert.ok(html.includes('hreflang="x-default" href="https://jc-root.xyz/"'));
         // The toggle names the current locale as text and the others as links.
-        assert.ok(html.includes(`<span class="lang-current">${catalog[locale][`lang_${locale}`]}</span>`));
+        assert.ok(html.includes(`<span class="lang-current" lang="${locale}" aria-current="true">${catalog[locale][`lang_${locale}`]}<span class="visually-hidden">`));
         for (const other of LOCALES.filter((code) => code !== locale)) {
             assert.ok(
                 html.includes(`href="${homePath(other)}" hreflang="${other}" lang="${other}"`),
@@ -229,7 +229,7 @@ test("Roles and selected projects are bullets on the page, one per sentence", ()
             const count = sentences(card.description).length;
             assert.ok(count >= 3 && count <= 5, `${locale}: ${card.name} has ${count} bullets, not 3 to 5`);
         }
-        const rows = html.split('<ul class="other-projects">')[1]?.split("</ul>")[0] ?? "";
+        const rows = html.split('<ul class="other-projects" role="list">')[1]?.split("</ul>")[0] ?? "";
         assert.equal((rows.match(/<li class="other-project">/g) ?? []).length, other.length, `${locale}: other projects`);
         assert.ok(!/card-bullets|card-desc|card-image/.test(rows), `${locale}: an other project shows a full entry`);
         for (const card of other) {
@@ -321,6 +321,37 @@ test("Each page offers the reading settings, hidden until reading.js runs", () =
         // Applied before the first paint: in <head>, and neither deferred nor async.
         const head = html.split("</head>")[0];
         assert.match(head, /<script src="\/js\/reading\.js\?v=[^"]+"><\/script>/, `${locale}: reading.js is not a blocking <head> script`);
+    }
+});
+
+/* What VoiceOver, NVDA and JAWS are given beyond the visible page. None of it
+   shows on screen, so nothing else would notice it going missing. */
+test("Each page keeps its screen reader semantics", () => {
+    const catalog = loadCatalog(STRINGS_DIR);
+    for (const [locale, html] of Object.entries(pages)) {
+        const t = catalog[locale];
+        const main = html.match(/<main id="main" tabindex="-1">([\s\S]*)<\/main>/)?.[1];
+        assert.ok(main, `${locale}: the skip link's target cannot take focus`);
+        assert.ok(html.includes('<a class="skip-link" href="#main">'), `${locale}: no skip link`);
+
+        // Heading levels never skip one.
+        const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+        assert.equal(levels.filter((level) => level === 1).length, 1, `${locale}: one h1`);
+        levels.forEach((level, i) => assert.ok(i === 0 || level <= levels[i - 1] + 1, `${locale}: h${levels[i - 1]} then h${level}`));
+
+        // Lists drawn without markers name their role, for Safari and VoiceOver.
+        const skills = html.split('id="skills"')[1].split("</section>")[0];
+        const groups = [...skills.matchAll(/<h3 class="stack-group-label">[^<]+<\/h3>\s*<ul class="list-unstyled[^"]*" role="list">/g)];
+        assert.equal(groups.length, (skills.match(/<h3/g) ?? []).length, `${locale}: a skill group is not a list`);
+        assert.ok(groups.length > 0, `${locale}: no skill groups`);
+        assert.ok(html.includes('<ul class="other-projects" role="list">'), `${locale}: other projects list role`);
+
+        // No link is read out as "right arrow".
+        const spoken = html.replace(/<span aria-hidden="true">→<\/span>/g, "");
+        assert.doesNotMatch(spoken.split("<body>")[1], /→/, `${locale}: an arrow is read aloud`);
+
+        assert.ok(html.includes(`role="group" aria-label="${esc(t.lang_label)}"`), `${locale}: language group`);
+        assert.ok(html.includes(`role="status" data-reading-done="${esc(t.reading_reset_done)}"`), `${locale}: reset is silent`);
     }
 });
 
