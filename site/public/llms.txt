@@ -24,7 +24,7 @@ kickoff to release. Skills:
 Modernizes legacy codebases, builds for
 accessibility, treats testing as part of the craft. At Alaska Airlines,
 made an assistive hardware keypad drive VoiceOver on airport bag tag
-stations. At Peek.com, led features from start to finish and helped
+stations. At Peek.com, owned features from start to finish and helped
 other engineers on the team; at Xplain, as co-founder, led and
 mentored engineers on a team of around three, plus interns, and
 set the technical direction. On the App Store since
