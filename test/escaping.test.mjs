@@ -63,6 +63,7 @@ const PRE_ESCAPED = new Set([
     "skillGroups",          // the skill groups: esc()'d labels and their chips
     "heroIdentity(ctx)",    // the hero's facts, each esc()'d where they are written
     "contentSections(ctx)", // the page's sections, each esc()'d where they are written
+    "COFFEE_SVG",           // the footer button's drawing, a constant in coffee-button.mjs
     "ctx.jsonLD",           // raw on purpose; structured-data.mjs escaped it
 ]);
 

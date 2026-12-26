@@ -952,6 +952,51 @@ a.chip:focus-visible {
     margin-bottom: 0;
 }
 
+/* Buy Me a Coffee: quiet in the footer's own greys, in its brand colours only
+   when pointed at or focused. 44px tall to hit, without making the row taller. */
+.bmc-quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -10px;
+}
+
+.bmc-bg {
+    fill: transparent;
+    stroke: var(--jc-border-soft);
+    stroke-width: 2;
+}
+
+.bmc-cup,
+.bmc-text {
+    fill: var(--jc-muted);
+}
+
+.bmc-coffee {
+    fill: transparent;
+}
+
+.bmc-quiet:hover .bmc-bg,
+.bmc-quiet:focus-visible .bmc-bg {
+    fill: #ff5f5f;
+    stroke: #ff5f5f;
+}
+
+.bmc-quiet:hover .bmc-cup,
+.bmc-quiet:focus-visible .bmc-cup {
+    fill: #000000;
+}
+
+.bmc-quiet:hover .bmc-coffee,
+.bmc-quiet:focus-visible .bmc-coffee {
+    fill: #ffdd00;
+}
+
+.bmc-quiet:hover .bmc-text,
+.bmc-quiet:focus-visible .bmc-text {
+    fill: #ffffff;
+}
+
 /* ---- reading settings ----------------------------------------------- */
 
 /* Self-hosted (the CSP allows fonts from 'self' only) and fetched by the
