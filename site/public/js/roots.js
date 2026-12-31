@@ -33,7 +33,7 @@
     var FADE_IN_STEPS = 34;
     var DECAY_STEPS = 80;
     var EDGE_PAD = 40;
-    var COLUMN = 768;          /* .page-col max-width plus its inline padding */
+    var COLUMN = 1280;         /* .wrap max-width plus its inline padding */
     var COLUMN_MASK = 0.45;    /* share of alpha removed behind the text */
     var MASK_RAMP = 90;        /* px of margin over which that fades in */
     var SPAWN_REF_AREA = 1440 * 900;

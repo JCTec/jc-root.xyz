@@ -5,6 +5,8 @@
 // Méta
 "meta_title" = "Développeur iOS Senior · Swift, SwiftUI | Juan Carlos Estévez";
 "meta_description" = "Développeur iOS Senior, disponible en freelance, à temps plein ou à distance et ouvert à la mobilité : plus de 5 ans à livrer des apps Swift et SwiftUI sur iPhone, iPad et Mac, accessibilité intégrée.";
+"page_experience_title" = "Expérience · Développeur iOS Senior | Juan Carlos Estévez";
+"page_experience_description" = "Parcours, formation, certifications et compétences de Juan Carlos Estévez Rodríguez, Développeur iOS Senior : Alaska Airlines, Peek.com, Xplain.mx et travail indépendant.";
 "og_image_alt" = "Juan Carlos Estévez Rodríguez, Développeur iOS Senior";
 
 // Accessibilité
@@ -12,7 +14,6 @@
 "nav_label" = "Navigation du site";
 
 // Accueil
-"site_label" = "JC-ROOT.XYZ";
 "brand_short" = "JC";
 "hero_name" = "Juan Carlos Estévez Rodríguez";
 "hero_role" = "Développeur iOS Senior";
@@ -21,16 +22,13 @@
 "job_title_alt" = "Ingénieur iOS Senior";
 "hero_platforms" = "iOS · iPadOS · macOS";
 "hero_status" = "Double nationalité mexicaine et espagnole";
-"hero_cta_projects" = "Voir mes projets →";
-"hero_cta_github" = "GitHub";
 "hero_cta_cv" = "Télécharger le CV";
 
 // Navigation
-"nav_about" = "À propos";
 "nav_experience" = "Expérience";
 "nav_projects" = "Projets";
 "nav_contact" = "Contact";
-"nav_menu" = "Menu";
+"nav_cv" = "CV";
 
 // Paramètres de lecture
 "reading_title" = "Paramètres de lecture";
@@ -72,48 +70,50 @@
 
 // Expérience
 "exp_heading" = "Expérience";
-"exp_show" = "Voir l'expérience";
-"exp_hide" = "Masquer l'expérience";
+"exp_show" = "Voir tous les détails";
+"exp_hide" = "Masquer les détails";
+"exp_history" = "Parcours professionnel";
 
 "exp1_role" = "Développement iOS indépendant et conseil";
 "exp1_company" = "À mon compte";
 "exp1_meta" = "déc. 2024 – aujourd'hui";
-"exp1_desc" = "J'ai conçu, développé et publié Sideshore sur l'App Store : une app de prévisions de vent et de stations en direct sur iPhone, iPad et Mac depuis une seule cible SwiftUI native, avec un package Swift maison qui gère tout le réseau sur l'appareil (fusion des requêtes, limitation de débit, nouvelles tentatives, cache disque pour le hors-ligne). Tous les calculs de vent se font sur l'appareil, sans service intermédiaire. J'ai développé et publié en open source Zhen, un scanner réseau natif pour macOS écrit entièrement en Swift 6 : le moteur, la ligne de commande et un helper privilégié dans un seul package Swift, une app SwiftUI notarisée par-dessus, et une étude de mesure pré-enregistrée derrière son modèle de temporisation. J'ai développé et publié en open source SoundView, un séparateur de stems sur l'appareil pour iPhone, iPad et Mac : j'ai converti en Core ML les quatre modèles Demucs affinés de Meta, déplacé la STFT vers Accelerate et construit une table de mixage multipiste avec export en WAV et M4A. J'ai publié MythLog sur le Mac App Store : les événements système enregistrés dans un journal en ajout seul chaîné par HMAC-SHA256, entièrement en local. J'ai développé MythLog Pro (bientôt disponible), une app Mac et son compagnon iPhone qui gardent synchronisé un journal chiffré de bout en bout via l'iCloud de l'utilisateur, avec des clés signées par la Secure Enclave ; j'ai mis en place moi-même la distribution directe avec Developer ID, hardened runtime, notarisation et un service de licences sur Vapor. J'ai développé Los Cuentos de Zaza, une app de lecture pour enfants en Flutter pour Android (bientôt disponible) : j'ai conçu le format de livre en JSON, l'outil qui sert à créer les livres et l'app de lecture. J'ai intégré l'IA et des workflows d'agents dans des apps et des outils en production (Claude, OpenAI, xAI, Ollama), et je me suis formé au framework Foundation Models d'Apple. Je conçois et j'exploite aussi After Dark Stories, un produit web en production sur Swift côté serveur. J'ai exploré par la pratique l'informatique spatiale avec visionOS, en m'appuyant sur mon expérience de SwiftUI.";
+"exp1_desc" = "J'ai conçu, développé et publié Sideshore sur l'App Store : une app de prévisions de vent et de stations en direct sur iPhone, iPad et Mac depuis une seule cible SwiftUI native, avec un package Swift maison qui gère tout le réseau sur l'appareil (fusion des requêtes, limitation de débit, nouvelles tentatives, cache disque pour le hors-ligne). Tous les calculs de vent se font sur l'appareil, sans service intermédiaire. J'ai développé et publié en open source Zhen, un scanner réseau natif pour macOS écrit entièrement en Swift 6 : le moteur, la ligne de commande et un helper privilégié dans un seul package Swift, une app SwiftUI notarisée par-dessus, et une étude de mesure pré-enregistrée derrière son modèle de temporisation. J'ai développé et publié en open source SoundView, un séparateur de stems sur l'appareil pour iPhone, iPad et Mac : j'ai converti en Core ML les quatre modèles Demucs affinés de Meta, déplacé la STFT vers Accelerate et construit une table de mixage multipiste avec export en WAV et M4A. J'ai publié MythLog sur le Mac App Store : les événements système enregistrés dans un journal en ajout seul chaîné par HMAC-SHA256, entièrement en local. J'ai développé MythLog Pro (bientôt disponible), une app Mac et son compagnon iPhone qui gardent synchronisé un journal chiffré de bout en bout via l'iCloud de l'utilisateur, avec des clés signées par la Secure Enclave ; j'ai mis en place moi-même la distribution directe avec Developer ID, hardened runtime, notarisation et un service de licences sur Vapor. J'ai développé Los Cuentos de Zaza, une app de lecture pour enfants en Flutter pour Android (bientôt disponible) : j'ai conçu le format de livre en JSON, l'outil qui sert à créer les livres et l'app de lecture. J'ai intégré l'IA et des workflows d'agents dans des apps et des outils en production (Claude, OpenAI, xAI, Ollama), et je me suis formé au framework Foundation Models d'Apple. J'ai exploré par la pratique l'informatique spatiale avec visionOS, en m'appuyant sur mon expérience de SwiftUI.";
+"exp1_highlights" = "J'ai conçu, développé et publié Sideshore sur l'App Store : iPhone, iPad et Mac depuis une seule cible SwiftUI native.|J'ai développé et publié en open source Zhen et SoundView, et publié MythLog sur le Mac App Store.";
 
 "exp2_role" = "Ingénieur Full Stack Senior (orienté iOS)";
 "exp2_company" = "Alaska Airlines, en mission via Affirma Consulting";
 "exp2_meta" = "déc. 2023 – nov. 2024";
 "exp2_desc" = "J'ai travaillé sur le logiciel iPad des bornes libre-service d'étiquettes bagages d'Alaska, environ 330 bornes réparties dans 79 aéroports à travers les États-Unis. J'ai joué un rôle clé dans l'adoption de l'a11y au sein de l'équipe, en défendant SwiftUI. J'ai fait fonctionner le clavier d'assistance Storm Interface avec VoiceOver : le clavier transmet l'audio de VoiceOver, et j'ai associé ses touches à des entrées clavier pour piloter la navigation et la synthèse vocale. J'ai travaillé sur la couche réseau local de la borne, l'iPad gérant les connexions TCP avec le boîtier du scanner Aila et avec l'imprimante d'étiquettes bagages. J'ai implémenté de bout en bout la lecture MRZ des passeports sur le matériel Aila. J'ai développé des fonctionnalités autour du parc d'iPads des bornes, géré par MDM. J'ai maintenu d'anciennes apps sur des frameworks maison de scan de passeports et réalisé de petites tâches backend en Go.";
+"exp2_highlights" = "J'ai travaillé sur le logiciel iPad d'environ 330 bornes libre-service d'étiquettes bagages dans 79 aéroports aux États-Unis.|J'ai fait fonctionner le clavier d'assistance Storm Interface avec VoiceOver.|J'ai implémenté de bout en bout la lecture MRZ des passeports sur le matériel Aila.";
 
 "exp3_role" = "Ingénieur iOS Senior";
 "exp3_company" = "Peek.com";
 "exp3_meta" = "août 2021 – août 2023";
 "exp3_desc" = "J'ai pris en charge de bout en bout les fonctionnalités qui m'étaient confiées : j'ai rédigé la documentation, je les ai développées avec d'autres ingénieurs, alignées avec le design, livrées avec le PM et testées avec la QA. J'ai construit la grille des réservations : une vue en lignes et en colonnes entièrement dynamique, pilotée par le serveur et rendue en temps réel, qui gère jusqu'à 10 000 réservations sans sacrifier les ombres ni les animations, et aujourd'hui utilisée à travers les États-Unis. J'ai optimisé des listes dynamiques de plus de 10 000 éléments. J'ai migré des parties d'une app de marketplace vieille de dix ans vers SwiftUI dans le cadre de sa migration progressive, sur une base MVVM, Clean Architecture et Coordinators. J'ai écrit des tests d'interface automatisés (Robot Pattern + XCUITest) et travaillé sur le pipeline CI/CD GitHub Actions. J'ai intégré GraphQL et connecté du matériel de terminaux Wi-Fi à l'app. J'ai travaillé avec la couche de synchronisation des données de l'app : Realm sur l'appareil, cohérent avec le backend, RxSwift côté UI.";
+"exp3_highlights" = "J'ai construit la grille des réservations : pilotée par le serveur, rendue en temps réel, jusqu'à 10 000 réservations.|J'ai migré vers SwiftUI des parties d'une app de marketplace vieille de dix ans.";
 
 "exp4_role" = "Cofondateur et Ingénieur logiciel";
 "exp4_company" = "Xplain.mx";
 "exp4_meta" = "août 2020 – août 2021";
 "exp4_desc" = "J'ai dirigé et accompagné des ingénieurs dans une équipe d'environ trois personnes, plus des stagiaires, et fixé la direction technique. J'ai cofondé l'entreprise avec des amis : un produit 100 % Swift (backend Vapor, front end iOS et bibliothèques Swift partagées entre les deux), avec deux apps iOS en production en SwiftUI et UIKit et des flux de paiement sécurisés via Stripe.";
+"exp4_highlights" = "J'ai dirigé et accompagné des ingénieurs dans une équipe d'environ trois personnes, plus des stagiaires, sur un produit 100 % Swift.|Nous avons livré deux apps iOS en production en SwiftUI et UIKit avec paiements Stripe.";
 
 "exp5_role" = "Stagiaire ingénieur Full Stack (orienté iOS)";
 "exp5_company" = "Sunwise";
 "exp5_meta" = "juin 2019 – août 2020";
 "exp5_desc" = "ERP pour la filière solaire, avec des apps web, iOS et Android : d'abord côté backend, à maintenir l'API en Python et Django, puis sur l'app iOS, où j'ai ajouté l'import de PDF via la feuille de partage d'iOS et créé des graphiques de valeurs électriques et financières.";
+"exp5_highlights" = "J'ai maintenu l'API Django, puis ajouté l'import de PDF et les graphiques à l'app iOS.";
 
 "exp6_role" = "Stagiaire ingénieur iOS";
 "exp6_company" = "DaCodes";
 "exp6_meta" = "août 2018 – juin 2019";
 "exp6_desc" = "Premier poste : apps iOS en Swift et UIKit pour plusieurs clients de l'agence, dont Baspul, un réseau social de quartier à Mérida, et une app de suivi alimentaire, en équipe avec le backend, le design et le produit.";
+"exp6_highlights" = "J'ai développé des apps iOS en Swift et UIKit pour plusieurs clients de l'agence.";
 
 // Travaux sélectionnés
 "work_heading" = "Projets sélectionnés";
 "other_heading" = "Autres projets";
-"link_appstore_suffix" = "sur l'App Store →";
-"link_github_suffix" = "sur GitHub →";
-"link_site_prefix" = "Visiter";
-"link_site_suffix" = "→";
 "link_short_appstore" = "App Store";
-"link_short_github" = "GitHub";
 "link_short_site" = "Site web";
 
 "p8_tags" = "macOS · Swift 6 · Open Source";
@@ -130,13 +130,10 @@
 "p9_name" = "jc-root.xyz";
 "p9_line" = "Ce site personnel accessible et trilingue, open source.";
 
-"p6_name" = "After Dark Stories";
-"p6_line" = "Studio de fiction bâti sur Swift côté serveur.";
 
 "p7_tags" = "iOS · iPadOS · macOS · Android";
 "p7_name" = "Sideshore";
 "p7_desc" = "App de prévisions de vent et de stations en direct pour tous les sports de vent : elle place plusieurs modèles de prévision à côté des relevés des stations en direct et donne à chaque spot enregistré un verdict GO, MARGINAL ou NO à partir de règles lisibles pour les rafales, les orages et l'angle du vent par rapport au rivage. Une interface SwiftUI partagée entre iPhone, iPad et Mac, avec le vent animé en particules sur MapKit et des couches d'éclairs, de radar et d'orages. Son pipeline de données et de prévisions est un package Swift maison bâti sur des acteurs et async/await, avec fusion des requêtes, limitation de débit, nouvelles tentatives et cache disque pour que l'app s'ouvre hors ligne. Publiée sur l'App Store, avec des alertes testées sur les 30 derniers jours.";
-"p7_image_alt" = "Bannière de Sideshore : trois écrans d'iPhone, la liste de session, la prévision d'un spot et la carte du vent";
 
 "p14_name" = "MoodFlow";
 "p14_line" = "Suivi de l'humeur en un geste pour iPhone et iPad, conçu en SwiftUI, avec un widget pour l'écran d'accueil.";
@@ -147,7 +144,6 @@
 "p2_tags" = "macOS · Swift 6 · SwiftUI";
 "p2_name" = "MythLog";
 "p2_desc" = "App Mac fondée sur le consentement qui enregistre les événements système (veille et réveil, verrouillage de l'écran, lancement d'apps, modifications de fichiers surveillés, événements personnalisés en CLI) dans un journal en ajout seul chaîné par HMAC-SHA256. Swift 6 avec la concurrence stricte complète, et une chronologie SwiftUI en direct de chaque journée. Entièrement local, sans compte ni analytique, sur macOS 14 et versions ultérieures. Publiée sur le Mac App Store ; MythLog Pro, avec une app compagnon pour iPhone qui garde une copie chiffrée de bout en bout du journal dans le propre iCloud de l'utilisateur, arrive bientôt.";
-"p2_image_alt" = "Bannière de MythLog : le slogan « Know what happened while you were away » à côté de la chronologie d'une journée dans l'app Mac";
 
 "p3_name" = "iCalendarKit";
 "p3_line" = "Encodeur iCalendar en Swift ; co-mainteneur et contributeur.";
@@ -157,6 +153,64 @@
 
 "p13_name" = "Musée Rodin Companion";
 "p13_line" = "Guide de musée open source : SwiftUI pour iPhone et iPad, Kotlin et Jetpack Compose pour Android.";
+
+// The shelf: every project on the home page (shelfApps in lib/projects.mjs).
+// p15 to p17 are on the shelf only; the CV does not print them.
+"shelf_label" = "Tous les projets";
+"link_short_repo" = "Code";
+"link_short_macappstore" = "Mac App Store";
+"soon" = "Bientôt disponible";
+"also_lead" = "Aussi en open source :";
+"also_role" = "un package Swift que je co-maintiens, et";
+"also_site" = "le code de ce site";
+
+"p7_short" = "Vous dit si le vent vaut le déplacement.";
+"p7_shot_alt" = "Sideshore sur deux iPhone : la liste de session et la carte du vent";
+"p7_devices" = "iPhone · iPad · Mac";
+
+"p12_short" = "Sépare une chanson en voix, batterie, basse et le reste, sur votre appareil.";
+"p12_shot_alt" = "SoundView sur Mac : une chanson séparée en stems";
+"p12_devices" = "iPhone · iPad · Mac";
+
+"p2_short" = "Montre ce qui s'est passé sur votre Mac en votre absence.";
+"p2_shot_alt" = "MythLog sur Mac : une semaine d'événements système";
+"p2_devices" = "Mac";
+
+"p8_short" = "Trouve chaque appareil de votre réseau, et le dit quand il ne peut pas en nommer un.";
+"p8_shot_alt" = "Zhen sur Mac : la liste des appareils du réseau";
+"p8_devices" = "Mac";
+
+"p14_short" = "Suivi de l'humeur en un geste, avec un widget pour l'écran d'accueil.";
+"p14_shot_alt" = "MoodFlow sur deux iPhone : le mois et une journée";
+"p14_devices" = "iPhone · iPad";
+
+"p15_name" = "Dyslexify";
+"p15_short" = "Réglez la page selon votre façon de lire, ou faites-la lire à voix haute.";
+"p15_shot_alt" = "Dyslexify sur deux iPhone : le lecteur et la lecture à voix haute";
+"p15_devices" = "iPhone · iPad · Mac";
+
+"p1_short" = "Comptez tout, un geste à la fois.";
+"p1_shot_alt" = "Tapper Counters sur deux iPhone : tous les compteurs, et un compteur en plein écran";
+"p1_devices" = "iPhone";
+
+"p4_short" = "Convertit un nombre d'une base à l'autre. Sur l'App Store depuis 2018.";
+"p4_shot_alt" = "iBase sur deux iPhone : 2026 dans toutes les bases, et un nombre saisi en hexadécimal";
+"p4_devices" = "iPhone";
+
+"p16_name" = "Perch";
+"p16_short" = "Assistant de calendrier pour le Mac.";
+"p16_shot_alt" = "Perch sur le Mac : la fenêtre d'activité et le panneau de la barre des menus";
+"p16_devices" = "Mac";
+
+"p17_name" = "spruegen";
+"p17_short" = "Crée des arbres de coulée pour bagues de joaillerie, à partir d'un modèle 3D.";
+"p17_shot_alt" = "spruegen : une bague ajourée sur son arbre de coulée avec évents, en 3D";
+"p17_devices" = "Ordinateur";
+
+"p13_short" = "Un guide de musée pour iPhone, iPad et Android.";
+"p13_shot_alt" = "Musée Rodin Companion sur deux iPhone : la liste des parcours, et la première étape de l'un d'eux";
+"p13_devices" = "iPhone · iPad · Android";
+
 
 // Formation
 "edu_heading" = "Formation";
@@ -221,7 +275,6 @@
 
 // Contact
 "cta_heading" = "Vous construisez quelque chose pour les plateformes Apple ?";
-"cta_all_links" = "Tous les liens de contact";
 
 // Pied de page
 "footer_name" = "Juan Carlos Estévez Rodríguez";

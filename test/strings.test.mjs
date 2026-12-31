@@ -32,7 +32,7 @@ test("Every locale keeps full key parity with EN, with non-empty values", () => 
    key can hide from the test below. */
 const DYNAMIC_KEY_PATTERNS = [
     // content.mjs builds these for each row of the work history.
-    /^exp[0-9]+_(role|company|meta|desc)$/,
+    /^exp[0-9]+_(role|company|meta|desc|highlights)$/,
     // education.mjs builds these for each degree, credential, event and language.
     /^deg[0-9]+_(title|dates|school|mode|note|status)$/,
     /^cred[0-9]+_(type|title|issuer|dates|note)$/,

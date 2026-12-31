@@ -4,11 +4,11 @@
  * Two failures these tests exist to catch. One is mundane and expensive: a date
  * or a project updated on jc-root.xyz, a PDF still saying the old thing, and
  * nobody noticing until someone reads both. The other is how that starts: a
- * second, hand-written layout of the CV that every site change has to be
- * repeated in. The CV is laid out for paper (its own section order, bullets,
- * one-line credentials, short dates) by the same function that lays out the
- * page, and these tests hold it to the page's facts: every section, role,
- * sentence, project, link, credential, skill and language the page shows.
+ * second, hand-written copy of the CV that every site change has to be
+ * remembered in. The CV and the pages are laid out by their own functions over
+ * one render context (lib/content.mjs), and these tests hold the CV to the
+ * pages' facts: every section, role, sentence, project, credential, skill and
+ * language they show, with the few exceptions named here.
  */
 
 import assert from "node:assert/strict";
@@ -33,8 +33,8 @@ import {
 import { cachePolicyForPath } from "../lib/cache-policy.mjs";
 import { cv } from "../lib/cv-template.mjs";
 import { esc } from "../lib/html.mjs";
-import { projectCards, projectLinks } from "../lib/projects.mjs";
-import { homePath, loadCatalog, LOCALES } from "../lib/strings.mjs";
+import { openSource, projectCards, projectLinks, shelfApps } from "../lib/projects.mjs";
+import { experiencePath, homePath, loadCatalog, LOCALES } from "../lib/strings.mjs";
 import { heroIdentity, PRINT_SECTION_ORDER } from "../lib/templates.mjs";
 
 const catalog = loadCatalog(STRINGS_DIR);
@@ -44,8 +44,10 @@ const { cvPath } = loadConfig({ publicDirectory: null, env: {} });
 let outDir;
 /** Rendered CV markup by locale. */
 let renders;
-/** The site's rendered page by locale: what the CV is held to. */
-let pages;
+/** The site's rendered pages by locale, home and Experience: what the CV is
+    held to. */
+let homes;
+let experiences;
 /** The default locale's render: the one the locale-agnostic checks read. */
 let html;
 
@@ -62,10 +64,12 @@ before(() => {
 
     const siteDir = join(outDir, "site");
     build(siteDir, { env: {} });
-    pages = Object.fromEntries(LOCALES.map((locale) => [
+    const readPages = (pathFor) => Object.fromEntries(LOCALES.map((locale) => [
         locale,
-        readFileSync(join(siteDir, homePath(locale), "index.html"), "utf8"),
+        readFileSync(join(siteDir, pathFor(locale), "index.html"), "utf8"),
     ]));
+    homes = readPages(homePath);
+    experiences = readPages(experiencePath);
 });
 
 after(() => {
@@ -91,7 +95,7 @@ test("The site's catalog is the only catalog", () => {
 });
 
 /** Each `<section>` a render holds, by id, in order. */
-const sectionsOf = (markup) => [...markup.matchAll(/<section[^>]* id="([^"]+)">[\s\S]*?<\/section>/g)]
+const sectionsOf = (markup) => [...markup.matchAll(/<section[^>]* id="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)]
     .map((match) => ({ id: match[1], markup: match[0] }));
 
 /** The render context the CV for `locale` was built from. */
@@ -105,16 +109,16 @@ const contextFor = (locale) => buildPageContext({
 const textsOf = (markup, className) =>
     [...markup.matchAll(new RegExp(`class="${className}">([^<]*)<`, "g"))].map((match) => match[1]);
 
-/* The contact section is the page's one section with nothing to print. Every
-   other section of the page is on the CV, in the CV's order: About, Skills,
+/* The contact section is the one section with nothing to print. Every other
+   section of both pages is on the CV, in the CV's order: About, Skills,
    Experience, Selected Work, Education, Diplomas & Certifications, Languages.
-   A section added to the page and missing from that list still prints, after
-   them; this is what fails if one is dropped instead. */
+   This is what fails when a section is added to a page and not to the CV. */
 test("The CV prints every section the page has, in the CV's order", () => {
     for (const [locale, out] of Object.entries(renders)) {
         assert.ok(out.includes(`<html lang="${locale}">`));
 
-        const onPage = sectionsOf(pages[locale]).map((section) => section.id).filter((id) => id !== "contact");
+        const onPage = [homes, experiences]
+            .flatMap((pages) => sectionsOf(pages[locale])).map((section) => section.id).filter((id) => id !== "contact");
         const onCV = sectionsOf(out).map((section) => section.id);
         assert.ok(onPage.length >= 7, `${locale}: only ${onPage.length} sections found on the page`);
         const expected = [...PRINT_SECTION_ORDER, ...onPage.filter((id) => !PRINT_SECTION_ORDER.includes(id))];
@@ -143,28 +147,28 @@ test("Every role prints with its dates and company, its description as one bulle
     }
 });
 
-/* About closes with its personal sentences on the page and on the CV alike:
-   a paragraph on paper, and on the page the same sentences as bullets, then
-   the weekend sentence, which is the page's alone. */
+/* About is a paragraph on paper, closing with its personal sentences. On the
+   Experience page those come first, as bullets, with the weekend sentence,
+   which is the page's alone; the rest is behind the details button. */
 test("About prints with its personal sentences, as on the page", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const t = catalog[locale];
         const text = `${t.about_body} ${t.about_personal}`;
         assert.ok(out.includes(`<p class="about-body">${esc(text)}</p>`), `${locale}: the CV's About is not the page's`);
         assert.ok(!out.includes(esc(t.about_weekend)), `${locale}: the CV prints the weekend sentence`);
-        const pageText = `${text} ${t.about_weekend}`;
-        const bullets = sentences(pageText);
-        assert.equal(bullets.join(" "), pageText, `${locale}: About does not split into its own words`);
-        const list = `<ul class="about-bullets">${bullets.map((b) => `\n                        <li>${esc(b)}</li>`).join("")}`;
-        assert.ok(pages[locale].includes(list), `${locale}: the page's About is not its sentences as bullets`);
-        for (const sentence of sentences(t.about_personal)) {
-            assert.ok(pages[locale].includes(`<li>${esc(sentence)}</li>`), `${locale}: the page lost About's personal sentences`);
+        const about = sectionsOf(experiences[locale]).find((section) => section.id === "about").markup;
+        const [open, folded] = about.split('<details class="more">');
+        for (const [part, copy] of [[open, `${t.about_personal} ${t.about_weekend}`], [folded, t.about_body]]) {
+            const bullets = sentences(copy);
+            assert.equal(bullets.join(" "), copy, `${locale}: About does not split into its own words`);
+            assert.deepEqual([...part.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]), bullets.map(esc),
+                `${locale}: the page's About is not its sentences as bullets`);
         }
         // Availability ends at itself on paper; the citizenship is in the header.
         assert.ok(out.includes(`<p class="about-availability">${esc(t.about_availability)}</p>`),
             `${locale}: the CV's availability line is not just the availability sentence`);
-        assert.ok(pages[locale].includes(
-            `<p class="about-availability">${esc(t.about_availability)} ${esc(t.about_citizenship)}</p>`),
+        assert.ok(experiences[locale].includes(
+            `<p class="xp-intro">${esc(t.hero_role)}. ${esc(t.about_availability)} ${esc(t.about_citizenship)}</p>`),
             `${locale}: the page lost the citizenship sentence`);
     }
 });
@@ -215,7 +219,7 @@ test("Every credential and event prints as one line with its link and without it
                     `${locale}: ${credential.title} link missing from its line`);
             }
             if (credential.note) {
-                assert.ok(pages[locale].includes(esc(credential.note)), `${locale}: the page lost ${credential.title}'s note`);
+                assert.ok(experiences[locale].includes(esc(credential.note)), `${locale}: the page lost ${credential.title}'s note`);
             }
         }
     }
@@ -264,17 +268,20 @@ test("Every degree, skill and language the page shows is on the CV", () => {
     }
 });
 
-/* The header is the page's hero facts, with the address on the citizenship
-   line. The page keeps it out of the hero: its address is in the contact
-   section, which the CV leaves out. */
-test("The CV header carries the address on the citizenship line; the page's hero does not", () => {
+/* The address is on the CV's citizenship line. The pages keep it out of their
+   headers: theirs is in the contact section, which the CV leaves out. */
+test("The CV header carries the address on the citizenship line; the pages' headers do not", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const ctx = contextFor(locale);
         assert.ok(out.includes(heroIdentity(ctx, { email: EMAIL })), `${locale}: the CV lacks the hero's facts`);
         assert.ok(out.includes(`<p class="hero-status">${esc(ctx.t.hero_status)} · <a href="mailto:${EMAIL}">${EMAIL}</a></p>`),
             `${locale}: the address is not on the citizenship line`);
-        assert.ok(pages[locale].includes(heroIdentity(ctx)), `${locale}: the page lacks the hero's facts`);
-        assert.ok(!pages[locale].includes(heroIdentity(ctx, { email: EMAIL })), `${locale}: the page's hero shows the address`);
+        for (const page of [homes[locale], experiences[locale]]) {
+            const header = page.match(/<header class="hero[^"]*" id="top">([\s\S]*?)<\/header>/)[1];
+            assert.ok(header.includes(esc(ctx.t.hero_role)), `${locale}: a page's header lacks the role`);
+            assert.ok(!header.includes(EMAIL), `${locale}: a page's header shows the address`);
+        }
+        assert.ok(homes[locale].includes(`<h1 class="hero-name">${esc(ctx.t.hero_name)}</h1>`), `${locale}: the home page lacks the name`);
     }
 });
 
@@ -307,61 +314,58 @@ test("A row added to the catalog alone reaches the CV", () => {
     }
 });
 
-/* A project added to the site must reach the PDF without a second edit, and
-   a catalog project with no entry is one neither render target would show.
-   Both lists, selected then other, are on the page and the CV, in the site's
-   order, with every link: worded on the page, the address on paper. */
-test("The page and the CV list every project, in the site's order, with every link", () => {
-    for (const [locale, out] of Object.entries(renders)) {
-        const { selected, other } = projectCards(resolver(catalog[locale]));
-        assert.equal(selected.length + other.length, catalogProjects(catalog[locale]).length,
-            `${locale}: projects in the catalog with no entry, or entries with no copy`);
+/* On the shelf and not on the CV, by code: small or unreleased. The other way
+   round, Los Cuentos de Zaza (p11) is in the CV and in Experience's text only,
+   and iCalendarKit and this site (p3, p9) are the home page's "Also in the
+   open" line. A project added to one list and forgotten on the other fails
+   here until it is added there too, or named here. */
+const SHELF_ONLY = ["p15", "p16", "p17"];
+const NOT_ON_SHELF = ["p3", "p9", "p11"];
 
-        for (const [target, html] of [["CV", out], ["page", pages[locale]]]) {
-            let cursor = 0;
-            const names = [
-                ...selected.map((card) => `<h3 class="card-title">${esc(card.name)}</h3>`),
-                ...other.map((card) => `<span class="other-name">${esc(card.name)}</span>`),
-            ];
-            names.forEach((name, i) => {
-                const at = html.indexOf(name, cursor);
-                assert.ok(at > cursor, `${locale} ${target} lacks project ${i + 1}, or shows it out of site order`);
-                cursor = at;
-            });
-            for (const card of [...selected, ...other]) {
-                for (const { url } of projectLinks(card)) {
-                    const link = target === "CV" ? `href="${esc(url)}" rel="noopener">${esc(displayURL(url))}</a>` : `href="${esc(url)}"`;
-                    assert.ok(html.includes(link), `${locale} ${target} lacks the ${card.name} link ${url}`);
-                }
+/* Every project in the catalog is on the CV, in its order and with every
+   link, or on the shelf, or both. (The shelf's own markup is checked in
+   build.test.mjs.) */
+test("The CV and the shelf list every project, the CV in order and with every link", () => {
+    for (const [locale, out] of Object.entries(renders)) {
+        const s = resolver(catalog[locale]);
+        const { selected, other } = projectCards(s);
+        const names = (codes) => codes.map((code) => s(`${code}_name`)).sort();
+        const codes = catalogProjects(catalog[locale]);
+        assert.deepEqual([...selected, ...other].map((card) => card.name).sort(),
+            names(codes.filter((code) => !SHELF_ONLY.includes(code))),
+            `${locale}: projects in the catalog missing from the CV`);
+        assert.deepEqual(shelfApps(s).map((app) => app.name).sort(),
+            names(codes.filter((code) => !NOT_ON_SHELF.includes(code))),
+            `${locale}: projects in the catalog missing from the shelf`);
+        for (const { url } of Object.values(openSource(s))) {
+            assert.ok(homes[locale].includes(`href="${esc(url)}"`), `${locale}: the home page does not link ${url}`);
+        }
+
+        let cursor = 0;
+        [
+            ...selected.map((card) => `<h3 class="card-title">${esc(card.name)}</h3>`),
+            ...other.map((card) => `<span class="other-name">${esc(card.name)}</span>`),
+        ].forEach((name, i) => {
+            const at = out.indexOf(name, cursor);
+            assert.ok(at > cursor, `${locale}: the CV lacks project ${i + 1}, or prints it out of order`);
+            cursor = at;
+        });
+        for (const card of [...selected, ...other]) {
+            for (const { url } of projectLinks(card)) {
+                assert.ok(out.includes(`href="${esc(url)}" rel="noopener">${esc(displayURL(url))}</a>`),
+                    `${locale}: the CV lacks the ${card.name} link ${url}`);
             }
         }
     }
 });
 
-/* A project's screenshot closes its card on the page, with its own alt text,
-   and never prints: the CV stays text. */
-test("A project screenshot ends its card on the page and is off the CV", () => {
+/* The CV stays text: no picture, and nothing written for the shelf alone. */
+test("The CV prints no picture and no project that is the shelf's alone", () => {
     for (const [locale, out] of Object.entries(renders)) {
-        const cards = projectCards(resolver(catalog[locale])).selected;
-        const withImage = cards.filter((card) => card.image);
-        assert.ok(withImage.length > 0, `${locale}: expected some cards to have a screenshot`);
-        const articles = [...pages[locale].matchAll(/<article class="card-project">([\s\S]*?)<\/article>/g)]
-            .map((m) => m[1]);
-        assert.equal(articles.length, cards.length, `${locale}: one article per card`);
-        cards.forEach((card, i) => {
-            const images = articles[i].match(/<img class="card-image"[^>]*>/g) ?? [];
-            if (!card.image) {
-                assert.equal(images.length, 0, `${locale}: ${card.name} shows a screenshot it does not have`);
-                return;
-            }
-            assert.equal(images.length, 1, `${locale}: ${card.name} lacks its screenshot`);
-            assert.ok(card.imageAlt && card.imageAlt.trim() && card.imageAlt !== `${card.image}`,
-                `${locale}: ${card.name}'s screenshot has no alt text`);
-            assert.ok(images[0].includes(`alt="${esc(card.imageAlt)}"`), `${locale}: ${card.name}'s alt text`);
-            assert.ok(images[0].includes(`src="${esc(card.image)}?v=`), `${locale}: ${card.name}'s src`);
-            assert.ok(articles[i].trimEnd().endsWith(images[0]), `${locale}: ${card.name}'s screenshot is not last`);
-        });
-        assert.ok(!out.includes("card-image"), `${locale}: the CV prints a project screenshot`);
+        assert.ok(!out.includes("<img"), `${locale}: the CV prints a picture`);
+        for (const code of SHELF_ONLY) {
+            assert.ok(!out.includes(esc(catalog[locale][`${code}_short`])), `${locale}: the CV prints ${code}`);
+        }
     }
 });
 
@@ -555,7 +559,8 @@ test("Each committed CV PDF was printed from the current CV", () => {
 test("Each page links its CV stamped with a hash of the CV it will download", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const href = `href="${cvPathFor(locale, cvPath)}?v=${cvVersion(out)}"`;
-        assert.ok(pages[locale].includes(href), `${locale}: the page does not link ${href}`);
+        assert.ok(homes[locale].includes(href), `${locale}: the home page does not link ${href}`);
+        assert.ok(experiences[locale].includes(href), `${locale}: Experience does not link ${href}`);
     }
     assert.match(cvVersion("x"), /^[0-9a-f]{12}$/);
 });
