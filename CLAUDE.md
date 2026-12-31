@@ -1,17 +1,18 @@
 # jc-root.xyz: agent rules.
 
-- The site is two pages in three locales: home (`/`, the shelf of projects) and Experience
+- The site is two pages in three locales: home (`/`, the shelf of apps and the open source list) and Experience
   (`/experience/`, everything about the person). `home` and `experience` in
   `lib/templates.mjs` share the bar, the contact section and the footer.
 - Site copy lives in `site/strings/{en,es,fr}.strings`; the pages, meta tags, JSON-LD and
   the CV PDF are generated from it. Change copy there, in all three locales.
-- Projects are two lists in `lib/projects.mjs`: `shelfApps` (the home page) and
-  `projectCards` (the CV). A new project goes in both, or in the exceptions
+- Projects are in `lib/projects.mjs`: `shelfApps` (the home page's apps, "Coming soon"
+  while they have no links), `openSource` (public code with no store page, listed under
+  them) and `projectCards` (the CV). A new project goes on the home page and the CV, or in the exceptions
   `test/cv.test.mjs` names. Each shelf entry needs `<slug>.webp` (2400x1500) and
   `<slug>-icon.webp` (512x512) in `site/public/icons/projects/`.
 - `site/public/llms.txt` is the exception: hand-written, served as-is. Whenever a plan or
   task changes copy it mirrors (summary/About, specialties, citizenship or languages,
-  Selected and Other projects, the rest of the shelf: names, order, descriptions or links), include the matching llms.txt
+  Selected and Other projects, the rest of the home page: names, order, descriptions or links), include the matching llms.txt
   update in the plan and the same change. `test/llms.test.mjs` checks project names and
   order, and copy retired from the site; add a phrase to its `RETIRED` list when you
   remove a claim from the site.

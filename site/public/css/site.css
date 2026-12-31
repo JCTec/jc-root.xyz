@@ -416,6 +416,15 @@ a:hover {
     color: var(--jc-accent);
 }
 
+/* "Coming soon", under the name of an app that is not out yet. */
+.shelf-tag {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--jc-muted);
+}
+
 .shelf-app[aria-current]::before {
     border-color: var(--jc-accent);
 }
@@ -505,10 +514,70 @@ a:hover {
     color: var(--jc-accent);
 }
 
-.also {
-    font-size: 1rem;
-    line-height: 1.6;
+/* ---- open source ----------------------------------------------------- */
+
+.open {
+    margin-top: 1.5rem;
+}
+
+.open-heading {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.open-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.open-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--jc-edge);
+    overflow-wrap: break-word;
+}
+
+.open-name {
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+.open-text {
+    line-height: 1.45;
+    color: var(--jc-soft);
+}
+
+.open-devices {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
     color: var(--jc-muted);
+}
+
+.open-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+}
+
+.open-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+@media (min-width: 768px) {
+    .open-item {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+        align-items: baseline;
+    }
+
+    .open-links {
+        justify-content: flex-end;
+    }
 }
 
 /* ---- experience ------------------------------------------------------ */

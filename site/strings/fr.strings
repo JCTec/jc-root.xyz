@@ -155,21 +155,20 @@
 "p13_line" = "Guide de musée open source : SwiftUI pour iPhone et iPad, Kotlin et Jetpack Compose pour Android.";
 
 // The shelf: every project on the home page (shelfApps in lib/projects.mjs).
-// p15 to p17 are on the shelf only; the CV does not print them.
-"shelf_label" = "Tous les projets";
+// p15 to p20 are on the home page only; the CV does not print them.
+"shelf_label" = "Applications";
+"open_heading" = "Open source";
 "link_short_repo" = "Code";
 "link_short_macappstore" = "Mac App Store";
 "soon" = "Bientôt disponible";
-"also_lead" = "Aussi en open source :";
-"also_role" = "un package Swift que je co-maintiens, et";
-"also_site" = "le code de ce site";
+// Under an icon, about 78px wide on a phone: one short word, or two.
+"soon_short" = "Bientôt";
 
 "p7_short" = "Vous dit si le vent vaut le déplacement.";
 "p7_shot_alt" = "Sideshore sur deux iPhone : la liste de session et la carte du vent";
 "p7_devices" = "iPhone · iPad · Mac";
 
 "p12_short" = "Sépare une chanson en voix, batterie, basse et le reste, sur votre appareil.";
-"p12_shot_alt" = "SoundView sur Mac : une chanson séparée en stems";
 "p12_devices" = "iPhone · iPad · Mac";
 
 "p2_short" = "Montre ce qui s'est passé sur votre Mac en votre absence.";
@@ -177,7 +176,6 @@
 "p2_devices" = "Mac";
 
 "p8_short" = "Trouve chaque appareil de votre réseau, et le dit quand il ne peut pas en nommer un.";
-"p8_shot_alt" = "Zhen sur Mac : la liste des appareils du réseau";
 "p8_devices" = "Mac";
 
 "p14_short" = "Suivi de l'humeur en un geste, avec un widget pour l'écran d'accueil.";
@@ -204,12 +202,31 @@
 
 "p17_name" = "spruegen";
 "p17_short" = "Crée des arbres de coulée pour bagues de joaillerie, à partir d'un modèle 3D.";
-"p17_shot_alt" = "spruegen : une bague ajourée sur son arbre de coulée avec évents, en 3D";
 "p17_devices" = "Ordinateur";
 
 "p13_short" = "Un guide de musée pour iPhone, iPad et Android.";
-"p13_shot_alt" = "Musée Rodin Companion sur deux iPhone : la liste des parcours, et la première étape de l'un d'eux";
 "p13_devices" = "iPhone · iPad · Android";
+
+"p3_short" = "Package Swift qui crée des fichiers iCalendar. Je participe à sa maintenance.";
+"p3_devices" = "Package Swift";
+
+"p9_short" = "Le code de ce site, en trois langues et sans dépendances.";
+"p9_devices" = "Web";
+
+"p18_name" = "Rootwater";
+"p18_short" = "Vous dit quelle quantité de chaque nutriment mettre dans votre réservoir hydroponique.";
+"p18_shot_alt" = "Rootwater sur deux iPhone : la dose pour un réservoir de 40 litres et la liste des recettes";
+"p18_devices" = "iPhone · iPad";
+
+"p19_name" = "Songerie";
+"p19_short" = "Un journal de rêves avec des méditations et des siestes autour d'un son court.";
+"p19_shot_alt" = "Songerie sur deux iPhone : une séance de sieste et une page du journal de rêves";
+"p19_devices" = "iPhone · iPad";
+
+"p20_name" = "Pretty Fiction";
+"p20_short" = "Vous posez la scène, l'IA écrit l'histoire.";
+"p20_shot_alt" = "Pretty Fiction sur deux iPhone : l'écran d'accueil et le choix du genre d'une histoire";
+"p20_devices" = "iPhone";
 
 
 // Formation

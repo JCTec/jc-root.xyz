@@ -157,21 +157,20 @@
 "p13_line" = "Open-source museum guide: SwiftUI for iPhone and iPad, Kotlin and Jetpack Compose for Android.";
 
 // The shelf: every project on the home page (shelfApps in lib/projects.mjs).
-// p15 to p17 are on the shelf only; the CV does not print them.
-"shelf_label" = "All projects";
+// p15 to p20 are on the home page only; the CV does not print them.
+"shelf_label" = "Apps";
+"open_heading" = "Open source";
 "link_short_repo" = "Code";
 "link_short_macappstore" = "Mac App Store";
 "soon" = "Coming soon";
-"also_lead" = "Also in the open:";
-"also_role" = "a Swift package I co-maintain, and";
-"also_site" = "the code of this site";
+// Under an icon, about 78px wide on a phone: one short word, or two.
+"soon_short" = "Coming soon";
 
 "p7_short" = "Tells you if the wind is worth the drive.";
 "p7_shot_alt" = "Sideshore on two iPhones: the session list and the wind map";
 "p7_devices" = "iPhone · iPad · Mac";
 
 "p12_short" = "Pulls a song apart into vocals, drums, bass and the rest, on your own device.";
-"p12_shot_alt" = "SoundView on the Mac: a song split into stems";
 "p12_devices" = "iPhone · iPad · Mac";
 
 "p2_short" = "Shows what happened on your Mac while you were away.";
@@ -179,7 +178,6 @@
 "p2_devices" = "Mac";
 
 "p8_short" = "Finds every device on your network, and says so when it can’t name one.";
-"p8_shot_alt" = "Zhen on the Mac: a list of devices on the network";
 "p8_devices" = "Mac";
 
 "p14_short" = "One-tap mood tracker with a Home Screen widget.";
@@ -206,12 +204,31 @@
 
 "p17_name" = "spruegen";
 "p17_short" = "Builds casting trees for jewelry rings, from a 3D model.";
-"p17_shot_alt" = "spruegen: a lattice ring on its casting tree with vents, in 3D";
 "p17_devices" = "Desktop";
 
 "p13_short" = "A museum guide for iPhone, iPad and Android.";
-"p13_shot_alt" = "Musée Rodin Companion on two iPhones: the list of paths, and one path's first stop";
 "p13_devices" = "iPhone · iPad · Android";
+
+"p3_short" = "Swift package that writes iCalendar files. I help maintain it.";
+"p3_devices" = "Swift package";
+
+"p9_short" = "The code of this site, in three languages and with no dependencies.";
+"p9_devices" = "Web";
+
+"p18_name" = "Rootwater";
+"p18_short" = "Tells you how much of each nutrient to put in your hydroponic tank.";
+"p18_shot_alt" = "Rootwater on two iPhones: the dose for a 40-liter tank, and the list of recipes";
+"p18_devices" = "iPhone · iPad";
+
+"p19_name" = "Songerie";
+"p19_short" = "A dream journal with meditations and naps built around one short sound.";
+"p19_shot_alt" = "Songerie on two iPhones: a nap session, and a page of the dream journal";
+"p19_devices" = "iPhone · iPad";
+
+"p20_name" = "Pretty Fiction";
+"p20_short" = "You set the scene, and AI writes the short story.";
+"p20_shot_alt" = "Pretty Fiction on two iPhones: the home screen, and choosing a genre for a story";
+"p20_devices" = "iPhone";
 
 
 // Education

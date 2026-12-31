@@ -314,32 +314,28 @@ test("A row added to the catalog alone reaches the CV", () => {
     }
 });
 
-/* On the shelf and not on the CV, by code: small or unreleased. The other way
-   round, Los Cuentos de Zaza (p11) is in the CV and in Experience's text only,
-   and iCalendarKit and this site (p3, p9) are the home page's "Also in the
-   open" line. A project added to one list and forgotten on the other fails
+/* On the home page (the shelf, or the open source list under it) and not on the
+   CV, by code: small or unreleased. The other way round, Los Cuentos de Zaza
+   (p11) is in the CV and in Experience's text only. A project added to one list and forgotten on the other fails
    here until it is added there too, or named here. */
-const SHELF_ONLY = ["p15", "p16", "p17"];
-const NOT_ON_SHELF = ["p3", "p9", "p11"];
+const HOME_ONLY = ["p15", "p16", "p17", "p18", "p19", "p20"];
+const NOT_ON_HOME = ["p11"];
 
 /* Every project in the catalog is on the CV, in its order and with every
-   link, or on the shelf, or both. (The shelf's own markup is checked in
+   link, or on the home page, or both. (The home page's markup is checked in
    build.test.mjs.) */
-test("The CV and the shelf list every project, the CV in order and with every link", () => {
+test("The CV and the home page list every project, the CV in order and with every link", () => {
     for (const [locale, out] of Object.entries(renders)) {
         const s = resolver(catalog[locale]);
         const { selected, other } = projectCards(s);
         const names = (codes) => codes.map((code) => s(`${code}_name`)).sort();
         const codes = catalogProjects(catalog[locale]);
         assert.deepEqual([...selected, ...other].map((card) => card.name).sort(),
-            names(codes.filter((code) => !SHELF_ONLY.includes(code))),
+            names(codes.filter((code) => !HOME_ONLY.includes(code))),
             `${locale}: projects in the catalog missing from the CV`);
-        assert.deepEqual(shelfApps(s).map((app) => app.name).sort(),
-            names(codes.filter((code) => !NOT_ON_SHELF.includes(code))),
-            `${locale}: projects in the catalog missing from the shelf`);
-        for (const { url } of Object.values(openSource(s))) {
-            assert.ok(homes[locale].includes(`href="${esc(url)}"`), `${locale}: the home page does not link ${url}`);
-        }
+        assert.deepEqual([...shelfApps(s), ...openSource(s)].map((project) => project.name).sort(),
+            names(codes.filter((code) => !NOT_ON_HOME.includes(code))),
+            `${locale}: projects in the catalog missing from the home page`);
 
         let cursor = 0;
         [
@@ -359,11 +355,11 @@ test("The CV and the shelf list every project, the CV in order and with every li
     }
 });
 
-/* The CV stays text: no picture, and nothing written for the shelf alone. */
-test("The CV prints no picture and no project that is the shelf's alone", () => {
+/* The CV stays text: no picture, and nothing written for the home page alone. */
+test("The CV prints no picture and no project that is the home page's alone", () => {
     for (const [locale, out] of Object.entries(renders)) {
         assert.ok(!out.includes("<img"), `${locale}: the CV prints a picture`);
-        for (const code of SHELF_ONLY) {
+        for (const code of HOME_ONLY) {
             assert.ok(!out.includes(esc(catalog[locale][`${code}_short`])), `${locale}: the CV prints ${code}`);
         }
     }
