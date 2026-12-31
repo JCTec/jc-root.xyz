@@ -18,8 +18,8 @@ import { shippedFiles } from "./lib/asset-version.mjs";
 import { buildPageContext, loadConfig } from "./lib/content.mjs";
 import { cvOutputName, cvPathFor } from "./lib/cv-content.mjs";
 import { robotsTxt, sitemapXML } from "./lib/seo.mjs";
-import { homePath, loadCatalog, LOCALES } from "./lib/strings.mjs";
-import { home } from "./lib/templates.mjs";
+import { loadCatalog, LOCALES } from "./lib/strings.mjs";
+import { experience, home } from "./lib/templates.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 export const SITE_DIR = join(root, "site");
@@ -56,11 +56,10 @@ function copyCVs(outDir, contexts, config) {
     return written;
 }
 
-/** Where a locale's page is written, relative to the output directory.
-    `/es/` and `/fr/` are directories with an index, which is what a static
-    host serves. */
-function outputPath(locale) {
-    const path = homePath(locale);
+/** Where a page published at `path` is written, relative to the output
+    directory. `/es/` and `/experience/` are directories with an index, which is
+    what a static host serves. */
+function outputPath(path) {
     return path === "/" ? "index.html" : join(path.replace(/^\/|\/$/g, ""), "index.html");
 }
 
@@ -78,10 +77,13 @@ export function build(outDir, { env = process.env } = {}) {
     for (const locale of LOCALES) {
         const ctx = buildPageContext({ locale, config, table: catalog[locale] });
         contexts[locale] = ctx;
-        const target = join(outDir, outputPath(locale));
-        mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, home(ctx), "utf8");
-        written.push(outputPath(locale));
+        for (const [page, html] of [[ctx.pages.home, home(ctx)], [ctx.pages.experience, experience(ctx)]]) {
+            const file = outputPath(page.path);
+            const target = join(outDir, file);
+            mkdirSync(dirname(target), { recursive: true });
+            writeFileSync(target, html, "utf8");
+            written.push(file);
+        }
     }
 
     written.push(...copyCVs(outDir, contexts, config));

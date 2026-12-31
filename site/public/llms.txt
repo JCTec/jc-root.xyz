@@ -92,8 +92,6 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   https://github.com/swift-calendar/icalendarkit
 - Los Cuentos de Zaza: children's book reader built in Flutter, coming soon;
   no public link yet.
-- After Dark Stories: fiction studio built on server-side Swift:
-  https://afterdarkstories.mx
 - jc-root.xyz: this accessible, trilingual personal site, open source:
   https://github.com/JCTec/jc-root.xyz
 - Musée Rodin Companion: open-source museum guide, in SwiftUI for iPhone and
@@ -101,9 +99,21 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   https://github.com/JCTec/musee-rodin-companion-ios
   https://github.com/JCTec/musee-rodin-companion-android
 
+## Also on the home page
+
+- Dyslexify: reading app for iPhone, iPad and Mac; set the page the way you
+  read best, or have it read to you. On the App Store, open source:
+  https://apps.apple.com/app/dyslexify/id6808084266
+  https://github.com/JCTec/Dyslexify
+- Perch: calendar assistant for the Mac, coming soon; no public link yet.
+- spruegen: desktop tool that builds casting trees for jewelry rings from a 3D
+  model, open source:
+  https://github.com/JCTec/spruegen
+
 ## Links
 
 - Site: https://jc-root.xyz/ (English) · https://jc-root.xyz/es/ (Spanish) · https://jc-root.xyz/fr/ (French)
+- Experience: https://jc-root.xyz/experience/ (English) · https://jc-root.xyz/es/experience/ (Spanish) · https://jc-root.xyz/fr/experience/ (French)
 - GitHub: https://github.com/JCTec
 - LinkedIn: https://www.linkedin.com/in/jctec
 - App Store developer page:

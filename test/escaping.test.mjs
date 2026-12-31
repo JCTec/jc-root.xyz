@@ -17,52 +17,54 @@ import { STRINGS_DIR } from "../build.mjs";
 import { buildPageContext, loadConfig } from "../lib/content.mjs";
 import { esc } from "../lib/html.mjs";
 import { loadCatalog } from "../lib/strings.mjs";
-import { home } from "../lib/templates.mjs";
+import { experience, home } from "../lib/templates.mjs";
 
 /** Interpolations whose value is already-escaped markup this file assembled,
     not a catalog or config value. Everything else must go through `esc`. */
 const PRE_ESCAPED = new Set([
     "v",                    // esc(ctx.assetVersion), hoisted once
     "body",                 // the rendered <body> contents
-    "alternateLinks(ctx)",  // hreflang <link>s, escaped as they are built
+    "content",              // a page's main column; also what a details button opens
+    "alternateLinks(ctx, page)", // hreflang <link>s, escaped as they are built
+    "siteNav(ctx, page)",   // the bar, each value esc()'d where it is written
     "langToggle",
-    "navInline",            // the section links, each esc()'d
-    "navMenu",              // the same links in the phone menu
+    "pageLinks",            // the bar's links to the two pages, each esc()'d
     "readingGroups",        // the reading settings' radio groups, each label esc()'d
     "options",              // one group's radio options, each esc()'d
     "label",                // langToggle's esc(t["lang_" + locale]); cardLink's escaped parts
+    // The home page.
+    "icons",                // the shelf's icons, each field esc()'d
+    "panels",               // the shelf's panels, likewise
+    "current",              // a fixed aria-current attribute, or empty
+    "lazy",                 // a fixed loading attribute, or empty
+    "appLinks",             // a panel's links, each esc()'d, or its esc()'d "Coming soon"
+    // The Experience page.
+    "jobs",                 // the roles, each field esc()'d
+    "text",                 // a role's bullets, built by bullets() and more()
+    "heading",              // a row's title, esc()'d, linked or not
+    "rest",                 // what follows a row's facts: note() or more()
+    "items",                // a list's items, bullets or skills, each esc()'d
+    "skills",
+    "aboutShort",           // bullets()
+    "aboutFull",            // more() over bullets()
+    // The CV's sections.
     "experience",
-    "experienceList",       // the roles' list, assembled from `experience`
-    "experienceBody",       // that list, folded in a <details> on the page
-    "description",          // a role's or card's description: its bullets, or an esc()'d paragraph
     "bullets(job.description)", // one <li> per sentence, each esc()'d
-    "bullets(project.description)", // the same, for a long project card on the page
-    "bullets(aboutText)",   // About's sentences on the page, each esc()'d
-    "aboutBody",            // esc(about_body) and esc(about_personal), or their bullets
-    "availability",         // esc(about_availability), plus esc(about_citizenship) on the page
-    "mailto",               // the CV's address on the status line, esc()'d; empty on the page
-    "degrees",
+    "bullets(project.description)",
+    "degrees",              // as are the page's rows of the same name
     "details",              // a degree's optional lines, each esc()'d
-    "note",                 // a card's esc()'d note, standing where its links would be
-    "image",                // a card's screenshot <img>, its src and alt esc()'d; empty without one
     "schoolLine",           // a degree's school and how it is taken, each esc()'d
-    "printedLink",          // a degree's optional link, built by cardLink: on paper
-    "pageLink",             // the same link on the page
-    "credentials",          // credentialCards(), as are events
+    "link",                 // a degree's optional link, built by cardLink
+    "credentials",
     "events",
-    "noteLine",             // a credential's optional note, esc()'d
     "sourceLink",           // a credential's optional link, built by cardLink
     "languages",
     "selectedProjects",     // the full entries, each field esc()'d
     "otherProjects",        // the compact list, each field esc()'d
     "links",
-    "listRole",             // a fixed role attribute on the page; empty on the CV
     "chip(item)",           // one skill, esc()'d
-    "withArrow(t.hero_cta_projects)", // esc()'d words, then a hidden arrow
     "chips(group.items)",   // a skill group's chips, each esc()'d
     "skillGroups",          // the skill groups: esc()'d labels and their chips
-    "heroIdentity(ctx)",    // the hero's facts, each esc()'d where they are written
-    "contentSections(ctx)", // the page's sections, each esc()'d where they are written
     "COFFEE_SVG",           // the footer button's drawing, a constant in coffee-button.mjs
     "ctx.jsonLD",           // raw on purpose; structured-data.mjs escaped it
 ]);
@@ -72,8 +74,6 @@ test("Every interpolation in the template is escaped", () => {
     const bare = [...source.matchAll(/\$\{([^}]*)\}/g)]
         .map((m) => m[1].trim())
         .filter((expression) => !expression.startsWith("esc("))
-        // `u(path)` is esc() with the base-path prefix; see templates.mjs.
-        .filter((expression) => !expression.startsWith("u("))
         .filter((expression) => !PRE_ESCAPED.has(expression));
     assert.deepEqual(bare, [], `unescaped interpolation(s) in templates.mjs: ${bare}`);
 });
@@ -81,18 +81,28 @@ test("Every interpolation in the template is escaped", () => {
 test("Hostile copy is escaped in the markup and intact in the JSON-LD", () => {
     const poison = `</script><img src=x onerror=alert(1)> & "quoted" 'single'`;
     const catalog = loadCatalog(STRINGS_DIR);
-    const table = { ...catalog.en, hero_name: poison, about_body: poison, brand_short: poison };
+    // One value of every kind: plain copy on both pages, a shelf entry, and
+    // the values the pages split or join before they print them.
+    const table = {
+        ...catalog.en, hero_name: poison, about_body: poison, brand_short: poison, meta_title: poison,
+        page_experience_title: poison, soon: poison, p7_name: poison, p7_short: poison, p7_shot_alt: poison,
+        also_site: poison, exp1_role: poison, exp1_highlights: `${poison}|${poison}`, event1_note: poison,
+        deg1_school: poison, language1_level: poison, stack_also_items: `Vapor ${poison}|${poison}`,
+    };
     const config = loadConfig({ publicDirectory: null, env: { ASSET_VERSION: "testtesttest" } });
-    const html = home(buildPageContext({ locale: "en", config, table }));
+    const ctx = buildPageContext({ locale: "en", config, table });
+    const html = home(ctx);
 
-    // The body carries it escaped, never raw.
-    assert.ok(html.includes(esc(poison)), "escaped copy missing from the page");
-    assert.ok(!html.includes(poison), "raw hostile copy reached the markup");
-    // Specifically: no injected element, and no stray element terminator that
-    // could close the <script> the JSON-LD lives in.
-    assert.ok(!html.includes("<img src=x"));
-    // Five: the JSON-LD, reading.js in <head>, and the three deferred scripts.
-    assert.equal(html.match(/<\/script>/g).length, 5, "a value closed a script element");
+    for (const page of [html, experience(ctx)]) {
+        // The body carries it escaped, never raw.
+        assert.ok(page.includes(esc(poison)), "escaped copy missing from the page");
+        assert.ok(!page.includes(poison), "raw hostile copy reached the markup");
+        // Specifically: no injected element, and no stray element terminator
+        // that could close the <script> the JSON-LD lives in.
+        assert.ok(!page.includes("<img src=x"));
+        // Five: the JSON-LD, reading.js in <head>, and the three deferred scripts.
+        assert.equal(page.match(/<\/script>/g).length, 5, "a value closed a script element");
+    }
 
     // The JSON-LD, meanwhile, must round-trip the value exactly; escaping it
     // as markup there would publish a literal &amp; to crawlers.

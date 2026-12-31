@@ -24,6 +24,9 @@ import { findChrome, launchChrome, sleep } from "./cdp.mjs";
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8080";
 const STALE_REF = process.env.STALE_REF || "HEAD";
 
+/* One locale of each page: the layout is the same in the other two. */
+const PAGES = ["/", "/experience/"];
+
 /* ---- check harness ---------------------------------------------------- */
 
 const results = [];
@@ -71,7 +74,7 @@ const FOCUS = `(function () {
     }
     var bg = parse(getComputedStyle(document.body).backgroundColor);
     var seen = [], worst = null;
-    document.querySelectorAll("a[href], button, input:not([type=hidden]), textarea, select").forEach(function (el) {
+    document.querySelectorAll("a[href], button, summary, input:not([type=hidden]), textarea, select").forEach(function (el) {
         if (el.offsetParent === null && el.className !== "skip-link") return;
         el.focus();
         var s = getComputedStyle(el);
@@ -131,20 +134,22 @@ try {
 
     /* Fresh load: the state a first-time visitor gets. */
     await page.send("Network.setCacheDisabled", { cacheDisabled: true });
-    await page.load("/");
+    for (const path of PAGES) {
+        await page.load(path);
 
-    await check("page loads with no console errors or CSP violations", () => {
-        assert(page.consoleErrors.length === 0, page.consoleErrors.join(" | "));
-    });
+        await check(`${path} loads with no console errors or CSP violations`, () => {
+            assert(page.consoleErrors.length === 0, page.consoleErrors.join(" | "));
+        });
 
-    const fresh = await page.eval(STRUCTURE);
-    await check("decorative canvas is out of flow, inert and behind content", () => {
-        assert(fresh.canvasPosition === "fixed", `position is ${fresh.canvasPosition}`);
-        assert(fresh.canvasPointerEvents === "none", `pointer-events is ${fresh.canvasPointerEvents}`);
-        assert(Number(fresh.canvasZIndex) < 0, `z-index is ${fresh.canvasZIndex}`);
-        assert(!fresh.overflowsHorizontally, "page scrolls horizontally");
-        assert(fresh.navTop === 0, `nav is ${fresh.navTop}px from the top`);
-    });
+        const fresh = await page.eval(STRUCTURE);
+        await check(`${path}: decorative canvas is out of flow, inert and behind content`, () => {
+            assert(fresh.canvasPosition === "fixed", `position is ${fresh.canvasPosition}`);
+            assert(fresh.canvasPointerEvents === "none", `pointer-events is ${fresh.canvasPointerEvents}`);
+            assert(Number(fresh.canvasZIndex) < 0, `z-index is ${fresh.canvasZIndex}`);
+            assert(!fresh.overflowsHorizontally, "page scrolls horizontally");
+            assert(fresh.navTop === 0, `nav is ${fresh.navTop}px from the top`);
+        });
+    }
 
     /* The check this suite exists for.
      *
@@ -175,33 +180,37 @@ try {
         }
     };
     await page.send("Fetch.enable", { patterns: [{ urlPattern: "*/css/*" }, { urlPattern: "*/js/*" }] });
-    await page.load("/");
-    const stale = await page.eval(STRUCTURE);
+    for (const path of PAGES) {
+        await page.load(path);
+        const stale = await page.eval(STRUCTURE);
+
+        await check(`${path} survives a returning visitor's stale CSS/JS (today's markup, ${STALE_REF}'s assets)`, () => {
+            assert(stale.canvasPosition === "fixed",
+                `canvas fell into normal flow (position: ${stale.canvasPosition}); its layout depends on a separately cached file`);
+            assert(stale.canvasPointerEvents === "none", `canvas became interactive (${stale.canvasPointerEvents})`);
+            assert(stale.heroTop < stale.viewportHeight,
+                `hero pushed to ${stale.heroTop}px, below the fold; something new is taking up layout space`);
+            assert(!stale.overflowsHorizontally, "page scrolls horizontally with stale assets");
+            return `hero at ${stale.heroTop}px, doc ${stale.docHeight}px`;
+        });
+    }
     await page.send("Fetch.disable");
     page.onPaused = null;
 
-    await check(`survives a returning visitor's stale CSS/JS (today's markup, ${STALE_REF}'s assets)`, () => {
-        assert(stale.canvasPosition === "fixed",
-            `canvas fell into normal flow (position: ${stale.canvasPosition}); its layout depends on a separately cached file`);
-        assert(stale.canvasPointerEvents === "none", `canvas became interactive (${stale.canvasPointerEvents})`);
-        assert(stale.heroTop < stale.viewportHeight,
-            `hero pushed to ${stale.heroTop}px, below the fold; something new is taking up layout space`);
-        assert(!stale.overflowsHorizontally, "page scrolls horizontally with stale assets");
-        return `hero at ${stale.heroTop}px, doc ${stale.docHeight}px`;
-    });
-
     /* Focus visibility. */
     await page.send("Network.setCacheDisabled", { cacheDisabled: true });
-    await page.load("/");
-    await page.send("Page.bringToFront");
-    const focus = await page.eval(FOCUS);
-    await check("every interactive element has a focus ring at 3:1 or better", () => {
-        assert(focus.count > 5, `only found ${focus.count} interactive elements`);
-        assert(focus.allVisible, `${focus.worst.el} has no visible focus ring`);
-        assert(focus.worst.contrast >= 3,
-            `${focus.worst.el} ring is ${focus.worst.contrast.toFixed(2)}:1, WCAG 2.4.11 wants 3:1`);
-        return `${focus.count} elements, worst ${focus.worst.contrast.toFixed(2)}:1`;
-    });
+    for (const path of PAGES) {
+        await page.load(path);
+        await page.send("Page.bringToFront");
+        const focus = await page.eval(FOCUS);
+        await check(`${path}: every interactive element has a focus ring at 3:1 or better`, () => {
+            assert(focus.count > 5, `only found ${focus.count} interactive elements`);
+            assert(focus.allVisible, `${focus.worst.el} has no visible focus ring`);
+            assert(focus.worst.contrast >= 3,
+                `${focus.worst.el} ring is ${focus.worst.contrast.toFixed(2)}:1, WCAG 2.4.11 wants 3:1`);
+            return `${focus.count} elements, worst ${focus.worst.contrast.toFixed(2)}:1`;
+        });
+    }
 
     /* The animation must yield the CPU when nothing is watching. */
     await check("animation stops while the tab is hidden", async () => {
@@ -252,6 +261,86 @@ try {
         }
         await page.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
         return seen.join(", ");
+    });
+
+    /* The shelf: a click swaps the panel in place, an address opens on its
+       project, and a link to a section that moved lands on Experience. */
+    await check("the shelf shows the chosen project, by click and by address", async () => {
+        const shown = `[...document.querySelectorAll(".shelf-panel")]
+            .filter((panel) => getComputedStyle(panel).display !== "none").map((panel) => panel.id).join()`;
+        await page.load("/");
+        const slugs = await page.eval(`[...document.querySelectorAll(".shelf-app")].map((icon) => icon.hash.slice(1))`);
+        assert(await page.eval(shown) === slugs[0], "the first project is not shown first");
+        for (const slug of slugs) {
+            await page.eval(`document.querySelector('.shelf-app[href="#${slug}"]').click()`);
+            const now = await page.eval(`${shown} + " " + document.querySelector(".shelf-app[aria-current]").hash + " " + location.hash`);
+            assert(now === `${slug} #${slug} #${slug}`, `choosing ${slug} gave "${now}"`);
+        }
+        for (const [from, to] of [["/#moodflow", "/#moodflow"], ["/es/#skills", "/es/experience/#skills"]]) {
+            await page.load("/legal/");
+            await page.load(from);
+            const at = await page.eval("location.pathname + location.hash");
+            assert(at === to, `${from} opened ${at}`);
+        }
+        await page.load("/legal/");
+        await page.load("/#moodflow");
+        assert(await page.eval(shown) === "moodflow", "/#moodflow did not open on MoodFlow");
+        return `${slugs.length} projects`;
+    });
+
+    /* Choosing a project may scroll its picture into view, but only by whole
+       rows: no icon is left cut in half under the bar, the chosen one least of
+       all. Beside the icons the page does not move. */
+    await check("choosing a project never leaves an icon cut under the bar", async () => {
+        for (const [width, height] of [[1440, 900], [1280, 620], [768, 1024], [390, 844], [390, 664], [320, 568]]) {
+            await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 700 });
+            await page.load("/", { settle: 600 });
+            const count = await page.eval(`document.querySelectorAll(".shelf-app").length`);
+            for (let i = 0; i < count; i += 1) {
+                const seen = await page.eval(`(function () {
+                    scrollTo(0, 0);
+                    const links = [...document.querySelectorAll(".shelf-app")];
+                    const link = links[${i}];
+                    /* As a visitor would: scroll to the icon, then choose it. */
+                    link.scrollIntoView({ block: "nearest" });
+                    const before = scrollY;
+                    link.click();
+                    const bar = document.querySelector(".site-nav").getBoundingClientRect().bottom;
+                    const cut = links.filter((l) => {
+                        const box = l.querySelector("img").getBoundingClientRect();
+                        return box.top - 6 < bar && box.bottom > bar;
+                    });
+                    const shot = document.querySelector(".shelf-panel.is-on .shelf-shot").getBoundingClientRect();
+                    const list = document.querySelector(".shelf-icons").getBoundingClientRect();
+                    return { moved: scrollY - before, cut: cut.map((l) => l.hash), beside: shot.top < list.bottom, chosen: link.getBoundingClientRect().top - bar };
+                })()`);
+                const where = `icon ${i + 1} at ${width}x${height}`;
+                assert(!seen.beside || seen.moved === 0, `${where} moved the page ${seen.moved}px`);
+                assert(!seen.moved || !seen.cut.length, `${where} cut ${seen.cut.join(", ")}`);
+                assert(!seen.moved || seen.chosen >= 6, `${where} is ${seen.chosen}px under the bar`);
+            }
+        }
+        await page.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    });
+
+    await check("nothing scrolls sideways on a 320px phone, or at 150% text on a 390px one", async () => {
+        for (const [width, size] of [[320, null], [390, "150"]]) {
+            await page.send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: true });
+            for (const path of PAGES) {
+                await page.load(path, { settle: 600 });
+                /* Measured element by element: the page clips its overflow, so
+                   its scroll width alone would hide a layout that runs off. */
+                const wide = await page.eval(`(function () {
+                    ${size ? `document.documentElement.setAttribute("data-size", "${size}");` : ""}
+                    return [...document.querySelectorAll("main *, nav *, footer *")]
+                        .filter((el) => el.checkVisibility() && !el.closest(".visually-hidden"))
+                        .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
+                        .map((el) => el.tagName.toLowerCase() + "." + (el.getAttribute("class") || "")).slice(0, 3).join(", ");
+                })()`);
+                assert(!wide, `${path} at ${width}px${size ? ` and ${size}%` : ""}: ${wide}`);
+            }
+        }
+        await page.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     });
 
     /* The contact section is the address, and on a phone it must wrap rather

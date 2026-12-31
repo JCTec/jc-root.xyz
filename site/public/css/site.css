@@ -1,26 +1,26 @@
 /* jc-root.xyz: custom polish layer.
-   Bootstrap provides structure (grid, flex, collapse); this file owns
-   borders, spacing rhythm, typography, and color. Design source: Design.pdf. */
+   Bootstrap provides the reset; this file owns layout, spacing, typography
+   and color. Every size is in rem, so the reading settings scale the page. */
 
 :root {
     --jc-bg: #0a0a0b;
-    --jc-surface: #101012;
     --jc-card: #131316;
     --jc-border: #232327;
     --jc-border-soft: #1b1b1f;
     --jc-text: #f2f2f3;
-    /* Both greys clear 7:1 (WCAG AAA) on --jc-bg, --jc-surface and
-       --jc-card alike: faint is 7.06:1 on a card, its lowest. */
+    /* Running text on the wide pages: bullets, the intro, the bar's links. */
+    --jc-body: #c9c9cf;
+    /* Both greys clear 7:1 (WCAG AAA) on --jc-bg and --jc-card alike: faint
+       is 7.06:1 on a card, its lowest. */
     --jc-muted: #a3a3ab;
     --jc-faint: #9f9fa7;
     --jc-accent: #f2a33c;
     --jc-accent-bright: #ffb554;
     --jc-accent-ink: #171006;
-    --jc-field: #121215;
-    --jc-field-border: #2c2c32;
+    --jc-edge: #2c2c32;
     --jc-outline: #3a3a41;
     --jc-outline-strong: #5a5a63;
-    --jc-chip-text: #d8d8dc;
+    --jc-soft: #d8d8dc;
     --jc-font-display: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     /* The JC monogram is a mark, not reading text: it keeps this face when a
        reading font replaces --jc-font-display. */
@@ -51,8 +51,8 @@ body {
 html {
     scroll-behavior: smooth;
     /* Keeps a section jumped to, or a link tabbed back to, clear of the
-       sticky bar (WCAG 2.4.11). */
-    scroll-padding-top: 4rem;
+       sticky bar (WCAG 2.4.11). On a phone the bar is two rows. */
+    scroll-padding-top: 5rem;
     /* Stops iOS inflating body copy when the phone is turned to landscape. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -67,32 +67,51 @@ html {
 body {
     background: var(--jc-bg);
     color: var(--jc-text);
-    font-family: var(--jc-font-display);
+    font: 1.0625rem/1.5 var(--jc-font-display);
     -webkit-font-smoothing: antialiased;
     /* A word longer than its column breaks rather than widening the page:
        rare at the default size, routine at 150% or in a wide face. */
     overflow-wrap: break-word;
 }
 
-.page-col {
-    max-width: 720px;
-    margin-inline: auto;
-    padding-inline: 1.5rem;
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 800;
 }
 
 a {
-    color: inherit;
+    color: var(--jc-accent);
+}
+
+a:hover {
+    color: var(--jc-accent-bright);
+}
+
+.wrap {
+    max-width: 77.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
 }
 
 /* ---- accessibility -------------------------------------------------- */
 
 /* One focus ring for the whole site. Without it every interactive element
    fell back to the browser default (a blue #005fcc that is off-palette here
-   and only ~3.3:1 against --jc-bg). :where() keeps specificity at 0 so component rules
-   still win; :focus-visible so a mouse click does not leave a ring behind. */
-:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+   and only ~3.3:1 against --jc-bg). :where() keeps specificity at 0 so
+   component rules still win; :focus-visible so a mouse click does not leave a
+   ring behind. */
+:where(a, button, input, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--jc-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 /* The skip link's target takes focus so the next Tab and a screen reader's
@@ -119,846 +138,589 @@ a {
     top: 0.5rem;
 }
 
-/* ---- shared type ---------------------------------------------------- */
+/* ---- buttons and links ---------------------------------------------- */
 
-.site-label,
-.card-tags,
-.nav-link-mono,
-.footer-text {
-    font-family: var(--jc-font-mono);
+/* All at least 44px tall (WCAG 2.5.5), whatever points at them. */
+.btn-line,
+.btn-solid,
+.btn-accent,
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
 }
 
-.nav-link-mono {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-muted);
+.btn-line,
+.btn-solid,
+.btn-accent {
+    border: 1px solid transparent;
+    border-radius: 4px;
     text-decoration: none;
 }
 
-.nav-link-mono:hover,
-.nav-link-mono:focus-visible {
+.btn-line {
+    font: 0.875rem var(--jc-font-mono);
+    padding-inline: 1rem;
+    background: none;
+    border-color: var(--jc-outline-strong);
     color: var(--jc-text);
 }
 
-/* ---- buttons -------------------------------------------------------- */
-
-.btn-jc {
-    display: inline-block;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 0.6rem 1rem;
-    border-radius: 3px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    line-height: 1.2;
+.btn-line:hover {
+    border-color: var(--jc-text);
+    color: var(--jc-text);
 }
 
-.btn-jc-light {
+.btn-solid {
+    font-weight: 700;
+    padding-inline: 1.375rem;
     background: var(--jc-text);
     color: var(--jc-bg);
 }
 
-.btn-jc-light:hover,
-.btn-jc-light:focus-visible {
+.btn-solid:hover {
     background: #ffffff;
     color: var(--jc-bg);
 }
 
-.btn-jc-outline {
-    background: transparent;
-    color: var(--jc-text);
-    border-color: var(--jc-outline);
-}
-
-.btn-jc-outline:hover,
-.btn-jc-outline:focus-visible {
-    border-color: var(--jc-outline-strong);
-    color: #ffffff;
-}
-
-.btn-jc-accent {
+.btn-accent {
+    font: 700 0.9375rem var(--jc-font-mono);
+    min-height: 3rem;
+    padding-inline: 1.125rem;
     background: var(--jc-accent);
     color: var(--jc-accent-ink);
-    font-family: var(--jc-font-mono);
-    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
-.btn-jc-accent:hover,
-.btn-jc-accent:focus-visible {
+.btn-accent:hover {
     background: var(--jc-accent-bright);
     color: var(--jc-accent-ink);
 }
 
-/* A finger needs 44px (WCAG 2.5.5); a mouse keeps the compact button. */
-@media (pointer: coarse) {
-    .btn-jc {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-    }
+.text-link {
+    font: 0.8125rem var(--jc-font-mono);
+    text-underline-offset: 5px;
 }
 
-/* On a phone the hero's three buttons stack full width: no button sits half
-   off the screen, and each is a target that is hard to miss. */
-@media (max-width: 575.98px) {
-    .hero-actions > .btn-jc {
-        flex: 1 1 100%;
-        text-align: center;
-    }
+/* ---- bar ------------------------------------------------------------ */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: rgba(10, 10, 11, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--jc-border-soft);
 }
 
-/* ---- hero ----------------------------------------------------------- */
-
-.hero {
-    padding: 4.5rem 0 3.5rem;
-    overflow: hidden;
-    position: relative;
+/* Everything here may wrap, so a larger size or a wider face makes the bar
+   taller rather than pushing the page sideways. Its targets are 44px in every
+   size: a bar that sticks must not grow over a phone's screen. */
+.nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.75rem;
+    padding-block: 0.375rem;
 }
 
-.hero-ghost {
+.nav-brand {
     font-family: var(--jc-font-brand);
-    position: absolute;
-    top: -1rem;
-    right: -6rem;
-    font-size: 16rem;
     font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: rgba(255, 255, 255, 0.035);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    margin-right: auto;
+    color: var(--jc-text);
+    text-decoration: none;
 }
 
-.hero .page-col > *:not(.hero-ghost) {
-    position: relative;
-    z-index: 1;
+.nav-brand,
+.bar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
-.site-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+/* "CV" is two letters: as wide a target as it is tall. */
+.nav-brand,
+.bar-link[download] {
+    min-width: 2.75rem;
+}
+
+.bar-link[download] {
+    justify-content: center;
+    margin-inline: -0.75rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+}
+
+.bar-link {
+    font: 0.8125rem var(--jc-font-mono);
+    letter-spacing: 0.06em;
+    color: var(--jc-body);
+    text-decoration: none;
+}
+
+.bar-link:hover {
+    color: var(--jc-text);
+}
+
+.bar-link[aria-current] {
     color: var(--jc-accent);
-    margin-bottom: 1.75rem;
 }
 
-.hero-logo {
-    font-family: var(--jc-font-brand);
-    font-size: clamp(4.5rem, 14vw, 7rem);
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    margin-bottom: 1.25rem;
+.nav-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+}
+
+.lang-toggle {
+    display: flex;
+    align-items: center;
+    font: 0.8125rem var(--jc-font-mono);
+}
+
+.lang-current,
+.lang-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 44px;
+}
+
+.lang-current {
+    font-weight: 700;
+}
+
+.lang-link {
+    color: var(--jc-muted);
+    text-decoration: none;
+}
+
+.lang-link:hover {
+    color: var(--jc-text);
+}
+
+.lang-sep {
+    color: var(--jc-muted);
+    margin-inline: 0.25rem;
+}
+
+/* ---- home ----------------------------------------------------------- */
+
+.home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: 2.5rem 3.5rem;
 }
 
 .hero-name {
-    font-size: 1.45rem;
-    font-weight: 800;
-    line-height: 1.25;
-    max-width: 18ch;
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
 }
 
 .hero-role {
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 0.35rem;
+    margin-top: 0.625rem;
+    font-size: 1.125rem;
+    color: var(--jc-body);
 }
 
-.hero-platforms {
-    font-family: var(--jc-font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    color: var(--jc-muted);
-    margin-bottom: 0.6rem;
+/* The icons beside the chosen project; above it below 900px. */
+.shelf {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 2.5rem 3.5rem;
+    align-items: start;
 }
 
-.hero-status {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    line-height: 1.6;
-    color: var(--jc-faint);
-    max-width: 52ch;
-    margin-bottom: 1.75rem;
+/* Four to a row, fewer once an icon would drop under 4.4rem: three on a
+   320px phone, or at a large text size. */
+.shelf-icons {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(4.4rem, (100% - 1.9rem) / 4), 1fr));
+    gap: 2rem 0.625rem;
 }
 
-/* ---- about ---------------------------------------------------------- */
-
-.about {
-    border-top: 1px solid var(--jc-border-soft);
-    padding: 2.5rem 0 2.75rem;
+.shelf-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--jc-soft);
+    text-decoration: none;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.about-body {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--jc-muted);
-    max-width: 62ch;
-    margin-bottom: 0;
+.shelf-app span {
+    max-width: 100%;
 }
 
-.about-availability {
-    font-family: var(--jc-font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    line-height: 1.7;
+/* The rings are outlines, clear of the icon: nothing moves when a state
+   changes, and forced colors keep them. */
+.shelf-app img {
+    display: block;
+    width: min(100%, 6.125rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 23%;
+    box-shadow: 0 0 0 1px var(--jc-edge);
+}
+
+/* Outside the chosen icon's ring, which is wider than its link. */
+.shelf-app:focus-visible {
+    outline-offset: 8px;
+}
+
+/* Only where there is a pointer: a touch screen leaves the last tap hovered. */
+@media (hover: hover) {
+    .shelf-app:hover {
+        color: var(--jc-text);
+    }
+
+    .shelf-app:hover img {
+        outline: 2px solid var(--jc-outline-strong);
+        outline-offset: 3px;
+    }
+}
+
+.shelf-app[aria-current] {
     color: var(--jc-accent);
-    max-width: 58ch;
-    margin: 1rem 0 0;
+}
+
+.shelf-app[aria-current] img {
+    outline: 3px solid var(--jc-accent);
+    outline-offset: 3px;
+}
+
+.shelf-panel {
+    display: none;
+}
+
+/* app.js marks the shelf is-live and the chosen panel is-on. Without it: the
+   panel in the address, else the first. */
+.shelf:not(.is-live) .shelf-panel:target,
+.shelf:not(.is-live) .shelf-panels:not(:has(:target)) .shelf-panel:first-child,
+.shelf-panel.is-on {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.375rem;
+}
+
+.shelf-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--jc-edge);
+    background: var(--jc-card);
+}
+
+.shelf-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 2.5rem;
+}
+
+/* min() lets the text narrow with a phone at a large text size, where 18rem
+   is wider than the screen. */
+.shelf-text {
+    flex: 1 1 min(18rem, 100%);
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.shelf-name {
+    font-size: 1.875rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.shelf-line {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--jc-soft);
+}
+
+.shelf-devices {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--jc-muted);
+}
+
+.shelf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.shelf-soon {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font: 0.875rem var(--jc-font-mono);
+    color: var(--jc-accent);
+}
+
+.also {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--jc-muted);
 }
 
 /* ---- experience ------------------------------------------------------ */
 
 .experience {
-    background: var(--jc-surface);
-    padding: 2.25rem 0 2.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+    max-width: 62.5rem;
+    padding-block: 3.5rem 4.5rem;
 }
 
-/* The work history starts folded behind a button-styled <summary>; the
-   open state is announced by <details>, the label and chevron follow it. */
-.exp-toggle {
+.xp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.75rem 3rem;
+}
+
+.xp-head > div {
+    flex: 1 1 min(26rem, 100%);
+    max-width: 40rem;
+}
+
+.xp-head .btn-solid {
+    min-height: 3.25rem;
+}
+
+.xp-title {
+    font-size: clamp(2.625rem, 5.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.xp-intro {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    color: var(--jc-body);
+}
+
+.job {
+    display: grid;
+    grid-template-columns: 11.875rem minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--jc-edge);
+}
+
+.job-dates {
+    margin-top: 0.25rem;
+    font: 0.8125rem/1.5 var(--jc-font-mono);
+    color: var(--jc-muted);
+}
+
+.job-role {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.job-company {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 1rem;
+    color: var(--jc-accent);
+}
+
+.bullets {
+    padding-left: 1.25rem;
+    line-height: 1.55;
+    color: var(--jc-body);
+}
+
+.bullets li + li {
+    margin-top: 0.25rem;
+}
+
+.more {
+    margin-top: 0.5rem;
+}
+
+.more summary {
     list-style: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    min-height: 2.75rem;
+    font: 0.8125rem var(--jc-font-mono);
+    color: var(--jc-accent);
+    text-decoration: underline;
+    text-underline-offset: 5px;
 }
 
-.exp-toggle::-webkit-details-marker {
+.more summary::-webkit-details-marker {
     display: none;
 }
 
-.exp-toggle::after {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-0.1rem) rotate(45deg);
+.more summary:hover {
+    color: var(--jc-accent-bright);
 }
 
-.exp-fold[open] > .exp-toggle::after {
-    transform: translateY(0.1rem) rotate(-135deg);
-}
-
-.exp-toggle-hide,
-.exp-fold[open] > .exp-toggle > .exp-toggle-show {
+/* The summary carries both labels; the one that fits shows. */
+.more-hide,
+.more[open] .more-show {
     display: none;
 }
 
-.exp-fold[open] > .exp-toggle > .exp-toggle-hide {
+.more[open] .more-hide {
     display: inline;
 }
 
-.exp-fold[open] > .exp-toggle {
-    margin-bottom: 1rem;
-}
-
-.exp-item {
-    border-top: 1px solid var(--jc-border);
-    padding: 1.15rem 0;
-}
-
-.exp-role {
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    margin-bottom: 0;
-}
-
-.exp-meta {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--jc-faint);
-    margin-bottom: 0;
-}
-
-.exp-company {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    margin: 0.2rem 0 0.45rem;
-}
-
-.exp-desc {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--jc-muted);
-    margin-bottom: 0;
-}
-
-/* ---- education ------------------------------------------------------ */
-
-/* Degrees reuse the work history's .exp-* rows; only the marker is new. */
-.edu-section {
-    padding: 2.25rem 0 2.75rem;
-}
-
-.degree-status {
-    display: inline-block;
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    border: 1px solid var(--jc-accent);
-    border-radius: 3px;
-    padding: 0.2rem 0.45rem;
-    margin: 0.5rem 0 0;
-}
-
-/* ---- diplomas & certifications, conferences & workshops ------------- */
-
-.cred-section {
-    background: var(--jc-surface);
-    padding: 2.25rem 0 2.75rem;
-}
-
-/* Conferences & workshops: the same cards and background, set off from the
-   diplomas above by a rule, so Languages and Skills keep alternating. */
-.events-section {
-    border-top: 1px solid var(--jc-border-soft);
-}
-
-.cred-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-}
-
-@media (min-width: 576px) {
-    .cred-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.cred-card {
-    background: var(--jc-card);
-    border: 1px solid var(--jc-border);
-    border-radius: 4px;
-    padding: 1.1rem 1.2rem 1.2rem;
-}
-
-.cred-type {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    margin-bottom: 0.5rem;
-}
-
-.cred-title {
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    margin-bottom: 0.35rem;
-}
-
-.cred-issuer {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--jc-muted);
-    margin-bottom: 0.25rem;
-}
-
-.cred-dates {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--jc-faint);
-    margin-bottom: 0;
-}
-
-.cred-note {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--jc-muted);
-    margin: 0.6rem 0 0;
-}
-
-/* ---- languages ------------------------------------------------------ */
-
-.langs-section {
-    padding: 2.25rem 0 2.75rem;
-}
-
-/* auto-fit keeps three tiles on one row down to a 360px phone, and wraps
-   a fourth, or all three on a narrower screen, rather than squeezing them. */
-.language-tiles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
-    gap: 0.75rem;
-    margin: 0;
-}
-
-.language-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    background: var(--jc-card);
-    border: 1px solid var(--jc-border);
-    border-radius: 4px;
-    padding: 1.25rem 0.5rem 1.1rem;
-}
-
-/* Sized so the longest names ("Espagnol", "Français") still fit a tile on
-   a 360px phone. */
-.language-name {
-    font-size: clamp(1rem, 4.2vw, 1.6rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    color: var(--jc-text);
-    margin: 0 0 0.4rem;
-}
-
-.language-level {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-faint);
-    margin: 0;
-}
-
-/* ---- sticky nav ----------------------------------------------------- */
-
-.site-nav {
-    background: rgba(10, 10, 11, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--jc-border-soft);
-    padding: 0.65rem 0;
-}
-
-.nav-brand {
-    font-family: var(--jc-font-brand);
-    margin-right: auto;
-    font-weight: 900;
-    font-size: 1rem;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-}
-
-/* Brand on the left; links and tools on the right. Nothing here may be wider
-   than a 320px phone: the bar used to be one unbreakable row, about 450px of
-   it, which widened the whole page and left it panning sideways. */
-.nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 1rem;
-}
-
-.nav-links {
-    align-items: center;
-    gap: 1rem;
-}
-
-.nav-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* ---- phone menu ----------------------------------------------------- */
-
-.nav-menu-toggle {
-    list-style: none;
-    cursor: pointer;
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--jc-text);
-    border: 1px solid var(--jc-border);
-    border-radius: 3px;
-    padding: 0.3rem 0.65rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.nav-menu-toggle::-webkit-details-marker {
+/* A role's full list replaces its highlights, so nothing is said twice. */
+.job .bullets:has(+ .more[open]) {
     display: none;
 }
 
-/* A chevron that turns when the menu opens; the open state itself is
-   announced by <details>, so this is decoration only. */
-.nav-menu-toggle::after {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-0.1rem) rotate(45deg);
+.xp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 3rem;
+    align-items: start;
 }
 
-.nav-menu[open] > .nav-menu-toggle::after {
-    transform: translateY(0.1rem) rotate(-135deg);
+.xp-h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
 }
 
-/* Drops down under the whole bar: positioned against the sticky nav. */
-.nav-menu-panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    background: var(--jc-bg);
-    border-bottom: 1px solid var(--jc-border);
-    padding: 0.25rem 1.5rem 0.75rem;
-    display: flex;
-    flex-direction: column;
+.xp-row {
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--jc-edge);
 }
 
-.nav-menu-panel .nav-link-mono {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 0.85rem;
-    border-bottom: 1px solid var(--jc-border-soft);
-}
-
-.nav-menu-panel .nav-link-mono:last-child {
-    border-bottom: 0;
-}
-
-/* Touch screens get 44px targets in the bar too (WCAG 2.5.5); a mouse
-   keeps the compact bar. */
-@media (pointer: coarse) {
-    .nav-menu-toggle,
-    .lang-toggle {
-        min-height: 44px;
-    }
-
-    .lang-toggle {
-        display: inline-flex;
-        align-items: center;
-        padding-block: 0;
-    }
-
-    .lang-link,
-    .lang-current {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding-inline: 0.2rem;
-    }
-}
-
-.lang-toggle {
-    border: 1px solid var(--jc-border);
-    padding: 0.25rem 0.55rem;
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-}
-
-.lang-current {
-    color: var(--jc-text);
+.xp-row-title {
+    font-size: 1.0625rem;
     font-weight: 700;
+    line-height: 1.35;
 }
 
-.lang-sep {
-    color: var(--jc-faint);
-    margin: 0 0.35rem;
+.xp-row-title a {
+    color: inherit;
+    text-decoration-color: var(--jc-accent);
+    text-underline-offset: 4px;
 }
 
-.lang-link {
-    color: var(--jc-faint);
-    text-decoration: none;
-}
-
-.lang-link:hover,
-.lang-link:focus-visible {
-    color: var(--jc-text);
-}
-
-/* ---- selected projects ---------------------------------------------- */
-
-.work {
-    background: var(--jc-surface);
-    padding: 0 0 3rem;
-}
-
-.ghost-heading {
-    /* Capped at 12vw so a single long word ("seleccionado", "sélectionnés")
-       still fits a phone when the reading settings scale the text up. */
-    font-size: min(clamp(2.5rem, 8vw, 3.5rem), 12vw);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--jc-text);
-    padding-top: 1.25rem;
-    margin-bottom: 1.5rem;
-}
-
-.card-project {
-    background: var(--jc-card);
-    border: 1px solid var(--jc-border);
-    border-radius: 4px;
-    padding: 1.4rem 1.5rem 1.5rem;
-}
-
-.card-tags {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    margin-bottom: 0.6rem;
-}
-
-.card-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.5rem;
-}
-
-.card-desc {
-    font-size: 1rem;
-    line-height: 1.65;
+.xp-row-sub,
+.xp-row-note {
+    margin-top: 0.1875rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
     color: var(--jc-muted);
-    margin-bottom: 0;
 }
 
-/* Long text as its sentences, one bullet each (lib/templates.mjs): every
-   role, every selected project, and About past LONG_TEXT. Same type and colour as
-   the paragraphs they stand in for; the marker takes the accent. */
-.exp-bullets,
-.about-bullets,
-.card-bullets {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--jc-muted);
-    margin-bottom: 0;
-    padding-left: 1.15rem;
-}
-
-.about-bullets {
-    line-height: 1.75;
-    max-width: 62ch;
-}
-
-.exp-bullets li + li,
-.about-bullets li + li,
-.card-bullets li + li {
-    margin-top: 0.35rem;
-}
-
-.exp-bullets li::marker,
-.about-bullets li::marker,
-.card-bullets li::marker {
-    color: var(--jc-accent);
-}
-
-.card-link {
-    display: inline-block;
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    text-decoration: none;
-    margin: 0.8rem 1.25rem 0 0;
-}
-
-.card-link:hover,
-.card-link:focus-visible {
-    color: var(--jc-accent-bright);
-}
-
-/* A project's banner closes its card: the card's full width, rounded. */
-.card-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 12 / 5;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid var(--jc-border);
-    margin-top: 1.25rem;
-}
-
-/* ---- other projects ------------------------------------------------ */
-
-/* Secondary to the cards above: a smaller heading, no card, and one dense row
-   per project (name, one line, short links), ruled off like a table. Each
-   link keeps a 44px-tall tap target. */
-.other-heading {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: var(--jc-text);
-    margin: 2.75rem 0 0.5rem;
-}
-
-.other-projects {
+.skills {
     list-style: none;
     padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--jc-border);
-}
-
-.other-project {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 0.85rem;
-    padding: 0.1rem 0;
-    border-bottom: 1px solid var(--jc-border);
-    font-size: 0.9rem;
-    line-height: 1.45;
+    margin-top: 0.1875rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--jc-muted);
 }
 
-.other-name {
-    font-weight: 700;
-    color: var(--jc-text);
+.skills li {
+    display: inline;
 }
 
-.other-line {
-    flex: 1 1 18rem;
-    padding: 0.35rem 0;
+.skills li:not(:last-child)::after {
+    content: ", ";
 }
 
-.other-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-family: var(--jc-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--jc-accent);
-    text-decoration: none;
-}
-
-.other-link:hover,
-.other-link:focus-visible {
-    color: var(--jc-accent-bright);
-}
-
-/* On a phone every row stacks the same way, name over line over links,
-   whether or not a short name would fit beside its line. */
-@media (max-width: 575.98px) {
-    .other-project {
-        padding: 0.55rem 0 0.1rem;
-    }
-
-    .other-name,
-    .other-line {
-        flex-basis: 100%;
-    }
-
-    .other-line {
-        padding: 0.1rem 0 0.45rem;
-    }
-}
-
-
-/* ---- stack ---------------------------------------------------------- */
-
-.stack-section {
-    background: var(--jc-surface);
-    padding: 1rem 0 3rem;
-}
-
-.section-heading {
-    font-size: 1.6rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.25rem;
-}
-
-.chip {
-    font-family: var(--jc-font-mono);
-    font-size: 0.8rem;
-    color: var(--jc-chip-text);
-    background: var(--jc-field);
-    border: 1px solid var(--jc-field-border);
-    border-radius: 3px;
-    padding: 0.4rem 0.65rem;
-    /* The longest chips wrap inside themselves rather than outgrow a phone. */
-    max-width: 100%;
-}
-
-/* A chip that links out reads like the rest until touched. */
-a.chip {
-    text-decoration: none;
-}
-
-a.chip:hover,
-a.chip:focus-visible {
-    color: var(--jc-accent);
-    border-color: var(--jc-accent);
-}
-
-.stack-group-label {
-    font-family: var(--jc-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--jc-faint);
-    margin: 1.1rem 0 0.6rem;
-}
-
-/* ---- contact CTA ---------------------------------------------------- */
+/* ---- contact -------------------------------------------------------- */
 
 .cta {
-    padding: 4rem 0 4.5rem;
+    border-top: 1px solid var(--jc-border-soft);
+}
+
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding-block: 3.5rem 4rem;
 }
 
 .cta-heading {
-    font-size: clamp(1.9rem, 6vw, 2.6rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
     line-height: 1.1;
-    max-width: 16ch;
-    margin-bottom: 1.75rem;
+    letter-spacing: -0.02em;
+    max-width: 15em;
 }
 
-.contact-links {
-    padding-top: 1.25rem;
-}
-
-.cta-email {
-    overflow-wrap: anywhere;
+.cta-links,
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
 }
 
 /* ---- footer --------------------------------------------------------- */
 
 .site-footer {
     border-top: 1px solid var(--jc-border-soft);
-    padding: 1.4rem 0 2rem;
+    font: 0.8125rem var(--jc-font-mono);
+    color: var(--jc-muted);
 }
 
-.footer-text {
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--jc-faint);
-    margin-bottom: 0;
+.site-footer .text-link {
+    color: var(--jc-muted);
+}
+
+.site-footer .text-link:hover {
+    color: var(--jc-text);
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1rem 1.5rem;
 }
 
 /* Buy Me a Coffee: quiet in the footer's own greys, in its brand colours only
-   when pointed at or focused. 44px tall to hit, without making the row taller. */
+   when pointed at or focused. 44px tall to hit, like the link beside it. */
 .bmc-quiet {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    margin-block: -10px;
+    min-height: 2.75rem;
 }
 
 .bmc-bg {
@@ -995,6 +757,66 @@ a.chip:focus-visible {
 .bmc-quiet:hover .bmc-text,
 .bmc-quiet:focus-visible .bmc-text {
     fill: #ffffff;
+}
+
+/* ---- narrower screens ----------------------------------------------- */
+
+@media (max-width: 56.25rem) {
+    .shelf {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shelf-icons {
+        gap: 1.75rem 0.625rem;
+    }
+}
+
+/* A tablet fits six icons to a row. */
+@media (min-width: 40.0625rem) and (max-width: 56.25rem) {
+    .shelf-icons {
+        grid-template-columns: repeat(auto-fill, minmax(max(4.4rem, (100% - 3.2rem) / 6), 1fr));
+    }
+}
+
+/* A phone: the bar's links take a row of their own, Experience one column. */
+@media (max-width: 40rem) {
+    html {
+        scroll-padding-top: 7.25rem;
+    }
+
+    /* The bar takes more rows once its text is scaled or reset. */
+    :root:is([data-size], [data-font]) {
+        scroll-padding-top: 11rem;
+    }
+
+    .nav-links {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: space-between;
+    }
+
+    .job,
+    .xp-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .job {
+        gap: 0.375rem;
+    }
+}
+
+@media (max-width: 24rem) {
+    .shelf-app {
+        font-size: 0.75rem;
+    }
+
+    .nav-links {
+        column-gap: 0.5rem;
+    }
+
+    .bar-link {
+        letter-spacing: 0;
+    }
 }
 
 /* ---- reading settings ----------------------------------------------- */
@@ -1057,59 +879,48 @@ a.chip:focus-visible {
    explicitly chose Standard. The two blocks are the same palette. */
 :root[data-contrast="high"] {
     --jc-bg: #000000;
-    --jc-surface: #000000;
     --jc-card: #000000;
     --jc-border: #8e8e96;
     --jc-border-soft: #5c5c64;
     --jc-text: #ffffff;
+    --jc-body: #f2f2f3;
     --jc-muted: #f2f2f3;
     --jc-faint: #e2e2e6;
     --jc-accent: #ffb554;
     --jc-accent-bright: #ffc77a;
-    --jc-field: #000000;
-    --jc-field-border: #c8c8d0;
+    --jc-edge: #c8c8d0;
     --jc-outline: #c8c8d0;
     --jc-outline-strong: #ffffff;
-    --jc-chip-text: #ffffff;
+    --jc-soft: #ffffff;
 }
 
 @media (prefers-contrast: more) {
     :root:not([data-contrast="standard"]) {
         --jc-bg: #000000;
-        --jc-surface: #000000;
         --jc-card: #000000;
         --jc-border: #8e8e96;
         --jc-border-soft: #5c5c64;
         --jc-text: #ffffff;
+        --jc-body: #f2f2f3;
         --jc-muted: #f2f2f3;
         --jc-faint: #e2e2e6;
         --jc-accent: #ffb554;
         --jc-accent-bright: #ffc77a;
-        --jc-field: #000000;
-        --jc-field-border: #c8c8d0;
+        --jc-edge: #c8c8d0;
         --jc-outline: #c8c8d0;
         --jc-outline-strong: #ffffff;
-        --jc-chip-text: #ffffff;
+        --jc-soft: #ffffff;
     }
 
     :root:not([data-contrast="standard"]) .site-nav {
         background: #000000;
     }
-
-    :root:not([data-contrast="standard"]) .hero-ghost {
-        display: none;
-    }
 }
 
-/* The ghosted monogram goes: it sits directly behind the hero's text. The
-   mycelium stays in every mode: it is already quieted behind the text
+/* The mycelium stays in every mode: it is already quieted behind the text
    column by roots.js, and part of what the site is. */
 :root[data-contrast="high"] .site-nav {
     background: #000000;
-}
-
-:root[data-contrast="high"] .hero-ghost {
-    display: none;
 }
 
 /* Spacing: WCAG 1.4.12's text-spacing values, and no forced capitals
@@ -1119,13 +930,13 @@ a.chip:focus-visible {
     word-spacing: 0.16em;
 }
 
-/* Reading text only: the JC monogram keeps its tight lines. Paragraph space
-   in rem, so it is the body's measure and not a multiple of a large face. */
-:root[data-spacing="wide"] :where(p:not(.hero-logo), .stack-group-label, li, dd, label, legend, .chip) {
+/* Reading text only. Paragraph space in rem, so it is the body's measure and
+   not a multiple of a large face. */
+:root[data-spacing="wide"] :where(p, li, label, legend) {
     line-height: 1.9;
 }
 
-:root[data-spacing="wide"] :where(p:not(.hero-logo), .stack-group-label, ul) {
+:root[data-spacing="wide"] :where(p, ul) {
     margin-bottom: 1.25rem;
 }
 
@@ -1133,38 +944,23 @@ a.chip:focus-visible {
     text-transform: none;
 }
 
-/* A larger size or a wider face can make the bar's contents outgrow a phone;
-   let the tools wrap under the brand, and among themselves, rather than push
-   the page sideways. Section headings hyphenate (in the page's own language)
-   once the text is scaled or reset in another face; the name never does. */
-.nav-bar,
-.nav-tools {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
-}
-
-.nav-tools {
-    justify-content: flex-end;
-}
-
-:root[data-size] :where(h2, h3),
-:root[data-font] :where(h2, h3) {
+/* Headings hyphenate (in the page's own language) once the text is
+   scaled or reset in another face; a person's or an app's name never does. */
+:root[data-size] :where(.xp-title, h2:not(.shelf-name), h3),
+:root[data-font] :where(.xp-title, h2:not(.shelf-name), h3) {
     hyphens: auto;
 }
 
 /* The toggle: "Aa", its full name for screen readers in a visually hidden
    span, so a voice-control user can say what they see. */
 .reading-toggle {
-    font-family: var(--jc-font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1;
+    font: 700 0.9375rem var(--jc-font-display);
     color: var(--jc-text);
-    background: transparent;
-    border: 1px solid var(--jc-border);
-    border-radius: 3px;
-    min-width: 2.25rem;
-    padding: 0.35rem 0.5rem;
+    background: none;
+    border: 1px solid var(--jc-outline);
+    border-radius: 4px;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .reading-toggle:hover,
@@ -1173,21 +969,14 @@ a.chip:focus-visible {
     color: var(--jc-accent);
 }
 
-@media (pointer: coarse) {
-    .reading-toggle {
-        min-width: 44px;
-        min-height: 44px;
-    }
-}
-
-/* Drops down under the bar like the phone menu, and scrolls on its own when
-   a large text size makes it taller than the screen. */
+/* Drops down under the bar, and scrolls on its own when a large text size
+   makes it taller than the screen; reading.js fits it to what the bar leaves. */
 .reading-panel {
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
-    max-height: calc(100vh - 4rem);
+    max-height: calc(100vh - 7rem);
     overflow-y: auto;
     background: var(--jc-bg);
     border-bottom: 1px solid var(--jc-border);

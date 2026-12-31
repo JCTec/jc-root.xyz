@@ -19,7 +19,26 @@ that removed it.
 | `site/public/` | Everything served as-is: CSS, JS, icons, vendored Bootstrap, `llms.txt`. |
 | `scripts/` | A static server that matches production, and the browser checks. |
 | `test/` | `node --test`. Invariants, not line coverage. |
-| `docs/Design.pdf` | The visual design the site implements. |
+| `docs/Design.pdf` | The site's first, one-page design. |
+
+## The pages
+
+Two, each in English, Spanish and French:
+
+| Page | Address | What it holds |
+|---|---|---|
+| Home | `/`, `/es/`, `/fr/` | The name, the shelf (11 projects as icons, the chosen one large beside them) and contact |
+| Experience | `/experience/`, `/es/experience/`, `/fr/experience/` | Work history, education, languages, credentials, events, skills and About |
+
+`home` and `experience` in `lib/templates.mjs` render them; the bar, the
+contact section and the footer are shared. The shelf's icons are links to their
+panels, so it works with no script (`:target`) and a project has an address
+(`/#zhen`); `site/public/js/app.js` swaps panels in place, and sends links from
+when the site was one page (`/#skills`) on to Experience.
+
+The projects are two lists in `lib/projects.mjs`: `shelfApps` for the home page
+and `projectCards` for the CV. They share copy codes, not layout, and
+`test/cv.test.mjs` names the few projects that are on one and not the other.
 
 ## Conventions
 
@@ -68,12 +87,11 @@ security headers the edge applies, plus HSTS, a directory serves its
 `index.html`, and a bare `/es` redirects to `/es/`. What a browser sees there is
 what it sees in production.
 
-The project cards' banners (`site/public/icons/projects/*.webp`) are cut
-from each app's marketing banner, which lives in the app's own repository,
-by `sh scripts/project-images.sh` (macOS `sips` and `cwebp`; sources under
-`$DEV`, default `~/Dev`). Run it by hand when a source changes and commit the
-output; the build only ships what is committed. Only the apps with App Store
-marketing art have one, and only the page shows them.
+The shelf's images are committed in `site/public/icons/projects/`, two per
+project, named after its slug in `lib/projects.mjs`: `<slug>.webp`, the picture
+(2400 × 1500), and `<slug>-icon.webp` (512 × 512). The build ships what is there,
+and the suite checks the sizes: a picture is twice its widest place on the page,
+so make it from a source at least that sharp, never by enlarging one.
 
 ## Testing
 
@@ -125,42 +143,47 @@ and `SITE_BASE_URL` is how you point a build somewhere else.
 
 ## The CV
 
-The CV PDFs are the page, printed: the sections `jc-root.xyz/` renders, under a
-print stylesheet. There is one CV per site locale, and each page's download
-button links to its own: the language a visitor reads the site in is the
-language of the PDF.
+The CV PDFs carry the site's facts, laid out for paper: the same catalogs and
+render context as the pages, under a print stylesheet. There is one CV per site
+locale, and each page's download button links to its own: the language a visitor
+reads the site in is the language of the PDF.
 
-**Develop the site and the PDF follows.** Add a string, a field or a whole
-section to `contentSections` in `lib/templates.mjs` and it is in the PDF on the
-next push. Do not touch the CV to do it. Only these things are CV-specific:
+**Edit the copy and the PDF follows.** A string changed, or a role, degree,
+credential, language or skill added to the catalogs, is on the page and in the
+PDF on the next push. A new *kind* of section or field is laid out twice, once
+in `experience` and once in `contentSections` (both in `lib/templates.mjs`), and
+the suite fails when a page has a section the CV lacks. The CV's own parts:
 
 ```
-lib/cv-template.mjs   the print stylesheet, and the wrapper around the page's
-                      sections. It lays out no content; it styles by element,
-                      so a new section prints properly without a rule of its
-                      own. Add a rule only to refine how something looks.
+lib/cv-template.mjs   the print stylesheet, and the wrapper around
+                      contentSections. It lays out no content; it styles by
+                      element, so a new section prints properly without a
+                      rule of its own.
 lib/cv-content.mjs    how a URL, a date and a description read on paper, the
                       contact line, the header's address (EMAIL), file names
-contentSections(ctx, { linkLabel, print })   the CV's form of the page's
-                      sections, laid out by the same function as the page
+contentSections(ctx, { linkLabel })   the CV's sections, over the same context
+                      the pages render
 ```
 
-`print` is where the CV differs from the page, and the only place:
+Where the CV differs from the pages:
 
 - Sections in the CV's order (`PRINT_SECTION_ORDER`): About, Skills,
   Experience, Selected Work, Education, Diplomas & Certifications, Languages.
   A section missing from that list still prints, after them.
 - About's availability line without the citizenship, which the CV's header already carries.
-- A role's description as one bullet per sentence, in the same words.
+- A role's full description, one bullet per sentence, without the highlights
+  the Experience page opens it with.
+- Projects as entries and a list (`projectCards`), not the shelf: full
+  descriptions, no pictures, and a few different projects.
 - One line per credential, "Title (Type): Issuer · Date · link", without its note.
 - Every date in the short form ("Oct 2026", "oct. 2026"), via `shortDate`.
 - Each card written in the order it reads, which is the order a tagged PDF
-  follows; a card's "Visit X →" button printed as its bare, clickable URL.
+  follows; its links printed as bare, clickable URLs.
 
-`test/cv.test.mjs` holds the render to the page's facts: every section but the
+`test/cv.test.mjs` holds the render to the pages' facts: every section but the
 contact section, in the CV's order; every role, sentence, project, link,
 credential, degree, skill and language. Structural markup in
-`cv-template.mjs`, a section added to the page outside `contentSections`, or a
+`cv-template.mjs`, a section on a page that `contentSections` lacks, or a
 `cv.*.strings` file reappearing in `site/strings/` all fail the suite.
 
 Rendering is two steps, both Node; the second drives a Chrome:
@@ -246,7 +269,7 @@ same `LOCALES` the site does, over the same catalogs.
 ## Contact
 
 The contact section is the address, `EMAIL` in `lib/cv-content.mjs`, as a
-`mailto:` link, beside the button that reveals the profile links. There is no
+`mailto:` link, beside the GitHub and LinkedIn links, on both pages. There is no
 form: nothing on the site posts anywhere, so the CSP's `form-action` is
 `'none'`. `test/build.test.mjs` checks the link is there and no form is.
 

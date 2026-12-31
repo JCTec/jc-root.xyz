@@ -66,7 +66,6 @@
         if (!toggle || !panel) {
             return;
         }
-        var menu = document.querySelector(".nav-menu");
         var prefersMore = window.matchMedia && window.matchMedia("(prefers-contrast: more)");
 
         /* The checked radio in each group mirrors what is in effect, including
@@ -98,18 +97,23 @@
             }, 100);
         }
 
+        /* The bar's height depends on the settings themselves, so the room left
+           under it is measured rather than written in the stylesheet. */
+        function fit() {
+            var bar = toggle.closest(".nav-bar").getBoundingClientRect().bottom;
+            panel.style.maxHeight = Math.max(window.innerHeight - bar, 160) + "px";
+        }
+
         function open() {
             if (status) {
                 status.textContent = "";
             }
-            if (menu) {
-                menu.open = false;
-            }
             sync();
             panel.hidden = false;
+            fit();
             toggle.setAttribute("aria-expanded", "true");
             /* The panel sits after the bar's other controls in the DOM, so move
-               focus into it rather than leave the next Tab in the menu. */
+               focus into it rather than leave the next Tab in the bar. */
             var first = panel.querySelector("input:checked") || panel.querySelector("input");
             if (first) {
                 first.focus();
@@ -148,6 +152,7 @@
             }
             apply(settings);
             save(settings);
+            fit();
         });
 
         panel.addEventListener("click", function (event) {
@@ -159,6 +164,7 @@
                 settings = {};
                 apply(settings);
                 save(settings);
+                fit();
                 sync();
                 announceReset();
             } else {
@@ -180,14 +186,11 @@
             }
         });
 
-        /* Opening the phone menu closes the panel: one overlay at a time. */
-        if (menu) {
-            menu.addEventListener("toggle", function () {
-                if (menu.open) {
-                    close(false);
-                }
-            });
-        }
+        window.addEventListener("resize", function () {
+            if (!panel.hidden) {
+                fit();
+            }
+        });
 
         toggle.hidden = false;
     }
