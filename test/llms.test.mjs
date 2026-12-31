@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { STRINGS_DIR } from "../build.mjs";
-import { projectCards, shelfApps } from "../lib/projects.mjs";
+import { openSource, projectCards, shelfApps } from "../lib/projects.mjs";
 import { experiencePath, loadCatalog, LOCALES } from "../lib/strings.mjs";
 
 const root = join(import.meta.dirname, "..");
@@ -44,10 +44,10 @@ test("llms.txt lists the site's projects, in the site's order", () => {
         "Selected projects in site/public/llms.txt differ from lib/projects.mjs");
     assert.deepEqual(projectNames(llms, "Other projects"), other.map((card) => card.name),
         "Other projects in site/public/llms.txt differ from lib/projects.mjs");
-    // The rest of the home page's shelf, which the CV's two lists leave out.
+    // The rest of the home page, which the CV's two lists leave out.
     const listed = [...selected, ...other].map((card) => card.name);
     assert.deepEqual(projectNames(llms, "Also on the home page"),
-        shelfApps((code) => catalog.en[code]).map((app) => app.name).filter((name) => !listed.includes(name)),
+        [shelfApps, openSource].flatMap((list) => list((code) => catalog.en[code])).map((project) => project.name).filter((name) => !listed.includes(name)),
         "Also on the home page in site/public/llms.txt differs from lib/projects.mjs");
 });
 

@@ -27,18 +27,21 @@ Two, each in English, Spanish and French:
 
 | Page | Address | What it holds |
 |---|---|---|
-| Home | `/`, `/es/`, `/fr/` | The name, the shelf (11 projects as icons, the chosen one large beside them) and contact |
+| Home | `/`, `/es/`, `/fr/` | The name, the shelf (10 apps as icons, the chosen one large beside them), the open source list and contact |
 | Experience | `/experience/`, `/es/experience/`, `/fr/experience/` | Work history, education, languages, credentials, events, skills and About |
 
 `home` and `experience` in `lib/templates.mjs` render them; the bar, the
 contact section and the footer are shared. The shelf's icons are links to their
 panels, so it works with no script (`:target`) and a project has an address
-(`/#zhen`); `site/public/js/app.js` swaps panels in place, and sends links from
+(`/#mythlog`); `site/public/js/app.js` swaps panels in place, and sends links from
 when the site was one page (`/#skills`) on to Experience.
 
-The projects are two lists in `lib/projects.mjs`: `shelfApps` for the home page
-and `projectCards` for the CV. They share copy codes, not layout, and
-`test/cv.test.mjs` names the few projects that are on one and not the other.
+The projects are in `lib/projects.mjs`: `shelfApps` (the apps, out or coming
+soon) and `openSource` (public code with no store page, a list under the shelf)
+for the home page, and `projectCards` for the CV. They share copy codes, not
+layout, and `test/cv.test.mjs` names the few projects that are on the home page
+and not the CV, or the other way round. A shelf app with no links shows "Coming
+soon".
 
 ## Conventions
 

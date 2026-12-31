@@ -105,6 +105,12 @@ multi-lane mixer, running Meta's Demucs model through Core ML.
   read best, or have it read to you. On the App Store, open source:
   https://apps.apple.com/app/dyslexify/id6808084266
   https://github.com/JCTec/Dyslexify
+- Rootwater: hydroponic nutrient calculator for iPhone and iPad; tells you how
+  much of each nutrient to put in your tank. Coming soon; no public link yet.
+- Songerie: dream journal for iPhone and iPad, with meditations and naps built
+  around one short sound. Coming soon; no public link yet.
+- Pretty Fiction: iPhone app where you set the scene and AI writes the short
+  story. Coming soon; no public link yet.
 - Perch: calendar assistant for the Mac, coming soon; no public link yet.
 - spruegen: desktop tool that builds casting trees for jewelry rings from a 3D
   model, open source:

@@ -25,7 +25,7 @@ import { cvPathFor, EMAIL, sentences } from "../lib/cv-content.mjs";
 import { CREDENTIAL_URLS, credentials, DEGREE_URLS, degrees, EVENT_URLS, events, languages } from "../lib/education.mjs";
 import { esc } from "../lib/html.mjs";
 import { CSP_META, REFERRER_POLICY } from "../lib/headers.mjs";
-import { shelfApps } from "../lib/projects.mjs";
+import { openSource, shelfApps } from "../lib/projects.mjs";
 import { experiencePath, homePath, loadCatalog, LOCALES, PAGE_PATHS } from "../lib/strings.mjs";
 import { READING_SETTINGS } from "../lib/templates.mjs";
 import { STRINGS_DIR } from "../build.mjs";
@@ -251,21 +251,22 @@ test("Every shelf image is high definition, and none is left over", () => {
     assert.deepEqual(readdirSync(dir).filter((file) => file.endsWith(".webp")).sort(), files.map(([file]) => file).sort());
 });
 
-/* Every project is an icon and a panel, in the same order: the icon links to
+/* Every app is an icon and a panel, in the same order: the icon links to
    the panel, so the shelf works with no script, and every panel is in the
    markup, so crawlers read them all. (That the shelf and the CV agree on the
    projects is checked in cv.test.mjs.) */
-test("The shelf shows every project as an icon and a panel", () => {
+test("The shelf shows every app as an icon and a panel", () => {
     const catalog = loadCatalog(STRINGS_DIR);
     for (const [locale, html] of Object.entries(homes)) {
         const t = catalog[locale];
         const apps = shelfApps((code) => t[code]);
-        assert.equal(apps.length, 11, `${locale}: projects on the shelf`);
+        assert.equal(apps.length, 10, `${locale}: projects on the shelf`);
         assert.equal(new Set(apps.map((app) => app.slug)).size, apps.length, `${locale}: a slug is used twice`);
 
-        const icons = [...html.matchAll(/<a class="shelf-app" href="#([^"]+)"( aria-current="true")?><img src="([^"?]+)\?v=[^"]+" width="512" height="512" alt=""><span>([^<]+)<\/span><\/a>/g)];
+        const icons = [...html.matchAll(/<a class="shelf-app" href="#([^"]+)"( aria-current="true")?><img src="([^"?]+)\?v=[^"]+" width="512" height="512" alt=""><span>([^<]+?)( <small class="shelf-tag">[^<]+<\/small>)?<\/span><\/a>/g)];
         assert.deepEqual(icons.map((m) => [m[1], m[3], m[4]]),
             apps.map((app) => [app.slug, `/icons/projects/${app.slug}-icon.webp`, esc(app.name)]), `${locale}: icons`);
+        assert.deepEqual(icons.map((m) => m[5]), apps.map((app) => app.links.length ? undefined : ` <small class="shelf-tag">${esc(t.soon_short)}</small>`), `${locale}: icons marked coming soon`);
         assert.deepEqual(icons.map((m) => Boolean(m[2])), apps.map((_, i) => i === 0), `${locale}: only the first icon starts current`);
 
         const panels = [...html.matchAll(/<article class="shelf-panel" id="([^"]+)">([\s\S]*?)<\/article>/g)];
@@ -284,6 +285,25 @@ test("The shelf shows every project as an icon and a panel", () => {
             assert.deepEqual(links.map((m) => m.slice(1)),
                 app.links.map((link) => [esc(link.url), esc(`${app.name}: ${link.label}`), esc(link.label)]), `${locale}: ${app.name}'s links`);
             assert.equal(panel.includes(`<p class="shelf-soon">${esc(t.soon)}</p>`), app.links.length === 0, `${locale}: ${app.name} coming soon`);
+        });
+    }
+});
+
+/* Public code with no store page is a list under the shelf, not an icon. */
+test("The open source list shows each project with its links", () => {
+    const catalog = loadCatalog(STRINGS_DIR);
+    for (const [locale, html] of Object.entries(homes)) {
+        const projects = openSource((code) => catalog[locale][code]);
+        const items = [...html.matchAll(/<li class="open-item" id="([^"]+)">([\s\S]*?)<\/li>/g)];
+        assert.deepEqual(items.map((m) => m[1]), projects.map((project) => project.slug), `${locale}: projects listed`);
+        projects.forEach((project, i) => {
+            for (const text of [project.name, project.line, project.devices]) {
+                assert.ok(items[i][2].includes(`>${esc(text)}<`), `${locale}: ${project.name} lacks "${text}"`);
+            }
+            const links = [...items[i][2].matchAll(/<a class="text-link" href="([^"]+)" rel="noopener" aria-label="([^"]+)">([^<]+)<\/a>/g)];
+            assert.ok(links.length > 0, `${locale}: ${project.name} has no link`);
+            assert.deepEqual(links.map((m) => m.slice(1)),
+                project.links.map((link) => [esc(link.url), esc(`${project.name}: ${link.label}`), esc(link.label)]), `${locale}: ${project.name}'s links`);
         });
     }
 });

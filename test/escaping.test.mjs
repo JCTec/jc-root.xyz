@@ -35,6 +35,9 @@ const PRE_ESCAPED = new Set([
     // The home page.
     "icons",                // the shelf's icons, each field esc()'d
     "panels",               // the shelf's panels, likewise
+    "open",                 // the open source list, likewise
+    "codeLinks",            // and each entry's links
+    "soon",                 // an icon's "Coming soon", or nothing
     "current",              // a fixed aria-current attribute, or empty
     "lazy",                 // a fixed loading attribute, or empty
     "appLinks",             // a panel's links, each esc()'d, or its esc()'d "Coming soon"
@@ -86,7 +89,7 @@ test("Hostile copy is escaped in the markup and intact in the JSON-LD", () => {
     const table = {
         ...catalog.en, hero_name: poison, about_body: poison, brand_short: poison, meta_title: poison,
         page_experience_title: poison, soon: poison, p7_name: poison, p7_short: poison, p7_shot_alt: poison,
-        also_site: poison, exp1_role: poison, exp1_highlights: `${poison}|${poison}`, event1_note: poison,
+        open_heading: poison, p17_name: poison, p17_short: poison, exp1_role: poison, exp1_highlights: `${poison}|${poison}`, event1_note: poison,
         deg1_school: poison, language1_level: poison, stack_also_items: `Vapor ${poison}|${poison}`,
     };
     const config = loadConfig({ publicDirectory: null, env: { ASSET_VERSION: "testtesttest" } });
