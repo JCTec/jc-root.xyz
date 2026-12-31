@@ -354,7 +354,14 @@ a:hover {
     gap: 2rem 0.625rem;
 }
 
+/* The padding is the ring's room, taken back by the margins so the icons keep
+   their size and line up with the picture. The ring has to stay inside the
+   link: Safari repaints only the link's own box on hover, so a ring drawn
+   past it (an outline, a shadow) shows cut off, or leaves pieces behind. */
 .shelf-app {
+    position: relative;
+    margin: -6px -5px 0;
+    padding: 6px 6px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -373,8 +380,18 @@ a:hover {
     max-width: 100%;
 }
 
-/* The rings are outlines, clear of the icon: nothing moves when a state
-   changes, and forced colors keep them. */
+.shelf-app::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0 auto;
+    width: min(100%, 6.125rem + 12px);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: 3px solid transparent;
+    border-radius: 26%;
+}
+
 .shelf-app img {
     display: block;
     width: min(100%, 6.125rem);
@@ -384,20 +401,14 @@ a:hover {
     box-shadow: 0 0 0 1px var(--jc-edge);
 }
 
-/* Outside the chosen icon's ring, which is wider than its link. */
-.shelf-app:focus-visible {
-    outline-offset: 8px;
-}
-
 /* Only where there is a pointer: a touch screen leaves the last tap hovered. */
 @media (hover: hover) {
     .shelf-app:hover {
         color: var(--jc-text);
     }
 
-    .shelf-app:hover img {
-        outline: 2px solid var(--jc-outline-strong);
-        outline-offset: 3px;
+    .shelf-app:hover::before {
+        border-color: var(--jc-outline-strong);
     }
 }
 
@@ -405,9 +416,19 @@ a:hover {
     color: var(--jc-accent);
 }
 
-.shelf-app[aria-current] img {
-    outline: 3px solid var(--jc-accent);
-    outline-offset: 3px;
+.shelf-app[aria-current]::before {
+    border-color: var(--jc-accent);
+}
+
+/* Forced colors paint a transparent border too. */
+@media (forced-colors: active) {
+    .shelf-app::before {
+        border-color: Canvas;
+    }
+
+    .shelf-app[aria-current]::before {
+        border-color: Highlight;
+    }
 }
 
 .shelf-panel {

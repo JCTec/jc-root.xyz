@@ -288,6 +288,30 @@ try {
         return `${slugs.length} projects`;
     });
 
+    /* Safari repaints only a link's own box when it is hovered, and cuts a
+       ring drawn outside it. Chrome does not, so what is checked is the rule:
+       the ring is inside the link, around the icon, and nothing else is drawn. */
+    await check("an icon's ring stays inside its link, where Safari repaints it", async () => {
+        for (const width of [1440, 768, 390, 320]) {
+            await page.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 });
+            await page.load("/", { settle: 400 });
+            const rings = await page.eval(`[...document.querySelectorAll(".shelf-app")].map((link) => {
+                const box = link.getBoundingClientRect();
+                const icon = link.querySelector("img").getBoundingClientRect();
+                const ring = getComputedStyle(link, "::before");
+                return { slug: link.hash, room: Math.min(icon.left - box.left, box.right - icon.right, icon.top - box.top),
+                    extra: parseFloat(ring.width) - icon.width, tall: parseFloat(ring.height) - icon.height,
+                    outline: getComputedStyle(link.querySelector("img")).outlineStyle };
+            })`);
+            for (const { slug, room, extra, tall, outline } of rings) {
+                const near = (value) => Math.abs(value - 12) < 0.6;
+                assert(room >= 5.9 && near(extra) && near(tall) && outline === "none",
+                    `${slug} at ${width}px: room ${room}, ring ${extra} by ${tall} larger, outline ${outline}`);
+            }
+        }
+        await page.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    });
+
     /* Choosing a project may scroll its picture into view, but only by whole
        rows: no icon is left cut in half under the bar, the chosen one least of
        all. Beside the icons the page does not move. */
